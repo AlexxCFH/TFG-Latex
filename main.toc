@@ -2,7 +2,7 @@
 \babel@toc {catalan}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {spanish}{}\relax 
-\contentsline {chapter}{Acrónimos}{\es@scroman {xvii}}{section*.9}%
+\contentsline {chapter}{Acrónimos}{\es@scroman {xix}}{section*.9}%
 \contentsline {chapter}{\numberline {1}Introducción}{1}{chapter.11}%
 \contentsline {chapter}{\numberline {2}Del problema a la solución: contexto y propuesta}{3}{chapter.22}%
 \contentsline {section}{\numberline {2.1}Contexto}{3}{section.23}%
@@ -242,14 +242,142 @@
 \contentsline {subsection}{\numberline {8.9.4}Validación en pista}{203}{subsection.566}%
 \contentsline {chapter}{\numberline {9}Implementación}{205}{chapter.567}%
 \contentsline {section}{\numberline {9.1}Entorno y estructura del proyecto}{205}{section.568}%
-\contentsline {section}{\numberline {9.2}Implementación de los componentes}{205}{section.569}%
-\contentsline {subsubsection}{Componente 1}{205}{subsubsection*.570}%
-\contentsline {section}{\numberline {9.3}Desafíos encontrados y soluciones adoptadas}{205}{section.571}%
-\contentsline {chapter}{\numberline {10}Resultados y análisis}{206}{chapter.572}%
-\contentsline {section}{\numberline {10.1}Resultados de las pruebas y validación}{206}{section.573}%
-\contentsline {section}{\numberline {10.2}Análisis de los resultados}{206}{section.574}%
-\contentsline {chapter}{\numberline {11}Conclusiones}{207}{chapter.575}%
-\contentsline {section}{\numberline {11.1}Trabajo futuro}{207}{section.576}%
-\contentsline {chapter}{\numberline {A}Título del apéndice}{208}{appendix.577}%
-\contentsline {chapter}{Bibliografía}{209}{appendix*.578}%
-\contentsline {chapter}{Glosario}{218}{section*.579}%
+\contentsline {subsection}{\numberline {9.1.1}Herramientas de desarrollo}{205}{subsection.569}%
+\contentsline {paragraph}{Firmware de la base.}{206}{paragraph*.571}%
+\contentsline {paragraph}{Firmware de la pedalera y el aro.}{207}{paragraph*.572}%
+\contentsline {paragraph}{Aplicación.}{207}{paragraph*.573}%
+\contentsline {paragraph}{Automatización.}{207}{paragraph*.574}%
+\contentsline {subsection}{\numberline {9.1.2}Estructura de los repositorios}{208}{subsection.575}%
+\contentsline {paragraph}{Un único repositorio para todo el código.}{208}{paragraph*.577}%
+\contentsline {paragraph}{Código propio y de terceros.}{208}{paragraph*.578}%
+\contentsline {paragraph}{Ramas y versiones.}{209}{paragraph*.579}%
+\contentsline {section}{\numberline {9.2}Implementación de los componentes}{209}{section.580}%
+\contentsline {subsection}{\numberline {9.2.1}Fabricación y montaje de los periféricos}{209}{subsection.581}%
+\contentsline {paragraph}{Materiales de prototipado.}{210}{paragraph*.583}%
+\contentsline {paragraph}{Piezas finales.}{211}{paragraph*.585}%
+\contentsline {paragraph}{Acabados.}{212}{paragraph*.587}%
+\contentsline {subsection}{\numberline {9.2.2}Montaje de la electrónica}{213}{subsection.590}%
+\contentsline {paragraph}{Pedalera VH Axis.}{213}{paragraph*.591}%
+\contentsline {paragraph}{Aro VH Formula Apex.}{214}{paragraph*.592}%
+\contentsline {paragraph}{Base VH Grid DD15.}{214}{paragraph*.593}%
+\contentsline {subsection}{\numberline {9.2.3}Firmware de la base VH Grid DD15}{215}{subsection.595}%
+\contentsline {paragraph}{De FFBeast a un firmware propio sobre ODrive.}{215}{paragraph*.596}%
+\contentsline {paragraph}{Control de par a 8~kHz.}{216}{paragraph*.597}%
+\contentsline {paragraph}{Dispositivo HID PID y motor de efectos.}{217}{paragraph*.598}%
+\contentsline {paragraph}{Procesado de la fuerza.}{219}{paragraph*.600}%
+\contentsline {paragraph}{\textit {Anti-cogging}.}{221}{paragraph*.606}%
+\contentsline {paragraph}{Configuración en vivo y guardado en flash.}{222}{paragraph*.611}%
+\contentsline {paragraph}{Sistemas de seguridad.}{223}{paragraph*.612}%
+\contentsline {subparagraph}{Corte del par.}{224}{subparagraph*.614}%
+\contentsline {subparagraph}{Limitación de la corriente.}{224}{subparagraph*.615}%
+\contentsline {subparagraph}{Tope de giro.}{225}{subparagraph*.616}%
+\contentsline {subparagraph}{Detector de oscilaciones.}{225}{subparagraph*.617}%
+\contentsline {subparagraph}{Arranque seguro y rearme.}{226}{subparagraph*.618}%
+\contentsline {paragraph}{Actualización sin el puente BOOT0.}{226}{paragraph*.619}%
+\contentsline {subsection}{\numberline {9.2.4}Firmware de la pedalera VH Axis}{227}{subsection.624}%
+\contentsline {paragraph}{Lectura de los sensores y filtrado.}{228}{paragraph*.625}%
+\contentsline {paragraph}{Calibración, curvas y zona muerta.}{229}{paragraph*.628}%
+\contentsline {paragraph}{Embrague con campana.}{230}{paragraph*.632}%
+\contentsline {paragraph}{Canal serie y guardado en EEPROM.}{230}{paragraph*.633}%
+\contentsline {subsection}{\numberline {9.2.5}Firmware del aro VH Formula Apex}{231}{subsection.634}%
+\contentsline {paragraph}{Lectura de botones y \textit {encoders}.}{231}{paragraph*.635}%
+\contentsline {paragraph}{Lectura de las palancas de embrague.}{232}{paragraph*.636}%
+\contentsline {paragraph}{I2C por software para el expansor.}{232}{paragraph*.637}%
+\contentsline {paragraph}{Control de los LEDs y saludo con la aplicación.}{233}{paragraph*.638}%
+\contentsline {paragraph}{Pulsación de botones desde la aplicación.}{234}{paragraph*.639}%
+\contentsline {paragraph}{Integración de la pantalla HDMI.}{234}{paragraph*.640}%
+\contentsline {section}{\numberline {9.3}Implementación de la aplicación VH SimGrid}{235}{section.641}%
+\contentsline {subsection}{\numberline {9.3.1}Comunicación con los periféricos}{235}{subsection.642}%
+\contentsline {paragraph}{Enlaces con los periféricos.}{235}{paragraph*.643}%
+\contentsline {paragraph}{Actualización de firmware.}{236}{paragraph*.644}%
+\contentsline {subsection}{\numberline {9.3.2}Páginas de configuración y perfiles}{237}{subsection.645}%
+\contentsline {paragraph}{Cambios en vivo.}{237}{paragraph*.646}%
+\contentsline {paragraph}{Lecturas en vivo.}{237}{paragraph*.647}%
+\contentsline {paragraph}{Luces del aro.}{239}{paragraph*.650}%
+\contentsline {paragraph}{Perfiles.}{240}{paragraph*.652}%
+\contentsline {paragraph}{Ajustes rápidos desde el aro.}{241}{paragraph*.653}%
+\contentsline {subsection}{\numberline {9.3.3}Telemetría de los simuladores}{241}{subsection.654}%
+\contentsline {paragraph}{Proveedores.}{241}{paragraph*.655}%
+\contentsline {paragraph}{El concentrador.}{242}{paragraph*.657}%
+\contentsline {paragraph}{Canales calculados.}{242}{paragraph*.658}%
+\contentsline {paragraph}{Detección y estado de cada juego.}{243}{paragraph*.659}%
+\contentsline {paragraph}{El puente de telemetría.}{244}{paragraph*.662}%
+\contentsline {subsection}{\numberline {9.3.4}\textit {Dash}: pantallas, editor y móvil}{244}{subsection.663}%
+\contentsline {paragraph}{Tipos de elemento.}{245}{paragraph*.664}%
+\contentsline {paragraph}{Fórmulas.}{245}{paragraph*.665}%
+\contentsline {paragraph}{Editor.}{245}{paragraph*.666}%
+\contentsline {paragraph}{Reproducción.}{246}{paragraph*.668}%
+\contentsline {paragraph}{\textit {Dash} en el móvil.}{246}{paragraph*.669}%
+\contentsline {paragraph}{Compartir \textit {dashes}.}{247}{paragraph*.670}%
+\contentsline {subsection}{\numberline {9.3.5}Ingeniero de pista}{247}{subsection.671}%
+\contentsline {paragraph}{Reglas como datos.}{247}{paragraph*.672}%
+\contentsline {paragraph}{Del aviso a la frase.}{248}{paragraph*.673}%
+\contentsline {paragraph}{La cola y el momento oportuno.}{248}{paragraph*.674}%
+\contentsline {paragraph}{La voz.}{249}{paragraph*.676}%
+\contentsline {paragraph}{Hablar con el ingeniero.}{249}{paragraph*.677}%
+\contentsline {subsection}{\numberline {9.3.6}Estrategia de carrera}{250}{subsection.678}%
+\contentsline {paragraph}{La calculadora.}{250}{paragraph*.680}%
+\contentsline {paragraph}{Datos medidos en pista.}{251}{paragraph*.681}%
+\contentsline {paragraph}{La estrategia en carrera.}{251}{paragraph*.682}%
+\contentsline {subsection}{\numberline {9.3.7}Análisis de telemetría}{252}{subsection.683}%
+\contentsline {paragraph}{Grabación.}{252}{paragraph*.684}%
+\contentsline {paragraph}{Lista de sesiones.}{252}{paragraph*.685}%
+\contentsline {paragraph}{Preparación de las vueltas.}{252}{paragraph*.686}%
+\contentsline {paragraph}{Dibujo.}{253}{paragraph*.687}%
+\contentsline {subsection}{\numberline {9.3.8}Ajustes, copias de seguridad e idiomas}{254}{subsection.689}%
+\contentsline {paragraph}{Ajustes.}{254}{paragraph*.690}%
+\contentsline {paragraph}{Copias de seguridad y diagnóstico.}{254}{paragraph*.692}%
+\contentsline {paragraph}{Idiomas.}{255}{paragraph*.693}%
+\contentsline {subsection}{\numberline {9.3.9}Pruebas automáticas}{255}{subsection.694}%
+\contentsline {paragraph}{El lanzador.}{255}{paragraph*.695}%
+\contentsline {paragraph}{Datos de prueba.}{255}{paragraph*.696}%
+\contentsline {paragraph}{Espejo del protocolo.}{256}{paragraph*.697}%
+\contentsline {subsection}{\numberline {9.3.10}Empaquetado y distribución}{256}{subsection.698}%
+\contentsline {paragraph}{Ejecutable.}{256}{paragraph*.699}%
+\contentsline {paragraph}{Instalador.}{256}{paragraph*.700}%
+\contentsline {paragraph}{Publicación.}{256}{paragraph*.701}%
+\contentsline {paragraph}{Actualización segura.}{257}{paragraph*.702}%
+\contentsline {section}{\numberline {9.4}Desafíos encontrados y soluciones adoptadas}{257}{section.703}%
+\contentsline {subsection}{\numberline {9.4.1}Mecánica y electrónica}{259}{subsection.705}%
+\contentsline {paragraph}{Los componentes no encajaban en el diseño.}{259}{paragraph*.706}%
+\contentsline {paragraph}{El cableado impedía cerrar el aro.}{259}{paragraph*.707}%
+\contentsline {paragraph}{La pantalla apagaba el aro.}{259}{paragraph*.708}%
+\contentsline {paragraph}{Averías internas del motor.}{260}{paragraph*.709}%
+\contentsline {paragraph}{Piezas rotas por la fuerza del motor.}{260}{paragraph*.710}%
+\contentsline {paragraph}{Cambio de criterio en los componentes eléctricos.}{260}{paragraph*.711}%
+\contentsline {subsection}{\numberline {9.4.2}Base VH Grid DD15}{261}{subsection.712}%
+\contentsline {paragraph}{La base no aparecía en Windows.}{261}{paragraph*.713}%
+\contentsline {paragraph}{La calibración del motor fallaba de forma intermitente.}{262}{paragraph*.714}%
+\contentsline {paragraph}{El volante vibraba estando quieto.}{262}{paragraph*.715}%
+\contentsline {paragraph}{Latigazos y rebotes en un choque.}{263}{paragraph*.716}%
+\contentsline {paragraph}{Desconexiones USB espontáneas.}{263}{paragraph*.717}%
+\contentsline {subsection}{\numberline {9.4.3}Pedalera y aro}{264}{subsection.718}%
+\contentsline {paragraph}{Una espera oculta ralentizaba la pedalera.}{264}{paragraph*.719}%
+\contentsline {paragraph}{El aro y la pedalera se confundían.}{264}{paragraph*.720}%
+\contentsline {paragraph}{Colores cruzados en la tira de LEDs.}{265}{paragraph*.721}%
+\contentsline {subsection}{\numberline {9.4.4}Aplicación VH SimGrid}{265}{subsection.722}%
+\contentsline {paragraph}{El reconocedor de voz se perdía la primera palabra.}{265}{paragraph*.723}%
+\contentsline {paragraph}{La vuelta de formación contaba como vuelta de carrera.}{265}{paragraph*.724}%
+\contentsline {paragraph}{Lecciones generales.}{266}{paragraph*.725}%
+\contentsline {chapter}{\numberline {10}Resultados y análisis}{267}{chapter.726}%
+\contentsline {section}{\numberline {10.1}Resultados de las pruebas}{267}{section.727}%
+\contentsline {subsection}{\numberline {10.1.1}Pruebas automáticas e integración continua}{267}{subsection.728}%
+\contentsline {subsection}{\numberline {10.1.2}Prueba de los periféricos en banco}{268}{subsection.730}%
+\contentsline {subsubsection}{Base VH Grid DD15}{268}{subsubsection*.731}%
+\contentsline {subsubsection}{Pedalera VH Axis}{269}{subsubsection*.734}%
+\contentsline {subsubsection}{Aro VH Formula Apex}{269}{subsubsection*.735}%
+\contentsline {subsubsection}{Comprobaciones comunes}{270}{subsubsection*.737}%
+\contentsline {subsection}{\numberline {10.1.3}Validación en pista}{270}{subsection.738}%
+\contentsline {subsubsection}{Comportamiento en conducción}{270}{subsubsection*.739}%
+\contentsline {subsubsection}{Casos de uso}{273}{subsubsection*.742}%
+\contentsline {subsubsection}{Compatibilidad con los simuladores}{274}{subsubsection*.744}%
+\contentsline {section}{\numberline {10.2}Análisis de los resultados}{274}{section.745}%
+\contentsline {subsection}{\numberline {10.2.1}Grado de cumplimiento de los requisitos}{274}{subsection.746}%
+\contentsline {subsection}{\numberline {10.2.2}Coste real del ecosistema}{275}{subsection.748}%
+\contentsline {subsection}{\numberline {10.2.3}Comparativa con los equipos comerciales}{276}{subsection.750}%
+\contentsline {subsection}{\numberline {10.2.4}Limitaciones del sistema}{276}{subsection.752}%
+\contentsline {chapter}{\numberline {11}Conclusiones}{278}{chapter.753}%
+\contentsline {section}{\numberline {11.1}Trabajo futuro}{278}{section.754}%
+\contentsline {chapter}{\numberline {A}Título del apéndice}{279}{appendix.755}%
+\contentsline {chapter}{Bibliografía}{280}{appendix*.756}%
+\contentsline {chapter}{Glosario}{289}{section*.757}%

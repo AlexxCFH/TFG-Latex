@@ -1,13 +1,921 @@
 % !TeX root = ../main.tex
 \chapter{Implementación}
-Texto.
+\label{cap:implementacion}
+
+Este capítulo se describe cómo se ha construido VH SimGrid a partir del diseño presentado en el capítulo~\ref{cap:diseno}. Si aquel capítulo explicaba qué es cada pieza del ecosistema, como se organiza, y por que se ha decidido usar una tecnología o un diseño específico, este capítulo se centra en cómo se ha llevado a la práctica, el entorno de trabajo, la fabricación de los periféricos, el firmware utilizado en cada uno de ellos, la aplicación de escritorio y su distribución. Ademas de explicar como se ha llevado a la practica también se recoge que problemas surgieron durante el desarrollo y cómo se resolvieron.
+
+Avanzaremos desde el entorno hasta el producto final. Primero se presentan las herramientas empleadas y la organización del código en repositorios. Después se recorre la implementación de cada componente, empezando por la fabricación y el montaje de los tres periféricos, siguiendo por su firmware y terminando con la aplicación y su empaquetado para poder intalarse y utilizarse en Windows. EL capítulo se concluye con los principales desafíos en contrados y soluciones adoptadas.
 
 \section{Entorno y estructura del proyecto}
-Texto.
+\label{sec:entorno-proyecto}
+VH SimGrid reúne trabajos de naturaleza muy distinta como el diseño y la impresión 3D de piezas físicas así como la programación de tres microcontroladores y el desarrollo de una aplicación de escritorio. Cada uno exige sus propias herramientas, pero todos comparten un mismo control de versiones y un mismo flujo de publicación. Este apartado describe el entorno de trabajo y cómo se reparte el código entre los repositorios del proyecto.
+
+\subsection{Herramientas de desarrollo}
+\label{subsec:herramientas-desarrollo}
+Todo el desarrollo se ha realizado en un único equipo con Windows, que es también el sistema al que se dirige la aplicación (RNF40). La tabla~\ref{tab:herramientas-desarrollo} resume las herramientas empleadas, agrupadas por ámbito.
+
+\begin{table}[H]
+	\centering
+	\caption{Herramientas de desarrollo por ámbito.}
+	\label{tab:herramientas-desarrollo}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.4cm}X@{}}
+		\toprule
+		\textbf{Ámbito} & \textbf{Herramienta} & \textbf{Uso} \\
+		\midrule
+		Firmware de la base & GNU Arm Embedded Toolchain (\texttt{arm-none-eabi-gcc}) y Make & Compilación y enlazado del firmware para el STM32F405. \\
+		& STM32 HAL, FreeRTOS y TinyUSB & Acceso a los periféricos del microcontrolador, planificación de tareas y pila USB. \\
+		& STM32CubeProgrammer & Grabación del firmware por DFU o por ST-Link. \\
+		\midrule
+		Firmware de la pedalera y el aro & Arduino IDE y \texttt{arduino-cli}, con el núcleo \texttt{arduino:avr} & Compilación de los programas para el ATmega32U4. \\
+		& Arduino Joystick Library 2.1.1 y Adafruit NeoPixel & Presentación como mando HID y control de la tira WS2812. \\
+		& avrdude & Grabación del firmware por el cargador de arranque. \\
+		\midrule
+		Aplicación & Python 3.11 y PySide6 (Qt~6) & Lenguaje y \textit{framework} de la interfaz. \\
+		& pyserial, hidapi y cryptography & Comunicación con los periféricos y verificación de las actualizaciones. \\
+		& Piper, Vosk y segno & Síntesis y reconocimiento de voz del ingeniero, y código QR del \textit{dash} móvil. \\
+		\midrule
+		Empaquetado & PyInstaller e Inno Setup~6 & Generación del ejecutable y del instalador de Windows. \\
+		\midrule
+		Diseño y fabricación & Autodesk Fusion 360 & Bocetos y modelado 3D de las piezas de los periféricos. \\
+		& Blender & Renders y escenas de los periféricos. \\
+		& Bambu Studio & Laminado de las piezas para su impresión 3D. \\
+		\midrule
+		Comunes & Git, GitHub y GitHub Actions & Control de versiones, integración continua y publicación. \\
+		& Visual Studio Code & Edición del código de los tres firmwares y de la aplicación. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\paragraph{Firmware de la base.}
+El firmware de la base no se compila con un entorno integrado, sino con la cadena de herramientas GNU para ARM y un \textit{Makefile} propio, adaptado del de OpenFFBoard \parencite{openffboard_github} y orientado a una sola placa, la MKS ODrive Mini. Sobre esa base se apoyan tres bibliotecas de terceros: la capa de abstracción del hardware (HAL) de ST, que da acceso a los periféricos del STM32F405; FreeRTOS, que planifica las tareas de tiempo real descritas en el apartado~\ref{subsec:arq-firmware}, y TinyUSB, que implementa la pila USB sobre la que se construye el dispositivo HID PID. El resultado es un fichero \texttt{.hex} que se graba con STM32CubeProgrammer. La primera vez se hace con la placa en modo DFU mediante el puente BOOT0 y, a partir de ahí, la aplicación invoca la misma herramienta para actualizarlo sin tocar la placa.
+
+\paragraph{Firmware de la pedalera y el aro.}
+Los dos periféricos basados en ATmega32U4 se programan con el entorno de Arduino. Durante el desarrollo se usó el Arduino IDE, mientras que en la integración continua se usa su versión de línea de comandos, \texttt{arduino-cli}, con el mismo núcleo y las mismas bibliotecas. Ambos usan la Arduino Joystick Library \parencite{arduino_joystick_library} para presentarse como mandos HID, y el aro añade la biblioteca Adafruit NeoPixel para gobernar la tira de LEDs. La versión de la Joystick Library se fija en la 2.1.1, que no está en el gestor de bibliotecas de Arduino y se instala directamente desde su repositorio. Al compilar se sobrescriben el identificador de producto y el nombre USB de cada placa, de modo que Windows y la aplicación distingan la pedalera del aro aunque ambos usen el mismo microcontrolador (apartado~\ref{subsec:identidad-usb}). Para grabarlos, la aplicación incluye su propia copia de avrdude, por lo que el usuario no necesita instalar el entorno de Arduino.
+
+\paragraph{Aplicación.}
+La aplicación está escrita en Python~3.11 con PySide6, el enlace oficial de Qt~6 para Python. La versión de PySide6 se acota entre la 6.6 y la 6.11, porque la 6.12.0 introdujo un fallo interno de gestión de memoria que cerraba la aplicación al dibujar. El resto de dependencias se reduce a lo imprescindible: pyserial para el puerto serie de la pedalera y el aro, hidapi para el canal \textit{vendor} de la base, cryptography para verificar la firma de las actualizaciones, Vosk y Piper para el reconocimiento y la síntesis de voz del ingeniero y segno para generar el código QR con el que se vincula el móvil. Las dos últimas son opcionales, es decir, si faltan, la aplicación recurre al reconocimiento de voz de Windows o muestra la dirección en texto. Para los datos de los simuladores no se usa ninguna biblioteca externa, sino los módulos estándar de Python para la memoria compartida y los \textit{sockets} UDP.
+
+\paragraph{Automatización.}
+Las operaciones habituales se lanzan con una misma orden desde la raíz del proyecto, mediante unos \textit{scripts} en Python para ejecutar la aplicación, compilar uno o todos los firmwares, pasar las pruebas y generar el instalador. La versión de cada componente se define en un único fichero, \texttt{versions.json}, y un \textit{script} la propaga a la aplicación, a los firmwares y al instalador, de modo que nunca quedan desalineadas. Cada vez que se sube un cambio, GitHub Actions \parencite{github_docs} repite el proceso en servidores limpios: compila los tres firmwares, comprueba que las versiones coinciden, verifica que el protocolo de la base es idéntico en el firmware y en la aplicación, y ejecuta los 142 ficheros de pruebas automáticas de la aplicación. Un cambio que rompe cualquiera de estos pasos se detecta antes de llegar a una versión publicada. El proceso de publicación se describe en el apartado~\ref{subsec:empaquetado}.
+
+\subsection{Estructura de los repositorios}
+\label{subsec:estructura-repositorios}
+El proyecto se reparte en dos repositorios de GitHub, cada uno con un público distinto: uno privado con el código y otro público con las descargas. La tabla~\ref{tab:repositorios} resume su contenido.
+
+\begin{table}[H]
+	\centering
+	\caption{Repositorios del proyecto.}
+	\label{tab:repositorios}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{1.8cm}X@{}}
+		\toprule
+		\textbf{Repositorio} & \textbf{Visibilidad} & \textbf{Contenido} \\
+		\midrule
+		VH-SimRacing & Privado & Código fuente de los tres firmwares y de la aplicación, \textit{scripts} de compilación, pruebas y flujos de integración continua. \\
+		VH-SimGrid & Público & Canal oficial de descargas: instrucciones, capturas y, en sus \textit{releases}, el instalador y los firmwares de cada versión. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+La separación entre el repositorio del código y el de las descargas es deliberada. El público ofrece al usuario un único sitio desde el que descargar el sistema, sin el ruido del código, y en él se publican solo binarios firmados. El código permanece en el repositorio privado, de acuerdo con la licencia de uso personal con la que se distribuye el sistema. El enlace entre ambos es automático, porque al crear una versión en el privado, el flujo de publicación compila los binarios y crea la misma versión en el público.
+
+\paragraph{Un único repositorio para todo el código.}
+Los tres firmwares y la aplicación conviven en el mismo repositorio. Se eligió esta organización porque firmware y aplicación están acoplados por sus protocolos. Un comando nuevo en el canal \textit{vendor} de la base, por ejemplo, exige cambiar a la vez el firmware y el enlace de la aplicación. En un mismo repositorio, ambos cambios van en un único \textit{commit} y la integración continua comprueba que siguen coincidiendo. Con repositorios separados, sería fácil publicar una aplicación que habla un protocolo que el firmware todavía no entiende.
+
+\paragraph{Código propio y de terceros.}
+El firmware de la base combina código de terceros con código propio. El soporte de la placa, las bibliotecas de ST y FreeRTOS, el núcleo de control del motor de ODrive \parencite{odrive_github} y la pila TinyUSB se mantienen separados, con cambios mínimos y localizados. Lo específico de este proyecto se concentra en un módulo propio: el manejador de los informes HID PID, el motor de efectos, los filtros, la tarea de fuerza con las protecciones y el protocolo del canal \textit{vendor}. Esta separación permite identificar con facilidad qué se ha escrito y qué se ha reutilizado, lo que es necesario para respetar las licencias de cada componente.
+
+\paragraph{Ramas y versiones.}
+La rama principal, \texttt{main}, contiene siempre una versión que compila y supera las pruebas. Las funcionalidades grandes, como el ingeniero de pista, se desarrollan en ramas propias y se integran en \texttt{main} cuando están terminadas. Cada versión publicada se marca con una etiqueta \texttt{v}\emph{X}.\emph{Y}.\emph{Z}, siguiendo el versionado semántico descrito en la sección~\ref{sec:metodologia-gestion}, y es esa etiqueta la que pone en marcha el flujo de publicación. Hasta la versión 0.11.0 se han publicado 19 versiones. Las versiones anteriores a la 0.2.6, que corresponden a la puesta en marcha de la base, se desarrollaron directamente sobre el hardware sin control de versiones. Su historia se reconstruyó después en el fichero \texttt{CHANGELOG.md}, que sirve como registro de toda la evolución del sistema.
+
 
 \section{Implementación de los componentes}
-\subsubsection{Componente 1}
-Texto.
+\label{sec:implementacion-componentes}
+Esta sección recorre la construcción de cada componente del ecosistema en el orden en que se apoyan unos en otros. Empieza por la fabricación y el montaje de los tres periféricos. Sigue con el firmware de cada periférico, empezando por la base, que es el más complejo y el más delicado por su seguridad, y continuando con la pedalera y el aro. Termina con la aplicación, que se comunica con los tres, y con su empaquetado para distribuirla.
+
+\subsection{Fabricación y montaje de los periféricos}
+\label{subsec:fabricacion}
+Las piezas de los tres periféricos se han fabricado siguiendo el criterio presentado en el apartado~\ref{subsec:criterios-diseno}: validar cada forma primero en materiales baratos y fáciles de trabajar, y fabricarla en su material definitivo solo cuando está decidida. La figura~\ref{fig:proceso-fabricacion} resume el proceso que ha seguido cada pieza. El diseño parte de un boceto y un modelo 3D en Fusion 360, y de él sale un prototipo en el material que mejor se adapta a lo que hay que comprobar. Si el prototipo revela un problema, se corrige el modelo y se fabrica otro. Cuando la pieza queda validada, se imprime en ABS, se le da su acabado y se monta con el resto del periférico.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		font=\small,
+		paso/.style={draw=tintasecundaria, rounded corners=3pt, fill=white, align=center,
+			text width=2.1cm, minimum height=1.2cm, inner sep=3pt},
+		flecha/.style={-{Stealth[length=2.4mm]}, line width=1.1pt, serie1},
+		vuelta/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, serie2, dashed},
+		etiqueta/.style={font=\scriptsize, inner sep=1.5pt, align=center},
+		]
+		\node[paso] (cad)   at (0,0)    {\textbf{Diseño}\\ Fusion 360};
+		\node[paso] (proto) at (2.8,0)  {\textbf{Prototipo}\\ EPS, madera\\ o PLA};
+		\node[paso] (valid) at (5.6,0)  {\textbf{Validación}\\ medidas,\\ ergonomía, ajustes};
+		\node[paso] (abs)   at (8.4,0)  {\textbf{Pieza final}\\ ABS};
+		\node[paso] (acab)  at (11.2,0) {\textbf{Acabado}\\ textura o\\ vapor de acetona};
+		\node[paso] (mont)  at (11.2,-2.3) {\textbf{Montaje}\\ electrónica\\ y conjunto};
+		
+		\draw[flecha] (cad) -- (proto);
+		\draw[flecha] (proto) -- (valid);
+		\draw[flecha] (valid) -- (abs);
+		\draw[flecha] (abs) -- (acab);
+		\draw[flecha] (acab) -- (mont);
+		\draw[vuelta] (valid.south) -- ++(0,-1.0) -| node[etiqueta, pos=0.25, below]{se corrige el modelo} (cad.south);
+	\end{tikzpicture}
+	\caption{Proceso de fabricación de cada pieza. (Fuente propia)}
+	\label{fig:proceso-fabricacion}
+\end{figure}
+
+\paragraph{Materiales de prototipado.}
+Cada material de prototipado cumple una función distinta dentro del proceso:
+\begin{itemize}
+	\item \textbf{Poliestireno expandido de alta densidad.} Se usa para tallar a mano las formas geométricas complejas, sobre todo la del aro. Un volante de tipo Fórmula combina empuñaduras, curvas en varias direcciones y superficies que deben adaptarse a la mano, y esa forma es difícil de acertar directamente en un programa de CAD. Un bloque de poliestireno se corta y se lija con facilidad, esto nos permite talar las formas y ver las dimensiones y ergonomia.
+	\item \textbf{Madera.} Se usa sobre todo para los pedales. Es rígida, admite tornillos y se corta y se taladra con facilidad, por lo que permite construir los brazos y la base de la pedalera y probar sobre ellos el recorrido, la inclinación y la separación de los pedales, así como probar de manera rápida las diferentes tecnologías posibles y descartar de manera rápida dichas soluciones.
+	\item \textbf{PLA impreso en 3D.} Se usa para el resto de prototipos, ya con el modelo 3D terminado. Reproduce el modelo con exactitud y se imprime rápido y sin dificultad, lo que lo hace adecuado para comprobar los ajustes finos como la posición de la electrónica, que los tornillos coinciden con sus agujeros, que las piezas encajan entre sí y diferentes configuraciones de impresión para mejorar la dureza, ahorro de materiales y acabados.
+\end{itemize}
+
+Los prototipos de poliestireno y madera fueron los primeros en construirse. Permitieron ver de forma física los tamaños y las formas de cada periférico y probar con rapidez distintas distribuciones de sus elementos antes de dibujar nada en el ordenador. Con esa información se pasó al modelo 3D, que evolucionó en dos etapas:
+\begin{itemize}
+	\item \textbf{Modelo de referencia.} El primer prototipo del aro en PLA partió del modelo 3D del volante incluido en el videojuego oficial de Fórmula~1. Sirvió como referencia para comparar sus medidas con las de los prototipos tallados y comprobar que las proporciones elegidas eran realistas.
+	\item \textbf{Diseño propio.} A continuación, el aro se modeló desde cero. Este nuevo diseño tiene en cuenta lo que el modelo de referencia no contemplaba: el alojamiento de la electrónica, la ergonomía para la mano del piloto y el uso de elementos estandarizados, como la pantalla, la tornillería, el sistema de desmontaje rápido, los botones y el resto de la electrónica. Son piezas comerciales con medidas fijas, por lo que el modelo se construye alrededor de ellas y no al revés.
+\end{itemize}
+
+Los prototipos en PLA del diseño propio se fueron afinando versión a versión para mejorar su construcción: los ajustes entre piezas, el montaje y la configuración de la impresión. Todos estos cambios se hicieron sin alterar la estética definida desde el principio, de modo que la pieza final conserva la forma que se decidió en los primeros prototipos.
+
+\begin{figure}[H]
+	\centering
+	% TODO: fotos de los prototipos (EPS, madera y PLA), lado a lado
+	\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Fotos del aro tallado en poliestireno, la pedalera de madera y prototipos en PLA}}
+	\caption{Prototipos de los periféricos en poliestireno, madera y PLA. (Fuente propia)}
+	\label{fig:prototipos}
+\end{figure}
+
+\paragraph{Piezas finales.}
+Las piezas validadas pasan a imprimirse en su material final, el ABS. A diferencia del PLA, el ABS resiste bien los golpes, los esfuerzos continuados y las temperaturas altas, tres condiciones presentes en unos periféricos que se someten a esfuerzo durante horas y, en el caso de la base, alojan un motor que se calienta. El PLA se reserva para las piezas decorativas, que no soportan cargas y en las que pesa más que sea barato y fácil de imprimir.
+
+Todas las piezas se imprimen en una Bambu Lab P1S y se laminan con Bambu Studio. El ABS es más exigente de imprimir que el PLA, porque al enfriarse se contrae y, si lo hace de forma desigual, la pieza se despega de la cama, se deforma en las esquinas o se agrieta entre capas. Por eso se imprime con la impresora cerrada, de modo que el aire que rodea la pieza se mantenga caliente y la pieza se enfríe de forma lenta y uniforme. La tabla~\ref{tab:parametros-impresion} recoge los parámetros empleados para cada material.
+
+\begin{table}[H]
+	\centering
+	\caption{Parámetros de impresión por material en la Bambu Lab P1S.}
+	\label{tab:parametros-impresion}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{1.8cm}X@{}}
+		\toprule
+		\textbf{Parámetro} & \textbf{Bambu ABS} & \textbf{Bambu PLA Basic} & \textbf{Motivo} \\
+		\midrule
+		Temperatura de la boquilla & 240--280\,ºC & 190--230\,ºC & El ABS funde a mayor temperatura que el PLA. \\
+		Temperatura de la cama & 90--100\,ºC & 35--45\,ºC & Una cama caliente mantiene la primera capa adherida mientras el resto de la pieza se enfría. \\
+		Ventilador de capa & 0--80\,\% & 100\,\% & En el ABS se reduce para que las capas no se enfríen demasiado rápido y se separen. \\
+		Cámara & Cerrada & Abierta & El ABS necesita aire caliente alrededor de la pieza; en el PLA, el calor acumulado puede ablandar el filamento antes de llegar a la boquilla. \\
+		Secado del filamento & 80\,ºC, 8\,h & 55\,ºC, 8\,h & Ambos absorben humedad del aire, que produce burbujas y una superficie rugosa. \\
+		Altura de capa & 0,20\,mm & 0,20\,mm & Equilibrio entre el acabado de la superficie y el tiempo de impresión. \\
+		Perímetros & 5 & 2 & Las paredes concentran la resistencia de la pieza. \\
+		Relleno & 30\,\% & 15\,\% & Más relleno en las piezas que soportan cargas y menos en las decorativas, para ahorrar material y tiempo. \\
+		\bottomrule
+	\end{tabularx}
+	\par\smallskip
+	\footnotesize Los rangos de temperatura, ventilación y secado son los recomendados por el fabricante del filamento \parencite{bambu_abs, bambu_pla_basic}.
+\end{table}
+
+\paragraph{Acabados.}
+Según la pieza, se usan tres acabados distintos:
+\begin{itemize}
+	\item \textbf{Textura de fibra de carbono.} Las piezas vistas llevan un acabado que imita la fibra de carbono. Se consigue con BumpMesh \parencite{bumpmesh}, que aplica un mapa de textura a la superficie del modelo y la desplaza según el dibujo del tejido antes de laminarlo. El relieve se imprime como parte de la pieza, por lo que no se desgasta con el uso.
+	\item \textbf{Vapor de acetona.} Las piezas de acabado liso se exponen a vapor de acetona en un recipiente cerrado. La acetona disuelve la capa más superficial del ABS, que se funde y vuelve a solidificar, y borra las líneas de las capas hasta dejar una superficie pulida. Como un exceso de vapor redondea las aristas y altera las medidas, la exposición se limita a una hora y media, y después la pieza se deja secar durante un día en un lugar seco y ventilado.
+	\item \textbf{Espuma de piel integral.} Las empuñaduras del aro se recubren de espuma flexible de piel integral, un poliuretano que al curar forma un núcleo blando y una piel exterior lisa y resistente. La espuma se inyecta en unos moldes que contienen el alma de la empuñadura, y la pieza resultante se atornilla al aro.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	% TODO: foto de una pieza con textura de carbono y otra alisada con acetona
+	\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Pieza con textura de fibra de carbono y pieza alisada con vapor de acetona}}
+	\caption{Acabados de las piezas finales en ABS. (Fuente propia)}
+	\label{fig:acabados}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	% TODO: foto de una pieza con textura de carbono y otra alisada con acetona
+	\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Pieza con textura de fibra de carbono y pieza alisada con vapor de acetona}}
+	\caption{Acabados de las piezas finales en ABS. (Fuente propia)}
+	\label{fig:acabados}
+\end{figure}
+
+\subsection{Montaje de la electrónica}
+\label{subsec:montaje-electronica}
+Cada periférico se ha construido con una solución electrónica distinta, elegida según la complejidad de su cableado: una placa de prototipos perforada en la pedalera, una placa de circuito impreso comercial en el aro y la propia controladora en la base. Todas las conexiones entre componentes se hacen con conectores Dupont de paso 2,54~mm, en lugar de soldar los cables directamente. Así cada sensor, \textit{encoder} o placa puede desconectarse y sustituirse por separado, de acuerdo con el criterio de modularidad y reparabilidad del apartado~\ref{subsec:criterios-diseno}, y el montaje y las pruebas se hacen por partes. La figura~\ref{fig:electronica-montada} muestra el resultado.
+
+\paragraph{Pedalera VH Axis.}
+La pedalera tiene pocas conexiones, por lo que su electrónica se ha montado sobre una placa de prototipos perforada. Sobre ella se sueldan el Arduino Micro y el amplificador INA333 de la célula de carga, junto con las conexiones de alimentación y señal de los tres sensores. El acelerador y el embrague, con sus sensores de efecto Hall, llegan a las entradas analógicas A3 y A2, y la salida del INA333 llega a la entrada A1.
+
+\paragraph{Aro VH Formula Apex.}
+El aro reúne muchos más mandos en muy poco espacio, y cablear su matriz a mano en una placa perforada sería laborioso y propenso a errores. Por eso se ha usado una placa de circuito impreso comercial, la ZS-Wheel v2.5 \parencite{zswheel}, diseñada para volantes de simulación. La placa mide $76 \times 54{,}5$~mm, aloja un Arduino Pro Micro con el mismo ATmega32U4 y trae ya trazada la matriz de $5 \times 5$ pulsadores: las filas van a los pines 2, 3, 4, 5 y 7, y las columnas a los pines 16, 14, 15, 20 y 21. También incluye grupos de conexión para \textit{encoders} y un conector para la tira de LEDs, con alimentación y la línea de datos del pin 10. La matriz de la placa no lleva diodos, y se ha añadido uno en serie con cada pulsador, con el cátodo hacia la columna, para que pulsar varios botones a la vez no produzca pulsaciones fantasma.
+
+La placa está pensada para un máximo de cuatro \textit{encoders} conectados directamente al microcontrolador, insuficientes para este aro. La solución ha sido añadir el expansor MCP23017, que conecta ocho \textit{encoders} EC11 a sus 16 entradas, dos por cada uno. El expansor se comunica por I2C, pero en el ATmega32U4 el I2C por hardware solo puede usar los pines 2 y 3, que en esta placa ya son las dos primeras filas de la matriz. Por eso el expansor se conecta a los pines 0 y 1, que la placa lleva al conector del cuarto \textit{encoder}, y el firmware implementa el protocolo I2C por software (apartado~\ref{subsec:fw-aro}). Así se añaden ocho \textit{encoders} sin modificar las pistas de la placa. Un noveno \textit{encoder} se conecta directamente a los pines 6 y 8, a través de otro de los grupos de conexión de la placa.
+
+La tira de LEDs está formada por 22 LEDs WS2812 en encapsulado de 5~mm, repartidos alrededor del frontal: tres a cada lado, trece arriba y tres abajo. La pantalla se conecta directamente al ordenador por HDMI y se alimenta por USB, sin pasar por la placa.
+
+\paragraph{Base VH Grid DD15.}
+La base no necesita placa propia, porque toda la electrónica de potencia y control está integrada en la controladora MKS ODrive Mini v1.0. El montaje consiste en conectar a ella el resto de componentes: las tres fases del motor de buje, que tiene 15 pares de polos; el encoder óptico de 600 pulsos por vuelta, que en cuadratura da 2400 cuentas por vuelta; y la fuente de alimentación de 24~V. Con este conjunto, la base entrega un par de hasta 15~N\,m.
+
+\begin{figure}[H]
+	\centering
+	% TODO: fotos del interior: placa perforada de la pedalera, PCB del aro con el expansor y conexiones de la ODrive
+	\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Electrónica montada de la pedalera, el aro y la base}}
+	\caption{Electrónica montada de los tres periféricos. (Fuente propia)}
+	\label{fig:electronica-montada}
+\end{figure}
+
+\subsection{Firmware de la base VH Grid DD15}
+\label{subsec:fw-base}
+El firmware de la base es la pieza de software más delicada del ecosistema, porque gobierna un motor capaz de lesionar al piloto si el control falla. Este apartado describe cómo se ha construido sobre la arquitectura presentada en el apartado~\ref{subsec:arq-firmware}: el origen del firmware, el lazo de control del motor, el dispositivo HID PID con su motor de efectos, el procesado de la fuerza, la compensación del \textit{cogging}, la configuración en vivo, los sistemas de seguridad y la actualización desde la aplicación.
+
+\paragraph{De FFBeast a un firmware propio sobre ODrive.}
+Las primeras pruebas de la base se hicieron con FFBeast, un firmware ya existente para convertir una controladora ODrive en una base de \textit{force feedback} con un único microcontrolador. Sirvió para comprobar que el motor, el encoder y la MKS ODrive Mini eran capaces de mover un volante con la calidad esperada. Sin embargo, FFBeast tenía dos limitaciones para este proyecto. La primera es que es de código cerrado, por lo que no permite añadir un canal de configuración propio para la aplicación, ni la compensación del \textit{cogging}, ni las protecciones que exige este proyecto, ni adaptar su comportamiento al resto del ecosistema. La segunda es que su diseño es híbrido, pensado tanto para simuladores de vuelo como de coches: la base aparecía en Windows con dos ejes, y al pilotar se producían interferencias entre ellos que impedían controlar el volante con la precisión deseada. Por eso se decidió escribir un firmware propio que hiciera lo mismo, partiendo de componentes de código abierto en lugar de partir de cero.
+
+El firmware resultante reúne tres piezas en un solo microcontrolador, como hace FFBeast:
+\begin{itemize}
+	\item \textbf{El núcleo de control del motor de ODrive} \parencite{odrive_github}, en su versión 0.4.9, junto con el soporte de la placa ODrive v3, de la que la MKS ODrive Mini es compatible. Se eligió esta versión y no la 0.5, más reciente, porque su núcleo de control está menos acoplado al resto del firmware de ODrive y se puede separar casi sin modificaciones. Se conserva el control del motor, el encoder y la gestión de la configuración, y se eliminan la pila USB original de ODrive y sus interfaces de comunicación (CAN, UART y puerto serie USB), que este proyecto no usa.
+	\item \textbf{La pila USB TinyUSB y el descriptor HID PID de OpenFFBoard} \parencite{openffboard_github}, de licencia MIT, que permiten a la placa presentarse ante Windows como un volante con \textit{force feedback}.
+	\item \textbf{Código propio}, que une las dos piezas anteriores: el manejador de los informes HID PID, el motor de efectos de un eje, la cadena de procesado de la fuerza, las protecciones, la compensación del \textit{cogging} y el canal \textit{vendor} de configuración.
+\end{itemize}
+
+Integrar estas piezas obligó a reorganizar el arranque de la placa. En el firmware original de ODrive, la comunicación USB solo se inicia cuando el motor ha terminado de arrancar, de modo que cualquier fallo del motor dejaba la placa invisible para el ordenador y sin forma de diagnosticarla. En el firmware propio, la tarea de USB y fuerza se crea antes que la del motor y es independiente de ella: la base siempre aparece en Windows, y la tarea de fuerza solo accede al motor cuando este está listo. Los problemas concretos de esta puesta en marcha se recogen en la sección~\ref{sec:desafios}.
+
+\paragraph{Control de par a 8~kHz.}
+El motor se controla mediante control vectorial (FOC), heredado del núcleo de ODrive. El temporizador del microcontrolador genera la modulación PWM de las tres fases a 24~kHz y, cada tres periodos, dispara la medida de la corriente de las fases. Con cada medida, la tarea de control, que es la de mayor prioridad del sistema, lee la posición del encoder, transforma las corrientes de las fases a los ejes del rotor y calcula con dos reguladores PI las tensiones que hay que aplicar. El lazo se cierra así 8000 veces por segundo.
+
+La base trabaja en modo de control de corriente. El par del motor es proporcional a la corriente, de modo que fijar la corriente equivale a fijar la fuerza que siente el piloto en el volante. La tarea de fuerza, que se ejecuta cada milisegundo, calcula la corriente pedida a partir de los efectos y las protecciones y la deja como consigna del lazo. El lazo a 8~kHz la mantiene entre una consigna y la siguiente y le suma una corrección propia que depende de la posición, la compensación del \textit{cogging}, para la que una frecuencia de 1~kHz no sería suficiente. Para ello se ha añadido un punto de enganche en el regulador de ODrive, descrito en el apartado de \textit{anti-cogging}.
+
+Sobre la configuración de fábrica del núcleo de ODrive se ajustaron varios parámetros para este motor y este encoder:
+\begin{itemize}
+	\item \textbf{Resolución del encoder.} El encoder óptico de 600 pulsos por vuelta se lee en cuadratura, contando los flancos de sus dos canales, lo que da 2400 cuentas por vuelta.
+	\item \textbf{Pares de polos.} El número de pares de polos del motor se detecta automáticamente durante la calibración, en lugar de fijarlo en el código. En este motor son 15.
+	\item \textbf{Límite de corriente.} Se elevó de los 10~A por defecto a 16~A, porque el límite original recortaba la fuerza máxima disponible.
+	\item \textbf{Calibración al arrancar.} Al encenderse, la base mide la resistencia del motor y la posición del encoder respecto a las fases antes de cerrar el lazo. La tensión máxima de la medida de resistencia se subió a 6~V, porque con el motor caliente la medida fallaba de forma intermitente.
+\end{itemize}
+
+\paragraph{Dispositivo HID PID y motor de efectos.}
+La base se presenta ante Windows como un volante con \textit{force feedback} siguiendo la especificación HID PID (\textit{Physical Interface Device}), que es la que usa DirectInput para comunicarse con los dispositivos de fuerza. En este protocolo, el juego no envía fuerzas ya calculadas, sino descripciones de efectos: crea un efecto, le asigna sus parámetros, lo arranca y lo detiene, y es el dispositivo quien calcula la fuerza resultante en cada instante. La gestión de estos informes se ha adaptado de OpenFFBoard y la implementa un manejador propio que traduce cada informe del juego en una operación sobre el motor de efectos:
+\begin{itemize}
+	\item \textbf{Creación y liberación.} El juego pide crear un efecto de un tipo determinado y la base le asigna un hueco libre de una tabla de 40 efectos, cuyo índice devuelve al juego para que lo use en el resto de informes.
+	\item \textbf{Parámetros.} Informes distintos fijan los parámetros comunes del efecto (duración, ganancia y dirección), los específicos de cada tipo (magnitud, periodo, fase, desplazamiento, rampa o condiciones) y su envolvente de ataque y desvanecimiento.
+	\item \textbf{Control.} El juego arranca o detiene cada efecto, activa o desactiva la fuerza de todo el dispositivo y fija una ganancia global que escala todos los efectos.
+\end{itemize}
+
+El motor de efectos es una biblioteca propia de un solo eje. Sus fórmulas parten de las de OpenFFBoard, pero se ha eliminado su estructura para varios ejes y se han reescrito los efectos que no funcionaban bien con este hardware. Cada milisegundo recorre la tabla, descarta los efectos inactivos o caducados y calcula la fuerza de cada uno de los activos a partir del tiempo transcurrido y del estado del volante: la posición, la velocidad y la aceleración. La velocidad que entrega el encoder de 600 pulsos es ruidosa, por lo que se suaviza con un filtro paso bajo de primer orden antes de usarla, y la aceleración se obtiene derivando esa velocidad filtrada y suavizándola de nuevo. La tabla~\ref{tab:efectos} resume los efectos implementados.
+
+\begin{table}[H]
+	\centering
+	\caption{Efectos implementados en el motor de efectos de la base.}
+	\label{tab:efectos}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.6cm}X@{}}
+		\toprule
+		\textbf{Efecto} & \textbf{Depende de} & \textbf{Cálculo} \\
+		\midrule
+		Fuerza constante & Tiempo & La magnitud que envía el juego, interpolada entre muestras y filtrada (ver más abajo). Es el efecto principal de los simuladores. \\
+		Rampa & Tiempo & Varía linealmente entre un nivel inicial y uno final durante la duración del efecto. \\
+		Periódicos: seno, cuadrada, triangular y diente de sierra & Tiempo & Onda de magnitud, periodo, fase y desplazamiento dados. Se usan para vibraciones, como el motor o los pianos. \\
+		Muelle & Posición & Fuerza proporcional a la distancia a un punto central, con coeficientes distintos a cada lado, zona muerta y saturación. \\
+		Amortiguador & Velocidad & Fuerza proporcional a la velocidad y opuesta a ella. \\
+		Fricción & Velocidad & Fuerza opuesta al movimiento, que crece linealmente desde cero hasta una velocidad pequeña y se mantiene constante a partir de ella. \\
+		Inercia & Aceleración & Fuerza opuesta a la aceleración, con saturación. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Los efectos que dependen del tiempo admiten además una envolvente: la fuerza crece desde un nivel de ataque hasta su magnitud al empezar y decae hasta un nivel de desvanecimiento al terminar. Sobre esta base, se hicieron cuatro cambios importantes respecto a las fórmulas originales:
+\begin{itemize}
+	\item \textbf{Interpolación de la fuerza constante.} Los simuladores actualizan la fuerza constante entre 60 y 400 veces por segundo, muy por debajo del milisegundo de la base, y el volante notaba cada actualización como un pequeño escalón. Ahora, cuando llega un valor nuevo, la base mide el tiempo transcurrido desde el anterior y avanza en línea recta del valor viejo al nuevo en ese mismo tiempo. La fuerza llega al nuevo valor justo cuando se espera la siguiente muestra, de modo que los escalones desaparecen sin añadir retardo. Después, un filtro paso bajo de segundo orden, con la frecuencia de corte configurable, suaviza el resto.
+	\item \textbf{Fricción.} La fórmula original cambia bruscamente de signo cuando la velocidad pasa por cero, y con el ruido del encoder el volante vibraba en reposo. La nueva fricción crece de forma lineal hasta unas 120 cuentas por segundo y solo a partir de ahí es constante, lo que elimina la vibración.
+	\item \textbf{Amortiguador.} OpenFFBoard filtra la salida del amortiguador porque trabaja con la velocidad sin filtrar. Aquí la velocidad ya llega filtrada, y añadir un segundo filtro retrasaba tanto la respuesta que, a unos 20--25~Hz, el amortiguador inyectaba energía en lugar de absorberla y el volante vibraba con fuerza. Se eliminó ese filtro y se añadió una zona muerta de 40 cuentas por segundo, que ignora el ruido del encoder con el volante quieto.
+	\item \textbf{Inercia.} Se reescribió para que dependa de la aceleración filtrada y no de la diferencia entre dos lecturas de velocidad, que con este encoder era demasiado ruidosa.
+\end{itemize}
+
+Por último, el motor de efectos devuelve la fuerza en dos canales separados, como se describe en el apartado~\ref{subsec:arq-firmware}. Por un lado van los efectos que dependen del tiempo o de la posición y, por otro, los que dependen del movimiento: el amortiguador, la fricción y la inercia. Estos últimos forman un lazo de realimentación con la velocidad del volante, y cualquier procesado adicional que los retrase o los amplifique puede volverlos inestables, por lo que no pasan por el ecualizador ni por la curva de respuesta.
+
+\paragraph{Procesado de la fuerza.}
+Una vez calculados los efectos, la tarea de fuerza aplica en cada milisegundo la cadena de procesado descrita en la figura~\ref{fig:cadena-fuerza}. Cada etapa corresponde a uno o varios parámetros que el usuario ajusta desde la aplicación, recogidos en la tabla~\ref{tab:parametros-base}:
+\begin{enumerate}
+	\item \textbf{Amortiguación base.} Al canal de movimiento se le suma una amortiguación propia de la base, proporcional a la velocidad filtrada y activa solo mientras el juego envía efectos. El juego y el volante forman un lazo cerrado, ya que la fuerza mueve el volante y el movimiento cambia la fuerza que calcula el juego, y sin esta amortiguación el lazo tendía a oscilar. Cuando no hay ningún juego en marcha, se puede activar en su lugar un muelle de centrado suave para el escritorio.
+	\item \textbf{Ecualizador.} La fuerza del juego pasa por seis filtros de pico en serie, centrados en 5, 10, 15, 25, 40 y 60~Hz, cada uno con su ganancia. Cada banda corresponde aproximadamente a un tipo de sensación: el peso de la dirección, los golpes de la carrocería, los pianos, el ABS, la hierba y la grava, y la textura fina del asfalto. El usuario puede así reforzar o atenuar cada sensación por separado.
+	\item \textbf{Curva de respuesta.} La magnitud de la fuerza se transforma con una curva de nueve puntos, repartidos cada 12,5~\% de la fuerza de entrada, entre los que se interpola linealmente. Después se aplica un exponente, que hace la respuesta más suave o más agresiva en las fuerzas pequeñas, y una fuerza mínima, que eleva las fuerzas pequeñas por encima del rozamiento propio del volante para que no se pierdan.
+	\item \textbf{Escalado a corriente.} La fuerza del juego se convierte en corriente según la fuerza máxima elegida por el usuario, y el canal de movimiento según esa misma fuerza máxima, pero limitada a 8~A, para que ningún ajuste convierta la amortiguación en una fuente de oscilaciones. A las dos se suma la fuerza del tope de giro, que tiene su propio presupuesto de corriente.
+\end{enumerate}
+
+El rango de giro no es una etapa de la cadena, pero determina cómo se calculan los efectos que dependen de la posición: la posición del volante se normaliza respecto a la mitad del rango configurado, de modo que el muelle y el tope de giro se adaptan solos al rango elegido. Entre las etapas anteriores se intercalan además las protecciones, que se describen más adelante en este mismo apartado. La base mide también qué parte de la fuerza máxima está pidiendo el juego. Cuando supera el 100~\%, la fuerza se está recortando, y la aplicación lo muestra al usuario para que ajuste la fuerza del juego o la de la base.
+
+\begin{table}[H]
+	\centering
+	\caption{Parámetros de la base configurables desde la aplicación.}
+	\label{tab:parametros-base}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{1.8cm}X@{}}
+		\toprule
+		\textbf{Parámetro} & \textbf{Rango} & \textbf{Defecto} & \textbf{Efecto} \\
+		\midrule
+		Rango de giro & 90--1440\,\textdegree & 900\,\textdegree & Giro total del volante de tope a tope. \\
+		Fuerza máxima & 0,1--15\,A & 2\,A & Corriente que corresponde a la fuerza máxima del juego. \\
+		Invertir fuerza y eje & Sí / No & No & Adaptan el sentido de la fuerza y del eje al convenio de cada juego. \\
+		Ganancia de muelle, amortiguador, fricción e inercia & 0--255 & 64, 64, 254 y 127 & Escalan cada efecto de condición respecto a lo que pide el juego. \\
+		Filtro de la fuerza constante & 1--500\,Hz & 500\,Hz & Frecuencia de corte del filtro paso bajo. \\
+		Interpolación & Sí / No & Sí & Interpolación de la fuerza constante entre muestras. \\
+		Amortiguación base & 0--255 & 60 & Amortiguación propia de la base frente a las oscilaciones. \\
+		Muelle de escritorio & 0--255 & 0 & Centrado suave cuando no hay ningún juego. \\
+		Ecualizador & 0--500\,\% por banda & 100\,\% & Ganancia de cada una de las seis bandas. \\
+		Curva de respuesta & 9 puntos, 0--100\,\% & Lineal & Forma de la respuesta de la fuerza. \\
+		Exponente & 0,5--2,0 & 1,0 & Suaviza o endurece la respuesta en las fuerzas pequeñas. \\
+		Fuerza mínima & 0--30\,\% & 0\,\% & Eleva las fuerzas pequeñas sobre el rozamiento del volante. \\
+		Rigidez del tope & 0--50 & 12 & Dureza del tope de giro. \\
+		Reposo automático & 0--3600\,s & 3\,s & Tiempo sin fuerza tras el que el motor se desactiva y deja de hacer ruido. \\
+		Centrado automático & Sí / No & No & Lleva el volante al centro tras la calibración. \\
+		\textit{Anti-cogging} & 0--255 & 0 & Intensidad de la compensación del \textit{cogging}. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\paragraph{\textit{Anti-cogging}.}
+El motor de buje tiene un \textit{cogging} apreciable es decir los imanes del rotor tienden a alinearse con los dientes del estátor, y el piloto nota esa atracción como pequeños escalones al girar el volante despacio. Como se adelantó en el apartado~\ref{subsec:diseno-base}, este defecto se corrige por software. El firmware mide cuánta corriente hace falta en cada posición para vencer el \textit{cogging} y, durante el uso, aplica esa misma corriente en sentido contrario, de modo que los escalones se anulan.
+
+La medida se hace con una calibración automática que el usuario lanza desde la aplicación, con el volante libre, y que dura unos 40 segundos:
+\begin{enumerate}
+	\item \textbf{Barrido.} La base gira el volante una vuelta completa en un sentido y otra en el sentido contrario a una velocidad lenta y constante, de unas 0,05 vueltas por segundo. Un regulador de posición le obliga a seguir esa velocidad, de modo que la corriente que tiene que aplicar en cada posición es justo la necesaria para vencer el \textit{cogging} y el rozamiento en ese punto.
+	\item \textbf{Agrupación por posición eléctrica.} El \textit{cogging} de un motor de imanes se repite en cada periodo eléctrico, es decir, cada vez que el rotor avanza un par de polos. Con 2400 cuentas por vuelta y 15 pares de polos, un periodo eléctrico ocupa 160 cuentas, así que las corrientes medidas se acumulan en 160 casillas según la posición dentro del periodo.
+	\item \textbf{Cancelación del rozamiento.} El rozamiento se opone siempre al movimiento y cambia de signo con el sentido de giro, mientras que el \textit{cogging} depende solo de la posición. Promediando en cada casilla la corriente medida en los dos sentidos, el rozamiento se cancela y queda solo el \textit{cogging}.
+	\item \textbf{Guardado.} El mapa resultante, de 160 valores en centésimas de amperio, se activa con la intensidad máxima y se guarda en la flash automáticamente, tras avisar con tres pitidos de que la calibración ha terminado. Si el volante se atasca durante el barrido, la calibración se cancela y no se modifica el mapa anterior.
+\end{enumerate}
+
+Indexar el mapa por la posición eléctrica tiene una ventaja importante. El encoder es incremental y no conoce su posición absoluta al encender, pero la calibración del motor que se ejecuta en cada arranque sí determina dónde empieza el periodo eléctrico. Anclando el mapa a ese punto, sigue siendo válido después de cada reinicio sin repetir la calibración. A cambio, no recoge las pequeñas diferencias entre imanes, aunque la componente que se repite en cada par de polos es la que más se nota en un motor de buje.
+
+La compensación no se aplica en la tarea de fuerza, sino en el propio lazo de control a 8~kHz, a través del punto de enganche añadido en el regulador de ODrive. En cada ciclo, ese punto lee la posición eléctrica, consulta el mapa y suma a la consigna la corriente correspondiente, escalada por la intensidad que haya elegido el usuario. Con el volante girando deprisa, la tarea de 1~kHz aplicaría la compensación varias posiciones tarde; a 8~kHz sigue al volante sin retraso apreciable. Durante la propia calibración la compensación se desactiva, para no falsear la medida.
+
+\paragraph{Configuración en vivo y guardado en flash.}
+El canal \textit{vendor} por el que la aplicación configura la base, con su formato y sus operaciones, se definió en el apartado~\ref{subsec:protocolo-base}. En el firmware, cada mensaje que llega por este canal lo recibe la pila USB y lo entrega a un manejador que distingue los tres tipos de operación:
+\begin{itemize}
+	\item \textbf{Lectura.} Devuelve el valor del parámetro o del dato de diagnóstico pedido.
+	\item \textbf{Escritura.} Recorta el valor al rango permitido de ese parámetro, lo escribe en la copia de la configuración en RAM y devuelve el valor aplicado. Como la tarea de fuerza lee esa copia en cada ciclo, el cambio tiene efecto en el milisegundo siguiente, aunque el juego esté en marcha, y un valor fuera de rango nunca llega al motor.
+	\item \textbf{Acción.} No se ejecuta en el momento, sino que activa una petición que la tarea de fuerza atiende en su siguiente ciclo. Así, operaciones como guardar la configuración, recalibrar o entrar en modo de actualización se ejecutan siempre desde la tarea que controla el motor, que puede llevarlo antes a un estado seguro.
+\end{itemize}
+
+Si el comando no existe o el valor no es válido, la respuesta lleva la marca de error. Entre los datos de diagnóstico que se pueden leer está el tiempo que lleva encendida la base, que permitió distinguir las desconexiones causadas por el cable USB de los reinicios de la placa.
+
+La configuración se guarda en la flash del microcontrolador aprovechando el mecanismo de ODrive, que almacena sus propios parámetros junto con una estructura añadida con los de la base, incluido el mapa del \textit{anti-cogging}, y los protege con un código de redundancia cíclica (CRC). Al arrancar, la base comprueba el CRC y, si no coincide, carga los valores de fábrica. Escribir en la flash detiene el microcontrolador durante unos milisegundos, lo bastante para que el lazo de control incumpla su plazo y el motor se detenga con un error. Por eso, antes de guardar, el firmware pasa el motor a reposo y lo vuelve a activar después. Por último, cuando una versión nueva del firmware añade parámetros a la estructura, el formato guardado cambia y el CRC deja de coincidir. Para no perder la configuración ni el mapa del \textit{anti-cogging} al actualizar, el firmware reconoce también el formato de la versión anterior y lo convierte al nuevo.
+
+\paragraph{Sistemas de seguridad.}
+Las protecciones de la base se presentaron en la tabla~\ref{tab:protecciones} junto con el requisito al que responde cada una. Todas se ejecutan en la tarea de fuerza, cada milisegundo, y sus umbrales se ajustaron sobre el hardware real, en sesiones de prueba monitorizadas en las que se provocaron a propósito las situaciones peligrosas como soltar el volante con fuerza aplicada, chocar en el juego, golpear los topes o cerrar el juego en plena curva. La tabla~\ref{tab:umbrales-protecciones} resume los valores finales, y a continuación se describe cómo actúa cada protección.
+
+\begin{table}[H]
+	\centering
+	\caption{Umbrales de las protecciones de la base.}
+	\label{tab:umbrales-protecciones}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.2cm}X@{}}
+		\toprule
+		\textbf{Protección} & \textbf{Se activa cuando} & \textbf{Respuesta} \\
+		\midrule
+		Sobrevelocidad & Más de 5,5 vueltas/s durante 200~ms & Corta el par y no rearma hasta bajar de 1 vuelta/s. \\
+		Vigilancia de la comunicación & 2~s sin informes del juego & Reduce la fuerza a cero en 0,7~s. \\
+		Entrada gradual & El juego activa los efectos & La fuerza crece de cero a su valor en 1,5~s. \\
+		Detector de oscilaciones & Oscilación de 16~Hz o más durante dos ventanas de 250~ms seguidas & Amortiguación de emergencia durante 1,5~s. \\
+		Tope de giro & El volante sobrepasa el rango & Pared firme con presupuesto propio de hasta 11~A; la mitad tras 5~s apoyado. \\
+		Limitador de regeneración & Tensión del bus por encima de 26~V & Reduce la corriente de frenado hasta anularla a 29~V. \\
+		Modelo térmico I$^2$t & Corriente media por encima de 8~A & Reduce la corriente hasta que la media vuelve a 8~A. \\
+		Temperatura de los transistores & Entre 100 y 120~\textdegree C & Reduce la corriente máxima hasta anularla. \\
+		Límite absoluto & Siempre & La consigna nunca supera 12~A. \\
+		Rearme tras un fallo & Error del motor durante la sesión & Rearme sin recalibrar, como máximo 3 veces por minuto. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subparagraph{Corte del par.}
+La protección más importante es la de sobrevelocidad. Si el piloto suelta el volante mientras el juego aplica fuerza, por ejemplo en un accidente, el motor lo hace girar sin oposición, y al volver a agarrarlo puede golpear las manos. En los choques más violentos el volante llega de forma legítima a 4 o 5 vueltas por segundo, por lo que el umbral se fijó en 5,5 vueltas por segundo mantenidas durante 200~ms. Al superarlo, la base anula la consigna, pasa el motor a reposo y cancela cualquier movimiento automático en curso. Las primeras versiones volvían a activar el motor en cuanto la velocidad bajaba del umbral, con el volante todavía girando, y cada rearme producía un tirón. Por eso ahora el motor no se rearma hasta que el volante baja de una vuelta por segundo.
+
+La vigilancia de la comunicación cubre el caso contrario: que el juego se cuelgue o se cierre dejando una fuerza aplicada, que de otro modo se mantendría indefinidamente. La base registra el momento en que llega cada informe del juego y, si pasan 2~s sin ninguno, reduce la fuerza a cero de forma progresiva en 0,7~s. El mismo mecanismo funciona en sentido inverso al empezar: cuando el juego activa los efectos, la fuerza crece desde cero en 1,5~s, de modo que el volante no da un golpe al cargar la partida.
+
+\subparagraph{Limitación de la corriente.}
+Las protecciones que limitan la corriente se aplican al final de la cadena, sobre la consigna total, como se justificó en el apartado~\ref{subsec:arq-firmware}:
+\begin{itemize}
+	\item \textbf{Limitador de regeneración.} Cuando la fuerza frena el giro del volante, el motor actúa como generador y devuelve energía a la alimentación. Sin una resistencia de frenado eficaz, esa energía eleva la tensión del bus hasta que la controladora se desactiva por sobretensión, cuyo umbral se fijó en 30~V. El limitador vigila la tensión y, por encima de 26~V, reduce de forma proporcional solo la corriente que frena el movimiento, hasta anularla a 29~V. La fuerza que acompaña al movimiento no se toca. En las pruebas, este limitador redujo las desconexiones por sobretensión de cinco en una sesión a ninguna en la siguiente.
+	\item \textbf{Modelo térmico del motor.} El motor no tiene sonda de temperatura, así que su calentamiento se estima a partir de la corriente. El firmware mantiene una media móvil del cuadrado de la corriente pedida, con una constante de tiempo de decenas de segundos, que representa el calor acumulado en los bobinados. Cuando esa media supera la de una corriente continua de 8~A, la consigna se multiplica por un factor que hace que la media converja a ese valor. Los picos cortos, como un golpe en un piano, pasan sin recorte, y solo se limita el esfuerzo mantenido.
+	\item \textbf{Temperatura de los transistores.} La controladora sí mide la temperatura de sus transistores con un termistor. El núcleo de ODrive reduce la corriente máxima de forma lineal entre 100 y 120~\textdegree C, hasta anularla.
+	\item \textbf{Límite absoluto.} Por último, la consigna se recorta a 12~A, sea cual sea su origen.
+\end{itemize}
+
+\subparagraph{Tope de giro.}
+Cuando el volante sobrepasa el rango configurado, la base genera un tope virtual que debe sentirse como una pared y no como un muelle. Para ello combina tres términos: una fuerza constante que se aplica en cuanto se cruza el límite, igual al 55~\% del máximo del tope, de modo que no hay una zona blanda en la que hundirse; un muelle muy rígido, que completa la fuerza en una fracción de grado; y una amortiguación fuerte, que absorbe el impacto para que el volante se detenga en el límite sin rebotar. La fuerza no aparece de golpe, porque un escalón de corriente provocaría un pico de tensión en el bus, sino que crece a 220~A/s, lo que la lleva al máximo en unos 50~ms. El tope tiene su propio presupuesto de corriente, de hasta 11~A, independiente de la fuerza máxima del juego, para que siga siendo firme aunque el usuario configure una fuerza baja. Si el volante se mantiene apoyado en el tope más de 5~s, la fuerza baja a la mitad para no calentar el motor innecesariamente.
+
+\subparagraph{Detector de oscilaciones.}
+El lazo que forman el juego y el volante puede entrar en oscilación: la fuerza mueve el volante, el movimiento cambia la fuerza y, si el retardo es suficiente, el volante empieza a vibrar cada vez con más amplitud. En las pruebas, esta oscilación aparecía entre 20 y 25~Hz. El detector cuenta cuántas veces cambia de sentido la velocidad del volante, ignorando las velocidades pequeñas, en ventanas de 250~ms. Ocho cambios en una ventana equivalen a una oscilación de 16~Hz o más, y si se repite en dos ventanas seguidas, la base aplica durante 1,5~s una amortiguación de emergencia y reduce a la cuarta parte los efectos de movimiento del juego, que con su retardo alimentan la oscilación. Exigir dos ventanas y 16~Hz evita confundir la oscilación con los pianos o las correcciones del piloto, de entre 4 y 12~Hz, que con un criterio anterior más sensible ablandaban el volante sin motivo.
+
+\subparagraph{Arranque seguro y rearme.}
+El motor solo se activa cuando la calibración del arranque ha terminado y el encoder está listo. Si la calibración no se completa, por ejemplo porque la placa recibió alimentación por USB antes que de la fuente, la base la reintenta cada 5~s, como máximo cinco veces y solo cuando la tensión del bus indica que la fuente está conectada.
+
+Si una protección de ODrive desactiva el motor en mitad de una sesión, por un choque violento o por forzar el tope, la base lo vuelve a activar sin recalibrar. Las primeras versiones repetían la calibración completa, que mueve el volante, con el piloto sujetándolo, algo potencialmente peligroso que ahora está prohibido. Estos rearmes se limitan a tres por minuto, para no entrar en un ciclo de fallos, y la aplicación los cuenta para el diagnóstico.
+
+Siempre que la base tiene que mover el volante por sí misma, lo hace con un movimiento suave: una consigna de posición que avanza a 0,6 vueltas por segundo, seguida con una corriente de 3~A como máximo y con un tiempo límite de 10~s. Este movimiento se usa para volver al centro a petición del usuario, tras la calibración si el usuario lo ha activado y, de forma obligatoria, cuando el volante queda fuera del rango, ya sea tras un rearme o al reducir el rango desde la aplicación. Sin él, el tope de giro devolvería el volante al rango de golpe. Si el juego empieza a enviar fuerzas durante el movimiento, este se cancela y las fuerzas del juego tienen prioridad.
+
+Por último, el encoder es incremental y no conoce su posición absoluta, por lo que el centro del volante es la posición en la que se encuentra al encenderse la base. La calibración del encoder, sin embargo, reorganiza internamente su cuenta, y en las primeras versiones el centro y los topes acababan desplazados varias vueltas tras calibrar. El firmware registra ahora ese desplazamiento y corrige el centro, de modo que el centro y los topes quedan fijos en las mismas posiciones físicas tras cualquier calibración.
+
+\paragraph{Actualización sin el puente BOOT0.}
+El STM32F405 incluye en su memoria de solo lectura un cargador de arranque de fábrica que permite grabar un firmware nuevo por USB mediante el protocolo DFU (\textit{Device Firmware Upgrade}). Para entrar en él, la forma habitual es colocar un puente en el pin BOOT0 de la placa y reiniciarla, lo que obliga a abrir la base cada vez que se quiere actualizar. Para cumplir el requisito RF32, la base entra en ese cargador por software, a petición de la aplicación, siguiendo el flujo de la figura del apartado~\ref{subsec:ux-firmware}:
+\begin{enumerate}
+	\item \textbf{Orden de actualización.} La aplicación envía la acción de entrar en modo de actualización por el canal \textit{vendor}. Como el resto de acciones, la atiende la tarea de fuerza, que primero espera a que la respuesta haya salido hacia el ordenador, para que la aplicación sepa que la orden ha llegado, y después pasa el motor a reposo.
+	\item \textbf{Reinicio hacia el cargador.} El firmware desactiva las interrupciones, escribe un valor clave en una variable de la RAM que no se borra al reiniciar y provoca un reinicio por software. Este mecanismo procede del firmware de ODrive. Al arrancar de nuevo, lo primero que hace el código de inicio es comprobar esa variable: si contiene el valor clave, la borra y salta directamente al cargador de la ROM en lugar de ejecutar el firmware. Desde el ordenador, la base desaparece como volante y reaparece como dispositivo DFU.
+	\item \textbf{Grabación.} La aplicación espera a que aparezca el dispositivo DFU y graba el firmware nuevo con la versión de línea de comandos de STM32CubeProgrammer. Durante unos 40~s reintenta la conexión cada segundo y medio, porque el tiempo que tarda Windows en reconocer el cargador varía de un equipo a otro. La grabación incluye una verificación del contenido escrito.
+	\item \textbf{Arranque del firmware nuevo.} Al terminar, STM32CubeProgrammer ordena al cargador que ejecute el firmware recién grabado, sin desconectar el cable. La base vuelve a aparecer como volante, repite la calibración del arranque y carga la configuración guardada, que se conserva porque la grabación no borra la zona de la flash donde se almacena.
+\end{enumerate}
+
+Si la grabación falla, la base se queda en el cargador de la ROM, que no se puede sobrescribir, por lo que siempre es posible repetir la actualización. La aplicación lo indica al usuario y le pide que desconecte y vuelva a conectar el USB antes de reintentar. El puente BOOT0 solo hace falta para la primera grabación, cuando la placa todavía no tiene el firmware propio. Las comprobaciones de versión y de integridad que hace la aplicación antes de grabar se describen en el apartado~\ref{subsec:impl-aplicacion}.
+
+\subsection{Firmware de la pedalera VH Axis}
+\label{subsec:fw-pedalera}
+El firmware de la pedalera se ejecuta en el ATmega32U4 del Arduino Micro y sigue la estructura de bucle principal descrita en el apartado~\ref{subsec:arq-firmware}. El bucle no tiene ninguna espera es decir gira tan rápido como puede y, en cada vuelta, comprueba si le toca ejecutar cada una de sus cuatro tareas, cada una con su propio reloj:
+\begin{itemize}
+	\item \textbf{Atender los comandos} que llegan por el puerto serie, en cada vuelta.
+	\item \textbf{Muestrear los pedales} cada milisegundo, contado con el reloj de microsegundos del microcontrolador.
+	\item \textbf{Enviar los ejes} al ordenador como mando HID, también cada milisegundo, que es el máximo que permite un dispositivo HID USB.
+	\item \textbf{Enviar el estado} por el puerto serie a la aplicación cada 20~ms, solo si hay un programa escuchando.
+\end{itemize}
+
+Que cada tarea tenga su propio reloj, en lugar de depender de lo que tarde una vuelta del bucle, es una decisión que surgió de un problema real. Las primeras versiones muestreaban en cada vuelta, y cualquier cambio en el código alteraba sin querer el filtrado de los pedales, cuya ventana depende del tiempo entre muestras. El caso más grave se describe en la sección~\ref{sec:desafios}.
+
+\paragraph{Lectura de los sensores y filtrado.}
+Los tres pedales se leen con el conversor analógico-digital del microcontrolador, de 10~bits: el acelerador y el embrague a través de sus sensores de efecto Hall y el freno a través del amplificador INA333 de la célula de carga, se utilizo el INA333 en contra del HX711 debido a que las pruebas realizadas con ambos amplificadores esta nos daba señales con retardos y poco precisas. Las medidas sobre la pedalera mostraron que el ruido de estas lecturas no es un temblor suave, sino picos aislados, en reposo, el acelerador se mantenía entre 520 y 521, pero un 9~\% de las lecturas saltaba de golpe a valores de hasta 582, casi siempre hacia arriba y durante una sola conversión. Una media móvil no elimina estos picos, sino que los reparte entre las muestras, y con el pequeño recorrido de los sensores Hall seguían moviendo el eje de forma visible. Por eso el filtrado se hace en dos etapas:
+\begin{enumerate}
+	\item \textbf{Eliminación de picos.} Cada muestra de un pedal es en realidad una ráfaga de siete conversiones seguidas, precedida de una conversión que se descarta, porque al cambiar de canal el conversor todavía conserva parte de la tensión del pedal anterior. Las siete lecturas se ordenan, se calcula su mediana, se descartan las que se alejan de ella más de tres cuentas y se promedian todas las demás. Las ráfagas las ejecuta el propio conversor por interrupciones, en segundo plano: el programa lanza una vuelta por los tres pedales cada milisegundo y recoge el resultado en la siguiente muestra. Para que la vuelta completa, de 24 conversiones, quepa en ese milisegundo, el reloj del conversor se subió de 125 a 500~kHz, sin pérdida de precisión apreciable.
+	\item \textbf{Media móvil.} Las muestras ya limpias se promedian en una media móvil de 32 valores. Con una muestra por milisegundo, la ventana es de 32~ms: reduce el ruido restante a menos de una quinta parte y su retardo medio, de 16~ms, equivale a un fotograma a 60~Hz y no se percibe al pisar.
+\end{enumerate}
+
+El acelerador recorre solo unas 23 cuentas del conversor entre el reposo y el fondo, de modo que redondear la lectura a cuentas enteras convertiría el eje en una escalera de 23 peldaños de un 4~\% cada uno. Para evitarlo, todo el cálculo conserva la parte fraccionaria: la ráfaga devuelve su media multiplicada por una escala fija, y la media móvil se usa sin truncar. Al pisar, el valor medio avanza en pasos de una treintaidosava parte de cuenta, y el escalón baja del 4~\% al 0,13~\%. Por la misma razón, la eliminación de picos promedia todas las lecturas sanas y no solo las centrales: el pequeño temblor de una cuenta que sobrevive actúa como \textit{dither} y permite que la media caiga entre dos cuentas.
+
+\paragraph{Calibración, curvas y zona muerta.}
+Cada pedal guarda tres datos de calibración, que la aplicación obtiene con la calibración guiada descrita en el apartado~\ref{subsec:ux-calibracion}: la lectura en reposo, la lectura a fondo y una zona muerta. Con ellos, el valor filtrado se transforma en tres pasos:
+\begin{enumerate}
+	\item \textbf{Normalización.} El recorrido útil empieza en el reposo más la zona muerta y termina en el fondo, y la lectura se convierte en una fracción entre 0 y 1 de ese recorrido. Mientras la lectura no supera la zona muerta, el pedal se considera en reposo. Si el fondo calibrado es menor que el reposo, porque el sensor está montado al revés, el cálculo funciona igual sin ningún ajuste adicional, ya que los signos se cancelan.
+	\item \textbf{Límite de la zona muerta.} La zona muerta se expresa en cuentas del conversor, pero el freno recorre cientos de cuentas y un sensor Hall solo unas docenas, por lo que el mismo valor puede ser insignificante en un pedal y ocupar medio recorrido en otro. El firmware la limita a un tercio del recorrido calibrado, de modo que siempre quedan dos tercios de pedal útil y el cálculo nunca divide por cero.
+	\item \textbf{Curva de respuesta.} La fracción pasa por una curva de siete puntos, situados cada sexta parte del recorrido, entre los que se interpola linealmente. Como los tramos son iguales, la posición dentro de cada tramo se obtiene multiplicando en lugar de dividir. No es un detalle menor: en el ATmega32U4, cada división en coma flotante cuesta unos 30~\textmu s y este cálculo se repite tres veces por milisegundo, por lo que la versión anterior, con varias divisiones por pedal, impedía que el bucle llegara a 1~kHz.
+\end{enumerate}
+
+El resultado de los tres pedales se envía en un único informe HID, con el acelerador, el embrague y el freno como ejes X, Y y Z, en un rango de 0 a 1023. Enviar los tres ejes juntos, en lugar de uno tras otro como hace por defecto la biblioteca Joystick, evita que el juego reciba estados mezclados, con un pedal actualizado y los otros todavía con el valor anterior.
+
+\paragraph{Embrague con campana.}
+El embrague planteó un problema propio de su montaje mecánico. En él, el imán no solo se acerca al sensor al pisar, sino que pasa por delante de él, es decir, la lectura sube hasta un máximo cuando el imán está justo enfrente y vuelve a bajar mientras se aleja. Una misma lectura puede corresponder así a un tercio de recorrido o a casi el fondo, y en el pico el sensor no indica hacia dónde se mueve el pedal. Además, la posición de ese pico variaba de una sesión a otra, entre 550 y 559 cuentas, con el mismo reposo y el mismo fondo.
+
+La solución es seguir el historial del pedal para saber en qué lado de la ``campana'' se encuentra: en la subida, del reposo al pico, el recorrido va de 0 a la fracción correspondiente al pico, y en la bajada, del pico al fondo, desde esa fracción hasta 1. El firmware cambia de lado cada vez que la lectura alcanza un máximo cerca del pico y empieza a bajar. El pico no se calibra ni se guarda, sino que se aprende desde que se conecta la pedalera, con la primera pisada a fondo, y se ajusta en cada pisada. Para no recortarlo, el lado de la campana se decide con una media corta, de 8 muestras, mientras que el valor que llega al juego sigue saliendo de la media de 32. Si el pedal pasa un tiempo en reposo, el firmware vuelve a la subida como medida de seguridad. La orientación de la campana tampoco se toma de la calibración, porque el sensor se desplaza unas cuentas entre sesiones, sino del propio movimiento del pedal: el pico sobresale mucho de los valores calibrados por un lado y el reposo apenas por el otro.
+
+\paragraph{Canal serie y guardado en EEPROM.}
+La pedalera se comunica con la aplicación por un puerto serie USB, que convive con el mando HID en el mismo cable. El protocolo, definido en el apartado~\ref{subsec:protocolo-pedalera-aro}, se basa en líneas de texto. La pedalera atiende tres comandos:
+\begin{itemize}
+	\item \textbf{\texttt{VER}} devuelve su identificación y la versión del firmware, que la aplicación compara con la que trae para ofrecer la actualización.
+	\item \textbf{\texttt{GETCAL}} devuelve la calibración activa.
+	\item \textbf{\texttt{CAL}} recibe una calibración completa, con 30 valores: el reposo, el fondo, la zona muerta y los siete puntos de la curva de cada pedal. Si el número de valores no es correcto responde con un error; si lo es, la aplica al instante, la guarda y responde con una confirmación.
+\end{itemize}
+
+Al mismo tiempo, la pedalera envía a la aplicación las lecturas de los tres pedales cada 20~ms, que es la frecuencia con la que la aplicación las consulta para dibujar la pantalla de calibración. Este envío nunca puede bloquear el bucle. El búfer de transmisión del ATmega32U4 es de solo 64~bytes y, si se llena porque el ordenador tarda en leerlo, escribir en el puerto serie detiene el programa hasta que haya sitio, y con él el envío de los ejes al juego. Por eso la pedalera solo envía el estado si hay un programa con el puerto abierto y si la línea completa cabe en el búfer; si no, la omite y lo intenta en el siguiente ciclo.
+
+La calibración se guarda en la EEPROM del microcontrolador como una única estructura, precedida de un número de control. Al arrancar, la pedalera lee la estructura y, si el número de control coincide, la usa; si no, porque la EEPROM está vacía, conserva los valores por defecto del firmware. La escritura usa una función que solo modifica los bytes que han cambiado, lo que reduce el desgaste de la EEPROM. Cuando cambian el reposo o el fondo del embrague, además, el firmware olvida el pico aprendido, porque correspondía a la calibración anterior.
+
+\subsection{Firmware del aro VH Formula Apex}
+\label{subsec:fw-aro}
+El firmware del aro se ejecuta en el ATmega32U4 del Arduino Pro Micro de la placa ZS-Wheel y, como el de la pedalera, se organiza como un bucle principal sin esperas. En cada vuelta atiende las líneas que llegan por el puerto serie, escanea la matriz de pulsadores, lee los \textit{encoders}, suelta los botones cuya pulsación ha terminado y actualiza los LEDs. Cada lectura tiene su propio periodo, la matriz se escanea cada 2~ms y el expansor se lee cada 5~ms. El aro se presenta ante el ordenador como un mando HID con dos ejes, uno por cada palanca de embrague, y 51 botones, de los cuales, los 25 de la matriz, dos por cada uno de los nueve \textit{encoders} y ocho botones de software que no existen físicamente, cuyo uso se explica más adelante.
+
+\paragraph{Lectura de botones y \textit{encoders}.}
+La matriz de $5 \times 5$ pulsadores se lee activando las columnas de una en una. Las cinco columnas están en reposo a nivel alto y las cinco filas se leen con la resistencia de \textit{pull-up} interna del microcontrolador. Para leer una columna, el firmware la pone a nivel bajo, espera 5~\textmu s a que la línea se estabilice y lee las cinco filas, por lo que un pulsador cerrado lleva su fila a nivel bajo. Los diodos añadidos en serie con cada pulsador impiden que, al pulsar varios a la vez, la corriente vuelva por otro camino y aparezcan pulsaciones fantasma. Para eliminar los rebotes del contacto, un cambio solo se acepta cuando se repite en cuatro escaneos seguidos, es decir, cuando se mantiene durante 8~ms. Al terminar el escaneo, si algún botón ha cambiado, se envía un único informe HID con el estado de todos.
+
+Los \textit{encoders} EC11 generan dos señales en cuadratura, A y B, desfasadas un cuarto de periodo, de modo que el orden en que cambian indica el sentido de giro. El firmware decodifica cada lectura con una tabla de transiciones que, a partir del estado anterior y el actual de las dos señales, devuelve un paso en sentido horario, un paso en sentido antihorario o una transición no válida, que se ignora y elimina así los rebotes. Cada clic mecánico del EC11 corresponde a cuatro transiciones válidas. Cuando se acumulan cuatro en un sentido, el firmware pulsa durante 40~ms el botón virtual de ese sentido, igual que hacen los selectores de los volantes comerciales, cada clic es una pulsación y no un estado mantenido, que es lo que esperan los juegos para cambiar, por ejemplo, el reparto de frenada. El mismo decodificador sirve para los ocho \textit{encoders} del expansor y para el que está conectado directamente a los pines del microcontrolador.
+
+\paragraph{Lectura de las palancas de embrague.}
+Las dos palancas de embrague situadas detrás del aro miden su recorrido con un sensor de efecto Hall cada una, igual que el acelerador y el embrague de la pedalera, y por las mismas razones estas miden sin contacto y no se desgastan. Los dos sensores se conectan a las entradas analógicas \textcolor{red}{[A0 y A1 (pines 18 y 19)]} de la placa ZS-Wheel, que quedan libres porque el primer grupo de conexión de \textit{encoders} no se usa. Su lectura reutiliza la solución desarrollada para la pedalera (apartado~\ref{subsec:fw-pedalera}): cada milisegundo se toma una ráfaga de lecturas, se descartan los picos alejados de la mediana y el resultado se suaviza con una media móvil, conservando la parte fraccionaria. Después, cada palanca se normaliza entre su posición de reposo y su posición a fondo, con una zona muerta en el reposo.
+
+Para cumplir el requisito RF17, la palanca admite dos modos de funcionamiento, que el usuario elige desde la aplicación:
+\begin{itemize}
+	\item \textbf{Independiente.} Cada palanca se envía al juego como un eje propio, que el piloto puede asignar a lo que quiera, por ejemplo el embrague a una y el freno de mano a otra.
+	\item \textbf{Embrague doble con punto de mordida.} Es el sistema de los monoplazas actuales para las salidas. Una palanca, la principal, recorre el embrague completo, de 0 a 100~\%, y la otra queda limitada al punto de mordida, el valor en el que el embrague empieza a transmitir par. El eje que recibe el juego es el mayor de los dos valores. En la salida, el piloto aprieta las dos palancas; al soltar la principal, el embrague se queda exactamente en el punto de mordida, sujeto por la otra, y al soltar esta última sale del todo. Así la salida no depende de la precisión con la que se suelta una palanca.
+\end{itemize}
+
+De acuerdo con el diseño de la persistencia (apartado~\ref{subsec:persistencia-perifericos}), el modo, el punto de mordida y la calibración de las palancas los guarda la aplicación dentro del perfil del aro, y los envía al aro por el puerto serie al conectarse y al cambiar de perfil. Sin la aplicación, el aro arranca con las palancas en modo independiente.
+
+\paragraph{I2C por software para el expansor.}
+Como se explicó en el apartado~\ref{subsec:montaje-electronica}, el I2C por hardware del ATmega32U4 solo puede usar los pines 2 y 3, que en la placa ZS-Wheel son dos filas de la matriz. Por eso el expansor MCP23017 se conecta a los pines 0 y 1, y el firmware genera el protocolo I2C por software, controlando directamente las dos líneas. El bus I2C exige que los dispositivos nunca pongan una línea a nivel alto, solo la suelten y dejen que una resistencia la suba, para que dos dispositivos no se enfrenten nunca. El firmware imita este comportamiento alternando cada pin entre dos estados, los cuales son, configurado como salida a nivel bajo, para bajar la línea, y como entrada con \textit{pull-up} interna, para soltarla. Con pausas de 5~\textmu s entre cambios, el bus funciona a unos 100~kHz, la velocidad estándar del I2C, y la \textit{pull-up} interna basta para la corta distancia entre el microcontrolador y el expansor. Sobre estas dos operaciones básicas se construyen las condiciones de inicio y parada, el envío de un byte con la comprobación de que el expansor lo ha recibido y la lectura de un byte.
+
+Al arrancar, el firmware configura los 16 pines del expansor como entradas con \textit{pull-up}. Después, cada 5~ms lee sus dos registros de entrada en una sola transacción: el MCP23017 avanza solo al registro siguiente tras cada byte leído, así que basta con pedir el primero y leer dos bytes seguidos. Leer los dos registros a la vez garantiza que las dos señales de cada \textit{encoder} corresponden al mismo instante. Una lectura completa cuesta unos 0,5~ms, con margen de sobra dentro del periodo de 5~ms. Para el diagnóstico, el comando serie \texttt{EXP} comprueba si el expansor responde en el bus y devuelve el estado de sus registros y de las dos señales de cada \textit{encoder}, lo que permite localizar un fallo de cableado sin abrir el aro.
+
+\paragraph{Control de los LEDs y saludo con la aplicación.}
+La tira de 22 LEDs WS2812 se gobierna con la biblioteca Adafruit NeoPixel. Como se decidió en el apartado~\ref{subsec:arq-firmware}, el aro no calcula qué mostrar, porque eso depende de la telemetría y de los perfiles de luces que gestiona la aplicación, y se limita a aplicar lo que esta le envía por el puerto serie en forma de líneas de texto:
+\begin{itemize}
+	\item \textbf{\texttt{PING}} es el saludo. El aro responde con una línea que lo identifica y enumera sus capacidades (luces, botones, pintado LED a LED y pulsación de botones), seguida de la versión del firmware. La aplicación busca esa identificación para reconocer el aro entre los puertos serie del equipo y compara la versión con la que trae para ofrecer la actualización.
+	\item \textbf{\texttt{RPM}} envía el porcentaje de revoluciones y, opcionalmente, el aviso de cambio de marcha. El aro enciende la parte proporcional de la tira, con los LEDs en verde hasta el 60~\% de su longitud, en ámbar hasta el 85~\% y en rojo el resto, como en el cuadro de un coche real. A partir del 97~\% o con el aviso de cambio, toda la tira parpadea en azul diez veces por segundo.
+	\item \textbf{\texttt{FRAME}} envía el color exacto de cada LED, seis caracteres hexadecimales por LED. Es el modo que usa la aplicación para mostrar banderas, avisos y el resto de eventos de carrera: todo el cálculo de colores y parpadeos se hace en el ordenador, y el aro solo pinta.
+	\item \textbf{\texttt{BRIGHT}} fija el brillo y lo guarda en la EEPROM, para que el aro lo conserve aunque arranque sin el ordenador. La escritura solo se produce si el valor ha cambiado, para no desgastar la celda.
+	\item \textbf{\texttt{OFF}} apaga la tira y \textbf{\texttt{TEST}} ejecuta la prueba de LEDs.
+\end{itemize}
+
+Si durante 4~s no llega ninguna línea, porque la aplicación se ha cerrado, la tira se apaga sola. Al encenderse, el aro ejecuta una prueba que recorre la barra de 0 a 100~\% y termina con el aviso de cambio, lo que permite comprobar los LEDs y sus colores sin necesidad del ordenador.
+
+Antes de enviar cada imagen a la tira, el firmware estima la corriente que va a consumir sumando el valor de los tres colores de todos los LEDs, ya con el brillo aplicado, a razón de unos 20~mA por canal a plena intensidad. Si la estimación supera los 150~mA, reduce todos los colores en la misma proporción. El aro comparte la alimentación del concentrador USB con la pantalla, y sin este límite la tira completa en blanco podría superar lo que el concentrador es capaz de entregar.
+
+\paragraph{Pulsación de botones desde la aplicación.}
+El comando \texttt{BTN} permite a la aplicación pedir al aro que pulse cualquiera de sus botones durante un tiempo dado. Para el juego, esa pulsación es idéntica a la pulsación física, porque activa el mismo bit del mismo informe HID. Gracias a ello, el \textit{dash} puede actuar sobre el juego usando los botones que el piloto ya tiene asignados, es decir, si el botón 12 cambia el mapa motor, la aplicación pulsa el 12 y no hace falta configurar nada más en el juego. Los ocho botones de software se reservan para las funciones que no tienen un botón físico, y esos sí hay que asignarlos en el juego. La única complicación es que el escaneo de la matriz sobrescribe el estado de los botones físicos cada 2~ms. Por eso, mientras un botón está forzado por la aplicación, ni el escaneo ni los \textit{encoders} lo modifican, y cuando la pulsación termina, el botón recupera su estado físico real, por si el piloto lo estaba pulsando a la vez.
+
+\paragraph{Integración de la pantalla HDMI.}
+La pantalla del aro no depende del firmware. Como se decidió en el apartado~\ref{subsec:diseno-aro}, se conecta directamente al ordenador por HDMI y se alimenta por USB, de modo que Windows la reconoce como un monitor más, sin controladores. La elección de la pantalla ha sido utilizar la marca Waveshare, con un tamaño de 4 pulgadas y una resolución de $800 \times 480$ El \textit{dash} lo dibuja la aplicación a pantalla completa en ese monitor.
+
+La dificultad de esta solución está en que la aplicación sepa en cuál de los monitores del equipo tiene que dibujar. Windows numera los monitores según el orden en que los detecta, y ese número cambia al reiniciar, al apagar y encender la pantalla o al conectarla a otro puerto, de modo que un \textit{dash} guardado por número acababa apareciendo en otro monitor. Por eso la aplicación identifica la pantalla por una huella formada por varios datos, de entre ellas se identifica la ruta del dispositivo en Windows, que incluye el modelo y el puerto; el identificador de fabricante y producto que la propia pantalla declara en sus datos EDID, que no cambia nunca; su número de serie, y su resolución. Al arrancar, busca el monitor cuya huella más se parece a la guardada, dando más peso a los datos más fiables, y solo lo acepta si la coincidencia supera un mínimo. El detalle de cómo la aplicación dibuja el \textit{dash} se describe en el apartado~\ref{subsec:impl-aplicacion}.
+
+\section{Implementación de la aplicación VH SimGrid}
+\label{sec:impl-aplicacion}
+La aplicación es, con diferencia, la parte más grande del proyecto: unas 93\,000 líneas de Python repartidas en más de 400 módulos, frente a las pocas miles de cada firmware. Su estructura sigue la arquitectura en capas del apartado~\ref{subsec:arq-aplicacion}: los modelos contienen la lógica y no dependen de la interfaz, de modo que se pueden probar sin pantalla, y cada página de la interfaz tiene su vista y su controlador. Esta sección recorre su implementación en el orden en que un usuario la descubre: la comunicación con los periféricos, las páginas de configuración, la telemetría de los simuladores y las funciones que se apoyan en ella, que son el \textit{dash}, el ingeniero de pista, la estrategia de carrera y el análisis de telemetría, y por último los ajustes generales. Cierran la sección las pruebas automáticas que acompañan al código y el empaquetado de la aplicación para distribuirla.
+
+\subsection{Comunicación con los periféricos}
+\label{subsec:comunicacion-perifericos}
+
+\paragraph{Enlaces con los periféricos.}
+La aplicación se comunica con cada periférico a través de un enlace, una clase que encapsula su protocolo y ofrece al resto de la aplicación operaciones de alto nivel, como leer un parámetro o encender la barra de revoluciones, sin que el resto del código conozca los detalles de la comunicación:
+\begin{itemize}
+	\item \textbf{Base.} El enlace usa la biblioteca hidapi para abrir el dispositivo HID de la base, identificado por su VID y su PID. El canal \textit{vendor} va anidado dentro de la colección del volante, por lo que Windows lo expone en el mismo dispositivo por el que llegan los informes de posición, unos 250 por segundo. Cada petición vacía primero los informes acumulados, envía la orden y espera la respuesta durante un máximo de 0,4~s, descartando los informes del volante y cualquier respuesta que no corresponda al comando enviado.
+	\item \textbf{Pedalera y aro.} Los dos se comunican por un puerto serie, con la biblioteca pyserial. Como los dos usan el mismo microcontrolador y pueden compartir identificadores USB, la aplicación no los distingue por el nombre del puerto, sino por un saludo: abre cada puerto candidato, envía el comando de identificación y se queda con el que responde como pedalera o como aro. Para no bloquearse abriendo puertos que no le corresponden, como los de un dispositivo Bluetooth, solo prueba los que tienen el identificador de fabricante de una placa Arduino o de un conversor USB-serie habitual.
+\end{itemize}
+
+Cada petición a la base puede tardar hasta 0,4~s, y leer su estado completo requiere una docena de peticiones. Hacerlo desde el hilo de la interfaz la congelaría, así que toda la comunicación periódica se ejecuta en un hilo aparte por periférico: la conexión, la detección de que el periférico sigue presente, la lectura inicial de todos sus ajustes y el sondeo del estado, cada 400~ms, y de la posición, cada 80~ms. Este hilo se comunica con la interfaz mediante dos colas, una de órdenes y otra de resultados, que la interfaz vacía con un temporizador de Qt, porque solo el hilo de la interfaz puede modificar los elementos de la pantalla. Las escrituras puntuales, como mover un deslizador, sí se hacen desde el hilo de la interfaz, porque son una sola petición, y un cerrojo garantiza que nunca se mezclan con las del hilo de sondeo. Si un periférico se desconecta, el hilo lo detecta, avisa a la interfaz y vuelve a conectarlo automáticamente en cuanto reaparece.
+
+\paragraph{Actualización de firmware.}
+Cada versión de la aplicación incluye los firmwares de los tres periféricos, junto con un manifiesto con su versión. Al conectarse, la aplicación pregunta a cada periférico su versión, la compara con la del manifiesto y, si la incluida es más nueva, ofrece actualizarla siguiendo el flujo del apartado~\ref{subsec:ux-firmware}. La grabación depende del periférico:
+\begin{itemize}
+	\item \textbf{Base.} La aplicación envía la orden de entrar en modo de actualización y graba el firmware con STM32CubeProgrammer, como se describió en el apartado~\ref{subsec:fw-base}. STM32CubeProgrammer no se puede distribuir con la aplicación, por lo que el usuario debe tenerlo instalado; si no lo encuentra en sus rutas habituales, la aplicación se lo indica.
+	\item \textbf{Pedalera y aro.} Las placas con ATmega32U4 incluyen un cargador de arranque que se activa al abrir su puerto serie a 1200~bps y cerrarlo. La aplicación hace exactamente eso, espera a que aparezca un puerto serie nuevo, que es el del cargador, y graba el firmware por él con avrdude. El grabador va incluido en la aplicación, de modo que el usuario no necesita instalar el entorno de Arduino.
+\end{itemize}
+
+Durante la grabación, la aplicación muestra el progreso en un registro y, al terminar, comprueba el resultado. La calibración de la pedalera y el brillo del aro sobreviven a la actualización, porque la grabación solo reescribe la memoria de programa y no la EEPROM. La aplicación puede además descargar firmwares más recientes que los que trae, desde las publicaciones del repositorio, verificando antes su firma, como se describe en el apartado~\ref{subsec:empaquetado}.
+
+\subsection{Páginas de configuración y perfiles}
+\label{subsec:paginas-configuracion}
+Las páginas de la base, el aro y la pedalera siguen el diseño de la sección~\ref{sec:ui}, y todas se construyen igual: una vista que solo pinta y recoge acciones, y un controlador que habla con el enlace del periférico. Lo que las distingue en la implementación es que nunca muestran una copia guardada de los ajustes, sino los valores leídos del periférico al conectarse, tal y como se acordó en la secuencia de conexión (figura~\ref{fig:secuencia-conexion}).
+
+\paragraph{Cambios en vivo.}
+Cada control de la página envía su valor en el momento en que el usuario lo suelta, sin botón de aplicar (RF30). En la base, el controlador escribe el parámetro por el canal \textit{vendor} y muestra el valor que devuelve el firmware, que puede ser distinto del pedido si estaba fuera de sus límites (RNF39). Para no desgastar la flash, la orden de guardar no se envía con cada cambio: un temporizador se reinicia con cada escritura y, cuando pasan 5~s sin cambios, pide a la base que guarde la configuración. En la pedalera, los 30 valores de calibración y curvas viajan juntos en una sola línea \texttt{CAL}, y es el propio firmware el que decide qué bytes de la EEPROM ha de reescribir.
+
+\paragraph{Lecturas en vivo.}
+Las páginas reciben el estado de los periféricos a través de las colas del hilo de comunicación descrito en el apartado~\ref{subsec:comunicacion-perifericos}. La pestaña \textit{Varios} de la base (figura~\ref{fig:impl-base-varios}) muestra el estado del eje, la tensión del bus, la carga térmica y los errores, junto con un registro de los últimos segundos de giro y de fuerza en el que se sombrea la zona de saturación, de modo que el piloto ve cuándo el juego pide más fuerza de la que la base puede entregar (RF9).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-base-varios.png}
+	\caption[Página de la base: pestaña \textit{Varios}]{Página de la base, pestaña \textit{Varios}, con el estado del motor y el registro de giro y fuerza durante una vuelta. (Fuente propia)}
+	\label{fig:impl-base-varios}
+\end{figure}
+
+En la pedalera, la traza se alimenta de las líneas que el firmware envía cada 20~ms. La página vacía la cola de lecturas con el mismo periodo, porque sondearla más despacio añadiría retardo en la barra, en el punto de la curva y en la traza. Para que un sensor Hall con un recorrido de pocas decenas de cuentas no se pinte a escalones, la barra y la traza usan la línea \texttt{FINE}, con las lecturas en centésimas de cuenta, mientras que la calibración sigue capturando el reposo y el fondo de la línea en cuentas enteras. La figura~\ref{fig:impl-pedalera} muestra la página durante una salida de curva, con la frenada y la aceleración en la traza.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-pedales.png}
+	\caption[Página de la pedalera]{Página de la pedalera con la traza de los tres pedales y sus curvas de respuesta. (Fuente propia)}
+	\label{fig:impl-pedalera}
+\end{figure}
+
+\paragraph{Luces del aro.}
+El aro no decide qué luces encender, y por eso su página no configura el firmware, sino la regla que la aplicación aplica en cada ciclo de telemetría (RF18 y RF19). La lista de efectos de la figura~\ref{fig:impl-aro-luces} se guarda en el perfil del aro como una lista de zonas, cada una con su rango de LEDs, su evento, su color y su modo. En cada ciclo, el módulo de las luces recorre la lista con la telemetría del momento y compone el color de los 22 LEDs: la zona de revoluciones forma la barra base, y el resto solo pinta cuando su evento ocurre, de modo que varias zonas pueden convivir y, si se solapan, manda la que está más abajo en la lista. El resultado se envía en una línea \texttt{FRAME} y se guarda también como último fotograma enviado, que es el que dibuja el aro de la página, de modo que lo que se ve en pantalla es exactamente lo que se ha mandado al aro.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-aro-luces.png}
+	\caption[Página del aro: asignación de luces]{Página del aro, pestaña \textit{Asignación de luces}, con la tira encendida por la telemetría en vivo. (Fuente propia)}
+	\label{fig:impl-aro-luces}
+\end{figure}
+
+\paragraph{Perfiles.}
+Cada periférico guarda sus perfiles en su propia carpeta, en un fichero JSON por perfil (tabla~\ref{tab:persistencia-aplicacion}). Los de la base contienen los valores tal y como los entiende el firmware, con un nombre legible por ajuste, por lo que aplicar un perfil es escribir esos parámetros uno a uno por el canal \textit{vendor}. Al conectar la base, la aplicación compara sus ajustes con los perfiles guardados para mostrar en el desplegable el que coincide. Si no coincide ninguno, distingue dos casos: que el usuario haya retocado algo después de cargar un perfil, en cuyo caso se respetan sus cambios, o que la memoria de la base se haya borrado, por ejemplo tras una actualización, en cuyo caso se le devuelve el último ajuste conocido.
+
+Los perfiles automáticos (RF31) se resuelven con el juego y el coche que publica la telemetría. En la base, el perfil se recuerda por coche y, como respaldo, por juego: elegir un perfil con un coche en pista lo asocia a ese coche y lo marca como el último de ese juego, y al entrar en pista se busca primero el del coche y, si no lo hay, el último del juego. Así, un GT3 y un GT4 del mismo simulador pueden tener fuerzas distintas sin que el usuario tenga que configurar nada más que elegir el perfil una vez. La pedalera y el aro, cuyos ajustes dependen menos del coche, recuerdan su perfil por juego.
+
+\paragraph{Ajustes rápidos desde el aro.}
+Algunos ajustes de la aplicación se pueden cambiar sin salir del juego, desde los botones del aro o desde el \textit{dash}: el ángulo de giro, la fuerza de la base, el volumen del ingeniero o el \textit{dash} activo. Se trata de un catálogo cerrado y pequeño, el de lo que se cambiaría en boxes. El catálogo no conoce a ningún controlador; son los controladores los que, al arrancar, se registran como responsables de leer y aplicar cada ajuste, lo que evita que el módulo dependa de todas las páginas.
+
+\subsection{Telemetría de los simuladores}
+\label{subsec:impl-telemetria}
+La telemetría sigue la arquitectura de adaptadores del apartado~\ref{subsec:arq-aplicacion}. Cada simulador tiene un \textbf{proveedor}, una clase con un único método \texttt{leer()} que devuelve una instantánea en el modelo común o nada si su juego no está en marcha. El modelo común es una estructura con unos pocos campos para el aro (porcentaje de revoluciones, aviso de cambio, marcha y velocidad) y un diccionario con el resto de canales. El catálogo de canales es una única lista ordenada con su nombre y su unidad, que hoy tiene 350 entradas agrupadas por temas: núcleo, motor y transmisión, ayudas, dinámica, ruedas, daños, sesión, entorno, posición en pista y rivales. Los nombres siguen la nomenclatura más extendida en el simracing, la de SimHub, lo que permite importar fórmulas de \textit{dashes} existentes sin traducirlas (apartado~\ref{subsec:impl-dash}).
+
+\paragraph{Proveedores.}
+Los 18 juegos compatibles se cubren con 12 proveedores, porque varios juegos comparten formato: la familia Assetto Corsa (AC, ACC, AC EVO, AC Rally y AC Pro) publica la misma memoria compartida, y lo mismo ocurre con los juegos de camiones. La tabla~\ref{tab:proveedores-telemetria} resume cómo se lee cada uno.
+
+\begin{table}[H]
+	\centering
+	\caption{Proveedores de telemetría y medio de lectura.}
+	\label{tab:proveedores-telemetria}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Medio} & \textbf{Juegos} \\
+		\midrule
+		Memoria compartida & Assetto Corsa, ACC, AC EVO, AC Rally y AC Pro; Automobilista~2; RaceRoom; Le Mans Ultimate; rFactor~2; Automobilista; iRacing; Euro Truck Simulator~2 y American Truck Simulator. \\
+		UDP & F1 de Codemasters, DiRT Rally, EA Sports WRC y BeamNG.drive. \\
+		Suplementos UDP & Protocolo de retransmisión de ACC, que completa la memoria compartida con la parrilla y la validez de la vuelta. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+La memoria compartida se lee con la función \texttt{OpenFileMapping} de Windows y siempre en modo de solo lectura, de modo que la aplicación no puede alterar nada del juego. Se descartó el módulo \texttt{mmap} de Python porque, al abrir un mapeo con nombre que no existe, lo crea relleno de ceros, y entonces no hay forma de distinguir un juego cerrado de un coche parado. Con \texttt{OpenFileMapping}, en cambio, que el mapeo no exista es justo la señal de que el juego no está en marcha. Los proveedores UDP comparten un enlace común que abre el puerto, recibe en su propio hilo y se reintenta solo si el puerto está ocupado, sin detener nunca la aplicación.
+
+\paragraph{El concentrador.}
+Todos los proveedores se reúnen en un concentrador, que en cada lectura pregunta primero al último proveedor que entregó datos. Así, el caso habitual, el mismo juego que hace 30~ms, cuesta una sola lectura, y solo se recorre la lista completa cuando no hay juego o se acaba de cambiar. Los proveedores de memoria compartida van primero porque preguntarles cuesta una llamada que falla al instante, y los de UDP al final.
+
+El concentrador es uno solo para toda la aplicación, y no por ahorrar recursos. Cuatro proveedores escuchan por UDP y, si dos consumidores montaran cada uno el suyo, habría dos \textit{sockets} en el mismo puerto: Windows lo permite, pero entonces los paquetes solo llegan a uno de ellos. Por eso el puente de las luces, el \textit{dash}, el visor de telemetría y el ingeniero leen del mismo concentrador, protegido con un cerrojo para que dos hilos no lean a la vez.
+
+Sobre la lectura del proveedor se superponen los \textbf{suplementos}, fuentes que solo aportan los canales que conocen con certeza. El caso que obligó a crearlos es ACC: su memoria compartida da por válida una vuelta aunque el coche se haya salido de la pista, mientras que su protocolo de retransmisión dice la verdad y, además, publica la parrilla completa. Los valores del suplemento sustituyen a los del proveedor, y no solo rellenan los huecos, porque de lo contrario se conservaría el dato erróneo.
+
+\paragraph{Canales calculados.}
+Lo que el juego no publica se calcula a partir de lo que sí publica. Los canales de rivales (quién va delante y detrás, a qué distancia y a cuántos segundos) se obtienen de la posición, las vueltas y la distancia recorrida de cada participante, y el hueco en segundos se mide por puntos de cronometraje a lo largo de la vuelta. Los canales de análisis, como la velocidad de los amortiguadores o el sobreviraje, siguen el criterio de los programas de análisis de competición y se calculan al consultar una vuelta, no al grabarla, de modo que corregir una fórmula corrige también las sesiones pasadas.
+
+Todo el código que razona con la telemetría sigue una regla: \textbf{sin dato no es cero}. Un canal que el juego no publica vale \texttt{None}, nunca 0. Con un cero silencioso, el ingeniero avisaría de que el coche se ha quedado sin gasolina en un juego que simplemente no publica el combustible.
+
+\paragraph{Detección y estado de cada juego.}
+La página de inicio (figura~\ref{fig:impl-inicio}) lee de la biblioteca de Steam qué simuladores están instalados y usa sus carátulas desde la caché local, sin descargar nada ni incluir imágenes con derechos de autor en la aplicación. La tarjeta de cada juego pasa a \textit{Configurado} la primera vez que su telemetría llega, y el pie de la ventana muestra el juego detectado entre los procesos en marcha. Para diagnosticar un juego concreto, la pestaña \textit{Telemetría} de los ajustes (figura~\ref{fig:impl-telemetria}) muestra los 350 canales con su valor en ese instante (RF39).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-inicio.png}
+	\caption[Página de inicio con los periféricos conectados]{Página de inicio con los tres periféricos conectados y ACC en marcha. (Fuente propia)}
+	\label{fig:impl-inicio}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-ajustes-tele.png}
+	\caption[Visor de telemetría]{Visor de telemetría de la página de ajustes durante una carrera en ACC. (Fuente propia)}
+	\label{fig:impl-telemetria}
+\end{figure}
+
+\paragraph{El puente de telemetría.}
+El consumidor principal es el puente, un objeto sin interfaz que se crea al arrancar la aplicación y trabaja en su propio hilo. Cada 30~ms lee el concentrador una sola vez y reparte el dato entre los que lo necesitan: calcula y envía el fotograma de las luces del aro, alimenta al ingeniero y a la grabación de la sesión y aplica los perfiles automáticos. También se ocupa de buscar el aro por su saludo, de reconectarlo si se desenchufa y, cuando no hay ningún juego, de dejar de enviar para que el aro vuelva a su modo de reposo.
+
+\subsection{\textit{Dash}: pantallas, editor y móvil}
+\label{subsec:impl-dash}
+El \textit{dash} es la función con más código de la aplicación. Se apoya en la escena gráfica de Qt (\texttt{QGraphicsScene}): cada pantalla de un \textit{dash} es una escena, y cada indicador es un elemento de esa escena que sabe dibujarse y actualizarse con la telemetría. La escena solo redibuja los elementos que cambian, lo que permite mantener el \textit{dash} a más de 30 imágenes por segundo en la pantalla del aro (RNF6).
+
+\paragraph{Tipos de elemento.}
+Hay 25 tipos de elemento, desde los básicos (texto, imagen, rectángulo, botón) hasta los específicos del simracing: indicadores lineales, circulares y de arco, barra de LEDs, temperatura de los neumáticos, traza histórica, delta de tiempo, mapa del circuito, clasificación, radar de proximidad, gráfica con ejes y \textit{widget}, que incrusta otro \textit{dash} completo como pieza. Todos se declaran en un registro: cada entrada indica la clase que lo dibuja, sus propiedades por defecto, su nombre en la caja de herramientas y el formulario de sus propiedades. Añadir un tipo nuevo consiste en añadir una entrada al registro, sin tocar la caja de herramientas, el panel de propiedades ni la serialización.
+
+\paragraph{Fórmulas.}
+Cualquier propiedad de un elemento puede ser fija o calculada (RF42). Las fórmulas se evalúan con un motor de expresiones propio, con aritmética, comparaciones, lógica y un conjunto reducido de funciones como \texttt{si}, \texttt{redondear} o \texttt{tiempo}. Por seguridad, no se usa la función \texttt{eval} de Python: la expresión se convierte en un árbol sintáctico y se comprueba contra una lista cerrada de nodos y funciones antes de evaluarla, de modo que un \textit{dash} descargado no puede ejecutar código arbitrario. Como muchos \textit{dashes} de SimHub escriben sus fórmulas en JavaScript, se añadió además un intérprete de un subconjunto de ese lenguaje, construido con el mismo criterio. Se analizaron los 27 \textit{scripts} del \textit{dash} de JavaScript más extendido y todos usan las mismas construcciones (declaraciones \texttt{const}, condicionales, acceso a propiedades y \texttt{return}), así que basta con ese subconjunto y se evita depender de un motor completo que ejecutaría código traducido. Las condiciones de visibilidad y parpadeo de los elementos comparten un único módulo, para que se comporten igual en todos los tipos.
+
+\paragraph{Editor.}
+El editor (figura~\ref{fig:impl-dash-editor}) implementa el diseño del apartado~\ref{subsec:ui-dash}. Mientras se edita, el lienzo recibe la telemetría en vivo cada 30~ms, de modo que el resultado se ve con datos reales sin necesidad de reproducir el \textit{dash}. Cada operación del editor es un comando de la pila de deshacer de Qt (\texttt{QUndoStack}), con una única pila por sesión de edición. Al guardar, un módulo de serialización, que es el único que conoce a la vez el registro de tipos y el formato del fichero, convierte las escenas en el \texttt{dash.json} de la carpeta del \textit{dash}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-editor.png}
+	\caption[Editor de \textit{dashes}]{Editor de \textit{dashes} con el \textit{dash} del AMR23 recibiendo telemetría en vivo. (Fuente propia)}
+	\label{fig:impl-dash-editor}
+\end{figure}
+
+\paragraph{Reproducción.}
+Al reproducir, el \textit{dash} se abre en una ventana sin marco y a pantalla completa en el monitor elegido. Si la resolución del monitor no coincide con la del diseño, se escala manteniendo la proporción. La escena de reproducción no es la del editor sin el ratón: oculta la rejilla, bloquea los elementos para que un clic no los mueva, activa los botones y añade los canales calculados del \textit{dash}. Estos detalles se reúnen en un solo módulo, que usan tanto la ventana como el móvil.
+
+El monitor se guarda por su huella y no por su número (apartado~\ref{subsec:fw-aro}). Si el usuario no ha elegido ninguno, la aplicación propone el monitor secundario de menor tamaño, que suele ser la pantalla del aro. Durante la carrera, la aplicación lee los botones del aro mediante la API de \textit{joystick} de Windows, la misma del panel de dispositivos de juego, para cambiar de pantalla (RF24) y para ejecutar las macros y los ajustes rápidos del apartado~\ref{subsec:paginas-configuracion}.
+
+\paragraph{\textit{Dash} en el móvil.}
+El servidor del móvil (apartado~\ref{subsec:protocolo-movil}) está escrito con la biblioteca estándar de Python, sin \textit{framework} web, porque solo atiende cuatro rutas: la página, el flujo de imágenes, el toque que cambia de pantalla y un estado mínimo. Cada fotograma se pinta en el hilo de Qt, porque una escena gráfica solo puede tocarse desde él, pero la compresión a JPEG se hace en otro hilo. Se midió que pintar un \textit{dash} de $800\times480$ cuesta entre 1,3 y 6,2~ms y comprimirlo entre 1,7 y 4,3~ms; a 20 imágenes por segundo, hacer las dos cosas en el hilo de Qt le quitaría una quinta parte de su tiempo, que también atiende la ventana de la aplicación y la del \textit{dash}.
+
+El acceso se controla con dos clases de código. El del QR es una invitación que solo sirve para darse de alta, y cada móvil recibe al entrar su propio código, de modo que retirar el acceso a uno no afecta a los demás. La conexión usa HTTPS con un certificado firmado por la propia aplicación. No se añadió por seguridad, porque la llave sigue siendo el código y la red es la de casa, sino porque los navegadores solo permiten mantener la pantalla encendida en un contexto seguro, y sin ello el teléfono se apagaría a los pocos segundos.
+
+\paragraph{Compartir \textit{dashes}.}
+Un \textit{dash} no es un fichero sino una carpeta, con el diseño, la miniatura, las imágenes, las fuentes y las piezas que incrusta. La exportación la empaqueta en un \texttt{.vhdash.zip} con un manifiesto (RF43), y la importación nunca sobrescribe un \textit{dash} existente: si el nombre ya está en uso, entra con un sufijo y se reescriben las referencias a sus piezas para que sigan encontrándose.
+
+\subsection{Ingeniero de pista}
+\label{subsec:impl-ingeniero}
+El ingeniero se divide en piezas que no se conocen entre sí: las reglas, que deciden qué merece decirse; el motor, que decide cuándo mirar cada regla; la cola, que decide qué se dice primero; las frases, que convierten un aviso en texto, y la voz, que lo pronuncia. Todas, salvo la voz, son módulos sin Qt ni sonido, lo que permite probarlas con datos grabados. En cada ciclo de telemetría, el ingeniero arma el contexto con el instante actual, la sesión y lo aprendido del coche en ese circuito, pide al motor las reglas que han saltado, las pasa a la cola y saca un aviso si es buen momento para decirlo.
+
+\paragraph{Reglas como datos.}
+Una regla no es código suelto, sino un objeto que declara qué canales necesita, cada cuánto quiere ser evaluada, cuánto tiempo debe callar después de hablar y una función que devuelve un aviso o nada. El ingeniero tiene 73 reglas repartidas en 25 módulos por tema (combustible, gomas, presiones, daños, ritmo, rivales, \textit{spotter}, banderas, sanciones, boxes, clima, estrategia, resultado\ldots). El motor solo se ocupa del momento: salta una regla si el juego no publica sus canales, de modo que el ingeniero calla lo que no sabe en lugar de inventarlo, y respeta el silencio de cada una para que no repita un aviso cada pocos segundos.
+
+\paragraph{Del aviso a la frase.}
+Las reglas no producen texto, sino un aviso con un concepto, unos datos y una urgencia. Las frases se buscan después en una tabla por concepto y por idioma, que es la única pieza que habría que cambiar para modificar el tono, traducir el ingeniero o sustituir el sintetizador por frases grabadas. Los números se dicen como se dirían por radio, por ejemplo un tiempo de vuelta en décimas y no en milésimas. El idioma del ingeniero es independiente del de la interfaz, para que se pueda usar la aplicación en un idioma y la radio en otro.
+
+\paragraph{La cola y el momento oportuno.}
+Varias reglas pueden saltar a la vez y el ingeniero solo puede decir una cosa. La cola ordena los avisos por urgencia y, sobre todo, descarta los que han caducado: cada aviso tiene una vida, y un ``cuidado, se te acerca'' que llega quince segundos tarde es peor que no decir nada. Además, el ingeniero no habla en cualquier punto de la vuelta. Mientras se rueda, aprende en qué tramos del circuito se frena y se gira, y en ellos solo deja pasar los avisos críticos. Hasta conocer el trazado, en la primera vuelta o en juegos que no publican la posición en pista, recurre a no hablar mientras el piloto frena fuerte o el coche va cruzado.
+
+La figura~\ref{fig:impl-ingeniero-avisos} muestra la pestaña de avisos, en la que el nivel de la personalidad y el de cada familia se traducen en qué reglas se activan (RF44 y RF45).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-ing-avisos.png}
+	\caption[Ingeniero de pista: avisos]{Página del ingeniero de pista, pestaña \textit{Avisos}, con el ingeniero activo. (Fuente propia)}
+	\label{fig:impl-ingeniero-avisos}
+\end{figure}
+
+\paragraph{La voz.}
+La voz principal es Piper, un sintetizador neuronal que funciona en local (RNF42). A diferencia del sintetizador de Qt, Piper genera un fichero de audio, y tener el audio permite aplicar el efecto de radio y elegir el dispositivo de salida, de modo que el ingeniero puede sonar por los auriculares y el juego por los altavoces. Lanzar Piper para cada aviso costaba unos 600~ms, casi todo en cargar el modelo de voz, lo que es inaceptable para un \textit{spotter}. Por eso el proceso de Piper se mantiene abierto y recibe las frases por su entrada estándar, lo que reduce el tiempo a entre 120 y 270~ms. El efecto de radio recorta las frecuencias por debajo de unos 400~Hz y por encima de unos 2800~Hz, satura ligeramente la señal y añade el chasquido de apertura y cierre del canal. Si Piper no está disponible, se usan las voces del propio Windows a través de Qt.
+
+\paragraph{Hablar con el ingeniero.}
+El micrófono solo escucha mientras el piloto mantiene pulsado el botón asignado, para no captar el motor ni la propia voz del ingeniero. La transcripción se hace con Vosk, en local, al que se le da la lista cerrada de frases que se pueden decir, y como respaldo con el reconocedor de Windows. En una prueba con las mismas catorce preguntas, Vosk acertó las catorce en 37~ms, frente a dos aciertos en 140~ms del reconocedor de Windows, y siguió entendiéndolas todas con ruido de motor superpuesto. Las preguntas se reconocen en los dos idiomas sea cual sea el idioma del ingeniero. Además de preguntas, el piloto puede dar órdenes, como mandarle callar o que deje de hablar de un tema, y las órdenes se comprueban antes que las preguntas porque comparten vocabulario. Incluso callado, el ingeniero sigue dando los avisos críticos, salvo que se le pida expresamente silencio total.
+
+\subsection{Estrategia de carrera}
+\label{subsec:impl-estrategia}
+La estrategia separa los datos de las cuentas. Los datos de una carrera (duración, ritmo, consumo, tiempo de paso por boxes) y su reglamento (paradas obligatorias y su ventana, si se puede repostar, juegos de gomas, relevo máximo de cada piloto o vuelta de formación) forman un objeto de datos, que es lo que edita la pestaña \textit{Estrategia} (figura~\ref{fig:impl-estrategia}). Todas las cuentas son funciones puras sobre ese objeto, sin interfaz ni disco, que se prueban con tablas de valores conocidos.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-ing-estrategia.png}
+	\caption[Calculadora de estrategia]{Pestaña \textit{Estrategia} con una carrera de 60 minutos y la comparación de opciones por número de paradas. (Fuente propia)}
+	\label{fig:impl-estrategia}
+\end{figure}
+
+\paragraph{La calculadora.}
+La calculadora (RF49 y RF50) sigue los pasos de las calculadoras de estrategia habituales. Primero estima cuántas vueltas tiene la carrera, si es por tiempo, a partir del ritmo. Después calcula cuántas paradas hacen falta, contando las del reglamento y las que piden el depósito o la vida de la goma. Luego reparte la carrera en tandas iguales, colocando las paradas obligatorias dentro de su ventana, y decide qué se hace en cada parada: se cambian gomas solo si el reglamento lo exige, si no llegan al final o si lo que se gana con goma nueva compensa el tiempo de cambiarlas. La gasolina se sigue tanda a tanda, como la vería el coche: se sale con la de la primera tanda más la vuelta de formación y la reserva, y en cada parada se echa la justa para la siguiente.
+
+Repartir en tandas iguales es lo mejor casi siempre, pero no cuando hay varias restricciones a la vez. Si el depósito obliga a parar cada 32 vueltas y las gomas aguantan 45 con solo tres juegos, las paradas repartidas por igual caen donde las gomas no llegan. En ese caso, una búsqueda mueve cada parada unas vueltas adelante y atrás y se queda con la combinación que incumple menos restricciones y, a igualdad, tarda menos. La pestaña muestra las opciones con distinto número de paradas, con su diferencia de tiempo respecto a la mejor.
+
+\paragraph{Datos medidos en pista.}
+Una estrategia es tan buena como sus datos, y por eso la aplicación los toma de lo que ya ha medido. Al crear una estrategia con el juego abierto, se rellena con el ritmo, el consumo y el coste del paso por boxes que la aplicación ha aprendido de ese coche en ese circuito, y con el tamaño del depósito que publica el juego. Para medirlos de forma deliberada está el programa de pruebas (RF52): el ingeniero pide por radio, paso a paso, cinco vueltas a ritmo de carrera, de las que salen el ritmo, como mediana para que una vuelta con tráfico no lo estropee, y el consumo, y después una entrada a boxes con cambio de las cuatro ruedas, que mide por separado el coste del \textit{pit lane} y el del cambio de gomas.
+
+\paragraph{La estrategia en carrera.}
+La estrategia activa es un pacto que el ingeniero sigue en carrera (RF51): avisa de la vuelta de entrada, de lo que hay que hacer en la parada y de la gasolina que hay que echar. Para la parada obligatoria, cruza la ventana del reglamento con el ritmo del piloto y con lo que aguantan el depósito y las gomas, y propone una vuelta concreta en lugar de recordar que la parada está pendiente. En ACC, la ventana se publica en tiempo desde la salida, pero la memoria compartida solo da el tiempo restante, por lo que el reloj de carrera se reconstruye a partir de la duración de la sesión. Si la carrera cambia, por ejemplo con una parada por lluvia que no estaba en el plan, la estrategia se rehace desde la vuelta actual: la primera tanda la marca la gasolina que lleva el coche, y el resto de la carrera se planifica de nuevo con la misma calculadora.
+
+\subsection{Análisis de telemetría}
+\label{subsec:impl-analisis}
+El análisis se divide en tres etapas: grabar la sesión mientras se conduce, preparar las vueltas al abrirla y dibujarlas.
+
+\paragraph{Grabación.}
+El puente de telemetría escribe cada instante en la grabación de la sesión, en el formato del apartado~\ref{subsec:persistencia-aplicacion}, con solo los canales que han cambiado. Aparte, un registrador decide cuándo se actualiza lo aprendido: al cerrar cada vuelta guarda su ficha (tiempo, sectores, consumo, desgaste y condiciones) y actualiza la referencia del coche en ese circuito, que guarda solo dos ventanas cortas de vueltas y un contador, de modo que su tamaño no crece con las sesiones. Guardar al cerrar cada vuelta, y no al terminar la sesión, evita perder la sesión si el juego se cierra de golpe.
+
+\paragraph{Lista de sesiones.}
+La lista de sesiones (RF54) necesita el juego, el coche, el circuito, la fecha y la mejor vuelta de cada grabación, y nada de eso está en el nombre del fichero. Abrir veinte grabaciones para obtenerlo tardaría varios segundos, así que el resumen de cada sesión se calcula una vez y se guarda en un índice, y solo se recalcula si la grabación cambia.
+
+\paragraph{Preparación de las vueltas.}
+Al abrir una sesión, la grabación se convierte en vueltas y series por canal. Esta preparación incluye varios cálculos propios:
+\begin{itemize}
+	\item \textbf{Corte de las vueltas.} La vuelta se corta donde el coche cruza de verdad la línea de meta. El contador de vueltas del juego es la señal principal, pero no es fiable en todos los casos: en ACC, por ejemplo, no aumenta al cruzar la meta si la vuelta empezó en el carril de boxes, y la vuelta de salida quedaría unida a la siguiente.
+	\item \textbf{Alineación por distancia.} Para superponer dos vueltas, cada instante se sitúa en los metros recorridos de la vuelta, no en el tiempo. Por tiempo, las dos vueltas se desfasan desde la primera curva, y comparar en un mismo punto de la pantalla no tendría sentido. A partir de esta alineación se calcula el delta, el tiempo ganado o perdido en cada metro, cuyo valor al cruzar la meta es la diferencia entre las dos vueltas.
+	\item \textbf{Sectores.} Los tiempos de sector no se leen de los canales del juego, que cada simulador publica con su propio retraso, sino del instante en que cambia el número de sector en el que está el coche, que todos publican igual.
+	\item \textbf{Curvas.} La vuelta se divide en curvas a partir de la propia telemetría, sin necesidad de una lista por circuito: una curva se reconoce porque la velocidad cae hasta un mínimo, el volante y la aceleración lateral se apartan de cero y el coche vuelve a acelerar. Así, el análisis puede señalar la curva concreta en la que se pierde tiempo, y no solo el sector.
+	\item \textbf{Histogramas.} Los histogramas de revoluciones y de suspensión se ponderan por tiempo y no por número de muestras, porque el juego no publica a un ritmo constante y contar muestras daría histogramas distintos para dos vueltas iguales.
+\end{itemize}
+
+\paragraph{Dibujo.}
+La vista de trazas (figura~\ref{fig:impl-analisis}) apila los canales con un eje de tiempo común y un cursor compartido con las tiras de vuelta, sector y curva y con el mapa del circuito (RF55 y RF56). Las hojas y subhojas se definen como datos, con la lista de paneles y canales de cada una, de modo que la misma vista sirve para todas.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-analisis.png}
+	\caption[Análisis de una sesión]{Análisis de una carrera en Paul Ricard, hoja \textit{Base}, con la vuelta más rápida seleccionada. (Fuente propia)}
+	\label{fig:impl-analisis}
+\end{figure}
+
+\subsection{Ajustes, copias de seguridad e idiomas}
+\label{subsec:impl-ajustes}
+\paragraph{Ajustes.}
+Los ajustes de la aplicación (figura~\ref{fig:impl-ajustes}) se guardan en \texttt{ajustes.json} y se mantienen en memoria, porque algunos se consultan en cada sondeo de la reconexión automática, cada pocos cientos de milisegundos, y no tiene sentido leer el disco cada vez. Todos los ficheros JSON de la aplicación se escriben de forma atómica: primero en un fichero temporal de la misma carpeta y después se sustituye el definitivo con una sola operación del sistema, de modo que un corte de luz deja el fichero nuevo entero o el anterior intacto, pero nunca uno a medias. Antes de este cambio, un fichero truncado se tomaba por dañado al arrancar y se perdía toda la configuración del usuario sin aviso.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{img/impl-ajustes.png}
+	\caption[Ajustes de la aplicación]{Página de ajustes, pestaña \textit{Aplicación}. (Fuente propia)}
+	\label{fig:impl-ajustes}
+\end{figure}
+
+\paragraph{Copias de seguridad y diagnóstico.}
+La primera versión de la copia de seguridad era un JSON con los ajustes y los perfiles de los periféricos, y se descubrió que no incluía los \textit{dashes}, que es donde el usuario invierte más horas. La versión actual es un fichero \texttt{.zip} (RF35) con los ajustes, todos los perfiles, incluidos los \textit{dashes} con sus imágenes y fuentes, las estrategias, la biblioteca de circuitos, las referencias y las sesiones grabadas. El paquete de diagnóstico (RF37) reúne en otro \texttt{.zip} el registro de la aplicación, los ajustes, las versiones de cada componente y el estado del equipo. Antes de añadir los ajustes se eliminan los códigos de acceso de los móviles, porque un informe de fallos puede acabar en un chat o en una incidencia pública.
+
+\paragraph{Idiomas.}
+El texto fuente de la interfaz está en español y cada idioma adicional es un módulo con un diccionario de traducciones, del texto en español al traducido, que hoy tiene unas 1\,000 entradas para el inglés (RNF27). Los textos de la interfaz pasan por una función \texttt{tr()}, que devuelve la traducción o, si falta, el texto original, de modo que una cadena sin traducir nunca provoca un error. El idioma se fija al arrancar, antes de importar la interfaz, porque algunos textos se resuelven al cargar los módulos, y por eso cambiarlo requiere reiniciar. Una prueba automática comprueba que todos los textos de la interfaz tienen traducción. Como ya se ha dicho, el ingeniero tiene su propio idioma y sus propias tablas de frases, independientes de la interfaz.
+
+\subsection{Pruebas automáticas}
+\label{subsec:impl-pruebas}
+Las pruebas siguen el diseño del apartado~\ref{subsec:pruebas-automaticas} y viven en la carpeta \texttt{tests} de la aplicación, con 149 ficheros. Cada fichero es un programa independiente que se ejecuta con Python y termina con error si alguna comprobación falla, sin depender de un \textit{framework} de pruebas.
+
+\paragraph{El lanzador.}
+Un \textit{script} lanzador ejecuta todas las pruebas una por una. En una primera versión, la integración continua tenía la lista de pruebas escrita a mano, y al revisarla se encontraron dieciocho ficheros que nunca se ejecutaban porque nadie los había añadido. Por eso el lanzador descubre las pruebas por su nombre, y añadir una consiste en crear el fichero. Cada prueba se ejecuta en un proceso propio, porque varias crean su propia aplicación de Qt o redirigen el fichero de ajustes, y compartir proceso haría que una alterara a las siguientes. El lanzador fija además tres variables de entorno: Qt en modo sin pantalla, la salida sin búfer, para que una prueba que muere de golpe no pierda lo que había escrito, y el volcado de la pila de Python si el proceso se cae. Cada prueba tiene un tiempo máximo de 10 minutos.
+
+\paragraph{Datos de prueba.}
+Las pruebas que necesitan un juego usan muestras de telemetría de sesiones reales, y las que necesitan un periférico sustituyen su enlace por uno simulado que responde a su protocolo. Para el ingeniero, una herramienta repite una sesión grabada y muestra, minuto a minuto, qué habría dicho y cuántas veces habló de cada tema, lo que permite ajustar los umbrales de las reglas sin volver a conducir. Del mismo modo, otra herramienta genera sesiones sintéticas, marcadas como tales, para revisar la página de análisis.
+
+\paragraph{Espejo del protocolo.}
+La prueba del espejo del protocolo lee el fichero de cabecera del firmware de la base y el módulo del protocolo de la aplicación y comprueba que definen los mismos códigos de comando con los mismos valores. Se ejecuta en la integración continua y, además, como primer paso del flujo de publicación, antes de compilar nada.
+
+\subsection{Empaquetado y distribución}
+\label{subsec:empaquetado}
+\paragraph{Ejecutable.}
+La aplicación se empaqueta con PyInstaller en modo de un directorio: un ejecutable \texttt{VHSimGrid.exe} junto a una carpeta \texttt{\_internal} con el intérprete y las bibliotecas. Se descartó el modo de un solo fichero porque, al arrancar, descomprime todo el paquete en la carpeta temporal de Windows, unos 700~MB cada vez, y solo la borra si el proceso termina de forma limpia; en el equipo de desarrollo se llegaron a acumular 47~GB de restos. En modo directorio no se descomprime nada, la aplicación arranca antes y no deja residuos.
+
+\paragraph{Instalador.}
+El instalador se genera con Inno Setup y se instala en la carpeta de datos locales del usuario, sin pedir permisos de administrador (RNF25). Los ficheros del programa se sustituyen en cada actualización, mientras que los perfiles y \textit{dashes} de serie solo se copian si no existen, y nunca se borran al desinstalar, de modo que una actualización conserva los datos del usuario (RNF24). El instalador incluye los firmwares de los tres periféricos con su manifiesto de versiones, la copia de avrdude, las voces de Piper del idioma del ingeniero y el modelo de reconocimiento de Vosk.
+
+\paragraph{Publicación.}
+Una versión se publica creando una etiqueta en el repositorio privado. El flujo de publicación de GitHub Actions compila en paralelo, en servidores limpios, el firmware de la base, el de la pedalera y el del aro, cada uno con su identidad USB, y en un servidor con Windows ejecuta el espejo del protocolo, genera el ejecutable, comprueba que lleva el icono de la marca, descarga Piper, sus voces y el modelo de Vosk, y compila el instalador. Por último, calcula el resumen SHA-256 de todos los binarios, lo firma con una clave privada Ed25519 y publica los binarios en el repositorio público. La clave privada solo existe como secreto del flujo de publicación, nunca en el código ni en el equipo de desarrollo.
+
+\paragraph{Actualización segura.}
+La aplicación lleva incorporadas las claves públicas con las que se firman las versiones. Al actualizar, descarga el instalador, lee la firma publicada con la versión y comprueba dos cosas: que la firma es válida para alguna de esas claves y que el resumen del instalador descargado figura en el listado firmado (RNF15). La política es de fallo cerrado: si la versión no viene firmada, la firma no cuadra o falta algún dato, la aplicación no ejecuta el instalador y pide al usuario que lo descargue a mano. Así, aunque alguien manipulara la publicación o la descarga, la aplicación nunca instalaría un ejecutable no verificado. Los firmwares descargados se verifican de la misma forma antes de grabarlos.
 
 \section{Desafíos encontrados y soluciones adoptadas}
-Texto.
+\label{sec:desafios}
+Un proyecto que combina mecánica, electrónica, tres firmwares y una aplicación de escritorio no se comporta igual en el papel que sobre el hardware real. Muchos de los problemas de este proyecto solo aparecieron al montar los periféricos, al conducir con ellos o al usarlos en otro equipo, y varios tenían una causa muy distinta de la que sugerían sus síntomas. Esta sección recoge los más relevantes, agrupados por área, empezando por la mecánica y la electrónica, siguiendo para cada uno el mismo esquema: el síntoma observado, la causa encontrada y la solución adoptada. La tabla~\ref{tab:desafios} los resume.
+
+\begin{table}[H]
+	\centering
+	\caption{Resumen de los principales desafíos y sus soluciones.}
+	\label{tab:desafios}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Desafío} & \textbf{Causa} & \textbf{Solución} \\
+		\midrule
+		Componentes que no encajaban & Piezas comerciales con medidas fijas y tolerancias de impresión. & Rediseño de alojamientos y fijaciones alrededor de cada componente. \\
+		El aro no cerraba & Volumen del cableado y de los conectores Dupont. & Reordenación del cableado y ajuste de longitudes, en varias iteraciones. \\
+		El aro se apagaba al conectar la pantalla & El USB del microcontrolador no podía alimentar la pantalla. & Concentrador USB alimentado y límite de consumo de la tira de LEDs. \\
+		Averías internas del motor & Rodamiento estropeado, lo que causaba ruidos internos y atascos a la hora de rotal el motor & desmontaje del motor y sustitución de piezas dañaas \\
+		Piezas rotas en uso & Esfuerzos del motor superiores a los previstos en el diseño. & Refuerzo de las piezas, ABS con más perímetros y relleno, y orientación de las capas. \\
+		Cambio de criterio en la electrónica & Muchas de las decsiones eran complejas como combinar 2 arduino para el mismo resultado obtenido que una soluion mas sencilla o la utilización de hardware que en el proyecto no era útil & Pensar soluciones mas sencillas y económicas \\
+		La base no aparecía en Windows & Detección de VBUS no activada, informe HID desplazado y tarea USB bloqueante. & Configuración del USB para el F405 y tarea USB independiente del motor. \\
+		Calibración del motor intermitente & Tensión de calibración insuficiente para la baja resistencia del motor. & Tensión de calibración de 6~V y rearme sin recalibrar. \\
+		Vibración del volante quieto & Filtro paso bajo heredado sobre la amortiguación, que la retrasaba. & Amortiguación sin filtro y en un canal propio limitado. \\
+		Latigazos y rebotes en un choque & Protecciones que se rearmaban de golpe y tope rígido instantáneo. & Rearme con histéresis y tope con entrada en rampa. \\
+		Desconexiones USB de la base & Caída del enlace físico, no reinicio de la placa. & Diagnóstico con el tiempo de funcionamiento y revisión del cableado. \\
+		Pedales lentos y filtrado alterado & Espera oculta de 10~ms en la comprobación del puerto serie. & Comprobación sin espera y un reloj propio por tarea. \\
+		Colores cruzados en la tira & Orden de colores distinto en los LEDs de 5~mm. & Orden RGB indicado en el firmware. \\
+		Aro y pedalera confundidos & Mismo identificador USB y nombre guardado en caché por Windows. & Identificador de producto propio para el aro. \\
+		El reconocedor perdía la primera palabra & Arranque del reconocedor en cada pregunta. & Reconocedor precargado y micrófono abierto solo al preguntar. \\
+		Vuelta de formación como vuelta~1 & El contador de vueltas del juego la incluye. & Detección de la fase de la sesión. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subsection{Mecánica y electrónica}
+\label{subsec:desafios-hardware}
+Los primeros problemas aparecieron antes de escribir una línea de firmware, al convertir los modelos 3D en periféricos reales. El proceso de prototipado del apartado~\ref{subsec:fabricacion} permitió detectar la mayoría en materiales baratos, pero algunos solo se manifestaron con el periférico montado o en uso.
+
+\paragraph{Los componentes no encajaban en el diseño.}
+El diseño del aro se construyó alrededor de piezas comerciales con medidas fijas, como la pantalla, la placa ZS-Wheel, los pulsadores, los \textit{encoders} y el sistema de desmontaje rápido. Aun así, al montar los primeros prototipos varias de ellas no encajaban: las medidas de los planos de los fabricantes no siempre coincidían con las piezas recibidas, y las tolerancias de la impresión 3D estrechaban algunos alojamientos lo suficiente para impedir el montaje. Ejemplos de estas sictuaciones fue por ejemplo en el aro no pensar en los demas elementos como la pantalla y a la hora de ensamblar el arduino y la pantalla chocaban en el interior de la carcasa o tambien casos donde no se dejo holgura sufieciente y las piezas no encajaban. La solución fue rediseñar los alojamientos y las fijaciones tomando como referencia las piezas reales, medidas con calibre, y no sus planos, y dejar una holgura de impresión en cada encaje. Estas correcciones se hicieron en los prototipos de PLA, de modo que no obligaron a repetir piezas en ABS.
+
+\paragraph{El cableado impedía cerrar el aro.}
+El aro concentra en muy poco espacio 25 pulsadores con sus diodos, nueve \textit{encoders} con tres cables cada uno, la tira de LEDs, el expansor, los sensores de las palancas y los cables de la pantalla. La decisión de unir todos los componentes con conectores Dupont, que facilita desmontar y sustituir cada pieza (apartado~\ref{subsec:montaje-electronica}), tiene un coste en volumen: cada conector ocupa más que una soldadura, y el conjunto de cables y conectores no cabía entre el frontal y la tapa trasera, por lo que el aro no llegaba a cerrar. El cableado se reordenó varias veces hasta encontrar una distribución válida como cortar cada cable a su longitud justa, agruparlos por zonas, llevarlos por canales del propio modelo y situar la placa y el expansor donde dejaran más espacio. De este problema se extrajo una regla para los siguientes diseños: reservar desde el modelo 3D el espacio y el recorrido del cableado, igual que se reserva el de cualquier otro componente.
+
+\paragraph{La pantalla apagaba el aro.}
+La pantalla del aro se alimenta por USB. En el primer montaje se alimentaba desde la placa del aro, y al conectarla el microcontrolador se apagaba o se reiniciaba. El puerto USB del ordenador, a través del que se alimentaba todo el aro, no podía entregar la corriente que pedían a la vez la pantalla, la tira de LEDs y el microcontrolador, y la tensión caía por debajo de la necesaria para mantenerlo en marcha. La solución fue conectar el aro y la pantalla a un concentrador USB con alimentación propia, que no depende de la corriente que entrega el puerto del ordenador. Aun así, la tira completa encendida en blanco con un brillo alto podía superar lo que el concentrador era capaz de entregar, por lo que se añadió el límite de consumo de 150~mA descrito en el apartado~\ref{subsec:fw-aro}.
+
+\paragraph{Averías internas del motor.}
+En un estado avanzado del proyecto, el motor empezó a atascarse en algunos puntos del giro y a hacer ruidos al moverlo, incluso sin fuerza aplicada. Al desmontarlo se encontraron dos daños, uno de los rodamientos había fallado y el rotor rozaba por dentro con el estátor. Ambos están relacionados. Un motor de buje está pensado para trabajar dentro de una rueda, con la carga repartida entre sus dos rodamientos, mientras que en la base el aro queda en voladizo en un extremo del eje y somete a los rodamientos a esfuerzos para los que no fueron diseñados, que se suman a los golpes contra el tope de giro y a los choques en el juego. Con el rodamiento dañado, el rotor perdía su centrado y llegaba a tocar el estátor, lo que producía el atasco y el ruido. La sustitución del rodamiento, limpieza y corrección de las zonas de rozamiento. Tras volver a montar el motor fue necesario repetir la calibración del \textit{anti-cogging}, porque el mapa medido corresponde a la posición relativa entre el rotor y el estátor, y cualquier cambio en el montaje lo invalida.
+
+\paragraph{Piezas rotas por la fuerza del motor.}
+La base transmite al aro y a su soporte fuerzas mucho mayores que las de un volante comercial de gama de entrada, y varias piezas se rompieron durante las pruebas, como los soportes de los mangos del aro lo que rompió la carcasa trasera. Las piezas impresas en 3D son especialmente débiles entre capas, porque cada capa se une a la anterior con menos resistencia que la del propio material, y las roturas se producían precisamente ahí. Se aplicaron tres medidas: fabricar las piezas sometidas a esfuerzo en ABS, con cinco perímetros y un 30~\% de relleno (tabla~\ref{tab:parametros-impresion}); orientar cada pieza en la impresora de modo que el esfuerzo principal no tienda a separar las capas, y reforzar en el modelo las zonas donde se concentraban las tensiones, aumentando su espesor y redondeando las esquinas interiores.
+
+\paragraph{Cambio de criterio en los componentes eléctricos.}
+Las primeras versiones de la electrónica se montaron con los componentes más habituales en los proyectos de aficionado, que son baratos, abundantes y están muy documentados. Las pruebas sobre los prototipos mostraron que varios de ellos no alcanzaban las prestaciones que exigían los requisitos, y el criterio de elección cambió: dejar de elegir el componente más común y elegir el que mejor responde a lo que se mide, aunque fuera menos habitual. Este cambio afectó a tres partes:
+\begin{itemize}
+	\item \textbf{Del HX711 al INA333 en el freno.} La célula de carga del freno se leyó primero con el módulo HX711, el conversor más extendido para células de carga. Este módulo entrega como máximo 80 lecturas por segundo, muy lejos de los 1000 del resto de la pedalera, y en las pruebas sus lecturas llegaban con retardo y con poca precisión, algo inadmisible en el pedal más importante para la conducción. Se sustituyó por el amplificador de instrumentación INA333, que amplifica la señal de la célula y la entrega como una tensión analógica, de modo que el freno se lee con el conversor del microcontrolador al mismo ritmo y con el mismo filtrado que los demás pedales (apartado~\ref{subsec:fw-pedalera}).
+	\item \textbf{De los potenciómetros a los sensores de efecto Hall.} El acelerador y el embrague usaron al principio potenciómetros, que miden el giro mediante un contacto que se desliza sobre una pista resistiva. Ese contacto se desgasta con el uso y produce ruido y pequeños saltos en la lectura, que en un pedal se notan como tirones. Los sensores de efecto Hall miden el campo de un imán sin ningún contacto, por lo que no se desgastan y su lectura es estable, a cambio de un recorrido más corto que obligó a cuidar la resolución en el firmware.
+	\item \textbf{De dos microcontroladores a uno con expansor en el aro.} Los pines del microcontrolador del aro no bastaban para todos sus mandos, y la primera solución planteada fue usar dos Arduino, cada uno con una parte de los botones y los \textit{encoders}, conectados al ordenador a través de un concentrador USB. Esta solución duplicaba el firmware y los dispositivos que Windows y los juegos tenían que reconocer, ocupaba un espacio del que el aro no disponía y aumentaba el consumo y el cableado. Se sustituyó por un único microcontrolador con el expansor MCP23017, que añade 16 entradas usando solo dos pines (apartado~\ref{subsec:fw-aro}), de modo que el aro sigue siendo un solo dispositivo con todos sus mandos.
+\end{itemize}
+
+\subsection{Base VH Grid DD15}
+\label{subsec:desafios-base}
+
+\paragraph{La base no aparecía en Windows.}
+En la primera puesta en marcha del firmware propio, el ordenador no detectaba la placa en absoluto. La causa resultó ser una suma de tres problemas independientes. El primero era que el STM32F405 tiene un controlador USB de una generación anterior que necesita que se desactive explícitamente la detección de la tensión de alimentación del bus; las versiones modernas de TinyUSB no lo hacen, porque los microcontroladores actuales no lo necesitan, y sin ese ajuste la placa nunca llegaba a conectarse. El segundo era que el identificador del informe HID se enviaba dos veces, porque la estructura del informe ya lo incluía, lo que desplazaba un byte todo su contenido. El tercero era que la función que atiende la pila USB se quedaba bloqueada esperando eventos, de modo que el resto de la tarea no llegaba a ejecutarse. Corregidos los tres, quedaba el problema de diseño descrito en el apartado~\ref{subsec:fw-base}: en el firmware original, el USB se iniciaba solo cuando el motor había arrancado, y cualquier fallo del motor dejaba la placa invisible. Por eso la tarea de USB se crea antes que la del motor y es independiente de ella.
+
+Mientras la placa no tenía todavía canal de configuración, el diagnóstico se hizo publicando el estado del eje, los códigos de error y los pares de polos detectados en los botones del propio mando HID, que se leían con una herramienta de prueba de \textit{joysticks}. Fue una solución provisional, que se retiró cuando el canal \textit{vendor} estuvo operativo.
+
+\paragraph{La calibración del motor fallaba de forma intermitente.}
+En algunos arranques la base no daba fuerza, y el error apuntaba a la calibración del motor. El firmware de ODrive mide la resistencia de las fases aplicando una tensión de prueba, de 2~V por defecto, pensada para los motores habituales de esa controladora. El motor de buje tiene una resistencia de fase muy baja, de entre 0,25 y 0,5~$\Omega$, y con el motor caliente la corriente obtenida quedaba fuera del margen esperado y la calibración fallaba. Se subió la tensión de calibración a 6~V. De este problema surgió además una regla de seguridad: si aparece un error en mitad de una sesión, la base nunca repite la calibración, porque el motor se movería solo mientras el piloto sujeta el volante. Si el motor ya estaba calibrado, se vuelve a activar el control en silencio y solo con el volante dentro del rango de giro.
+
+Un efecto secundario de la calibración era que, al terminar, el centro y los topes del volante aparecían desplazados varias vueltas. Durante la calibración, el firmware de ODrive reajusta internamente el origen de las cuentas del \textit{encoder}, y el centro guardado dejaba de corresponder con la posición real. El firmware registra ahora ese desplazamiento y vuelve a anclar el centro después de calibrar.
+
+\paragraph{El volante vibraba estando quieto.}
+Con fuerzas altas, de unos 11,5~A, el volante empezaba a oscilar por sí solo, sin ningún movimiento del piloto, a entre 20 y 25~Hz y con una amplitud de hasta 47~grados de pico a pico. Para encontrar la causa se registró en vivo la posición del volante, que la base envía 250 veces por segundo, mientras se cambiaban las ganancias de cada efecto en la memoria RAM de la base a través del canal \textit{vendor}, sin reprogramarla. Reducir a la mitad la amortiguación pedida por el juego no eliminaba la vibración, y anular la inercia tampoco, lo que indicaba que el problema no era la intensidad de un efecto, sino su retardo.
+
+La causa estaba en el efecto de amortiguación, heredado de OpenFFBoard, que aplicaba un filtro paso bajo de 30~Hz sobre una velocidad que el firmware ya había filtrado. Los dos filtros juntos retrasaban la amortiguación más de 90~grados a unos 20~Hz, y a esa frecuencia una amortiguación retrasada deja de frenar el movimiento y pasa a empujarlo, aportando energía en lugar de disiparla. La solución fue eliminar ese filtro, añadir una pequeña zona muerta en la velocidad para que el ruido del \textit{encoder} no generara fuerza y separar todos los efectos que dependen de la velocidad en un canal propio, que no pasa por el ecualizador ni por la curva y que está limitado a 8~A, tal y como se describe en el apartado~\ref{subsec:fw-base}. La lección, que se aplicó al resto del firmware, es que no deben añadirse filtros sobre términos que realimentan la velocidad.
+
+\paragraph{Latigazos y rebotes en un choque.}
+Las protecciones de la base se validaron provocando su caso más exigente, un choque frontal en el juego con las manos fuera del volante, mientras una herramienta de diagnóstico registraba cada protección que se activaba. En la primera sesión se registraron 8 rearmes del motor, 5 sobretensiones, 3 sobrevelocidades y 3 oscilaciones, todas gestionadas por la propia base, pero con dos comportamientos indeseados. La protección de sobrevelocidad cortaba la fuerza y la devolvía en cuanto la velocidad bajaba del límite, lo que, con el volante girando libre, producía pulsos de fuerza que se notaban como latigazos; se le añadió una histéresis, de modo que no se rearma hasta que el volante gira a menos de una vuelta por segundo, y se subió el umbral de 4 a 5,5~vueltas por segundo, porque los volantazos legítimos de un choque llegan a 4 o 5. El tope de giro, por su parte, aplicaba toda su rigidez de golpe y devolvía como un muelle el volante que llegaba a gran velocidad, por lo que se cambió para que su fuerza crezca en rampa. Las sobretensiones se debían a la energía que devuelve el motor al frenar, y se resolvieron con el limitador de frenado descrito en el apartado~\ref{subsec:fw-base}, ya que la resistencia de frenado instalada, de 50~$\Omega$, era demasiado alta para disipar esa energía. En la segunda sesión, con los cambios aplicados, no se produjo ninguna sobretensión, sobrevelocidad ni rearme, y solo una oscilación, contenida por su detector.
+
+\paragraph{Desconexiones USB espontáneas.}
+Durante las fases más violentas de conducción, la base desaparecía de Windows durante un instante. El síntoma podía corresponder a dos causas muy distintas: un reinicio de la placa, que sería un fallo grave del firmware, o una caída del enlace USB. Para distinguirlas se añadió al canal \textit{vendor} un contador del tiempo que la placa lleva encendida. Tras cada desconexión, el contador seguía creciendo sin volver a cero, lo que demostró que la placa nunca se reiniciaba y que lo que caía era el enlace. Esto descartó el firmware y apuntó al cable y al conector micro-USB, sometidos a las interferencias electromagnéticas del motor, que conmuta corrientes de más de 10~A a pocos centímetros. La medida adoptada es usar un cable USB corto y con ferrita y alejarlo de las fases del motor.
+
+\subsection{Pedalera y aro}
+\label{subsec:desafios-pedalera-aro}
+
+\paragraph{Una espera oculta ralentizaba la pedalera.}
+Este es el caso al que se refiere el apartado~\ref{subsec:fw-pedalera}. Al medir la pedalera se observó que el bucle principal se ejecutaba solo unas 84 veces por segundo y que el mando HID se actualizaba a unos 90~Hz, muy lejos de los 1000~Hz esperados. La causa era una comprobación aparentemente inofensiva: el firmware preguntaba en cada vuelta si había un programa escuchando en el puerto serie, y en el núcleo de Arduino para el ATmega32U4 esa comprobación incluye una espera interna de 10~ms. Como las primeras versiones tomaban una muestra en cada vuelta del bucle, la media móvil de 32 muestras, pensada para durar 32~ms, duraba en realidad unos 380~ms, y todos los ajustes del filtrado y del embrague se habían hecho sobre una pedalera doce veces más lenta de lo previsto.
+
+La comprobación se sustituyó por la lectura directa de la señal de control del puerto serie, que no tiene ninguna espera, y con ello el mando HID pasó a actualizarse a unos 993~Hz. Para que algo así no pudiera repetirse, cada tarea del bucle pasó a tener su propio reloj, como se describe en el apartado~\ref{subsec:fw-pedalera}: así, la ventana del filtro depende del tiempo y no de lo que tarde cada vuelta del bucle. La misma corrección se aplicó al firmware del aro.
+
+\paragraph{El aro y la pedalera se confundían.}
+El aro y la pedalera usan el mismo microcontrolador y, en las primeras versiones, la aplicación conectaba a veces la pedalera cuando se le pedía el aro. Además, aunque se regrabara el aro con su nombre propio, Windows y los juegos seguían mostrándolo con el nombre de la placa de Arduino. La causa es que Windows guarda en caché el nombre de cada dispositivo según su identificador de fabricante y de producto la primera vez que lo ve, y no lo actualiza al cambiar el firmware; borrar esa caché requiere permisos de administrador. Por eso el aro se graba con un identificador de producto propio, \texttt{0x8055}, que Windows no había visto antes y que no está asociado a ninguna placa de Arduino, de modo que aparece con su nombre, \textit{VH Formula Apex}. Para la aplicación, además, la identidad definitiva la da el saludo del puerto serie, como se explicó en el apartado~\ref{subsec:comunicacion-perifericos}.
+
+El proceso de compilación escondía un problema relacionado: la herramienta de Arduino guarda en caché el núcleo ya compilado y no lo invalida al cambiar el identificador de producto, de modo que el firmware podía salir con el identificador anterior aunque se hubiera indicado el nuevo. Por eso el firmware del aro se compila siempre desde cero, tanto en el equipo de desarrollo como en la integración continua.
+
+\paragraph{Colores cruzados en la tira de LEDs.}
+Al montar la tira de LEDs, los colores rojo y verde aparecían intercambiados. Los LEDs WS2812 de 5~mm utilizados reciben los colores en orden rojo, verde y azul, mientras que la biblioteca supone por defecto el orden verde, rojo y azul de los LEDs más habituales, y bastó con indicar el orden correcto en el firmware.
+
+\subsection{Aplicación VH SimGrid}
+\label{subsec:desafios-aplicacion}
+
+\paragraph{El reconocedor de voz se perdía la primera palabra.}
+En las primeras pruebas del ingeniero, preguntas tan simples como ``ruedas'' no se reconocían nunca. Al medir el tiempo de cada fase se vio que arrancar el reconocedor de voz para cada pregunta costaba unos 0,52~s, casi todo en iniciar el proceso y construir la gramática, de modo que el reconocedor empezaba a escuchar cuando el piloto ya había empezado a hablar y se perdía la primera palabra entera. La solución fue mantener el reconocedor arrancado, con su gramática ya construida, y abrir solo el micrófono al pulsar el botón, lo que reduce la espera a entre 3 y 16~ms. El micrófono, en cambio, no se queda abierto: se libera en cuanto el ingeniero contesta. El mismo criterio se aplicó después a la síntesis de voz con Piper (apartado~\ref{subsec:impl-ingeniero}).
+
+\paragraph{La vuelta de formación contaba como vuelta de carrera.}
+En las carreras con vuelta de formación, la numeración de vueltas de la aplicación iba desplazada una vuelta respecto a la del juego. El juego cuenta la vuelta de formación como una vuelta más al cruzar la meta, aunque no se cronometra ni se corre a ritmo. Además de desplazar la numeración, esta vuelta lenta alteraba el ritmo medio y, en una formación corta o interrumpida por una bandera, podía llegar a aparecer como la vuelta más rápida. La única fuente fiable es la fase de la sesión que publican algunos juegos, cada uno con su propio vocabulario. Todas las palabras que significan que la carrera todavía no ha empezado se reúnen en un único módulo, que consultan tanto el ingeniero en vivo como el análisis, para que nunca puedan quedar en desacuerdo.
+
+\paragraph{Lecciones generales.}
+De estos problemas se extraen tres lecciones que se aplicaron al resto del proyecto. La primera es \textbf{medir antes de corregir}: en casi todos los casos, la primera hipótesis era errónea, y fue una medida concreta, como el tiempo de funcionamiento de la base, la frecuencia real del bucle de la pedalera o el desglose de tiempos del reconocedor, la que señaló la causa real. La segunda es \textbf{construir herramientas de diagnóstico propias}, como el monitor de protecciones de la base, la escritura de parámetros en RAM sin reprogramar o la repetición de sesiones grabadas, porque permiten observar el sistema mientras funciona. La tercera es \textbf{asegurar que un error corregido no vuelva}, con reglas de diseño explícitas y, cuando es posible, con una prueba automática que lo compruebe.

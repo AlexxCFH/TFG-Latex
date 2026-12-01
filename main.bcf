@@ -2602,6 +2602,16 @@
     <bcf:citekey order="182" intorder="1">iso29148</bcf:citekey>
     <bcf:citekey order="183" intorder="1">ieee830</bcf:citekey>
     <bcf:citekey order="184" intorder="1">nielsen1994</bcf:citekey>
+    <bcf:citekey order="185" intorder="1">openffboard_github</bcf:citekey>
+    <bcf:citekey order="186" intorder="1">arduino_joystick_library</bcf:citekey>
+    <bcf:citekey order="187" intorder="1">github_docs</bcf:citekey>
+    <bcf:citekey order="188" intorder="1">odrive_github</bcf:citekey>
+    <bcf:citekey order="189" intorder="1">bambu_abs</bcf:citekey>
+    <bcf:citekey order="189" intorder="2">bambu_pla_basic</bcf:citekey>
+    <bcf:citekey order="190" intorder="1">bumpmesh</bcf:citekey>
+    <bcf:citekey order="191" intorder="1">zswheel</bcf:citekey>
+    <bcf:citekey order="192" intorder="1">odrive_github</bcf:citekey>
+    <bcf:citekey order="193" intorder="1">openffboard_github</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">

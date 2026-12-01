@@ -3,12 +3,198 @@
 \@writefile{toc}{\contentsline {chapter}{\numberline {9}Implementación}{205}{chapter.567}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{cap:implementacion}{{9}{205}{Implementación}{chapter.567}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {9.1}Entorno y estructura del proyecto}{205}{section.568}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9.2}Implementación de los componentes}{205}{section.569}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Componente 1}{205}{subsubsection*.570}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9.3}Desafíos encontrados y soluciones adoptadas}{205}{section.571}\protected@file@percent }
+\newlabel{sec:entorno-proyecto}{{9.1}{205}{Entorno y estructura del proyecto}{section.568}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1.1}Herramientas de desarrollo}{205}{subsection.569}\protected@file@percent }
+\newlabel{subsec:herramientas-desarrollo}{{9.1.1}{205}{Herramientas de desarrollo}{subsection.569}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9.1}{\ignorespaces Herramientas de desarrollo por ámbito.}}{206}{table.caption.570}\protected@file@percent }
+\newlabel{tab:herramientas-desarrollo}{{9.1}{206}{Herramientas de desarrollo por ámbito}{table.caption.570}{}}
+\@writefile{toc}{\contentsline {paragraph}{Firmware de la base.}{206}{paragraph*.571}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Firmware de la pedalera y el aro.}{207}{paragraph*.572}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Aplicación.}{207}{paragraph*.573}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Automatización.}{207}{paragraph*.574}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1.2}Estructura de los repositorios}{208}{subsection.575}\protected@file@percent }
+\newlabel{subsec:estructura-repositorios}{{9.1.2}{208}{Estructura de los repositorios}{subsection.575}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9.2}{\ignorespaces Repositorios del proyecto.}}{208}{table.caption.576}\protected@file@percent }
+\newlabel{tab:repositorios}{{9.2}{208}{Repositorios del proyecto}{table.caption.576}{}}
+\@writefile{toc}{\contentsline {paragraph}{Un único repositorio para todo el código.}{208}{paragraph*.577}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Código propio y de terceros.}{208}{paragraph*.578}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ramas y versiones.}{209}{paragraph*.579}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.2}Implementación de los componentes}{209}{section.580}\protected@file@percent }
+\newlabel{sec:implementacion-componentes}{{9.2}{209}{Implementación de los componentes}{section.580}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2.1}Fabricación y montaje de los periféricos}{209}{subsection.581}\protected@file@percent }
+\newlabel{subsec:fabricacion}{{9.2.1}{209}{Fabricación y montaje de los periféricos}{subsection.581}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9.1}{\ignorespaces Proceso de fabricación de cada pieza. (Fuente propia)}}{210}{figure.caption.582}\protected@file@percent }
+\newlabel{fig:proceso-fabricacion}{{9.1}{210}{Proceso de fabricación de cada pieza. (Fuente propia)}{figure.caption.582}{}}
+\@writefile{toc}{\contentsline {paragraph}{Materiales de prototipado.}{210}{paragraph*.583}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.2}{\ignorespaces Prototipos de los periféricos en poliestireno, madera y PLA. (Fuente propia)}}{211}{figure.caption.584}\protected@file@percent }
+\newlabel{fig:prototipos}{{9.2}{211}{Prototipos de los periféricos en poliestireno, madera y PLA. (Fuente propia)}{figure.caption.584}{}}
+\@writefile{toc}{\contentsline {paragraph}{Piezas finales.}{211}{paragraph*.585}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9.3}{\ignorespaces Parámetros de impresión por material en la Bambu Lab P1S.}}{212}{table.caption.586}\protected@file@percent }
+\newlabel{tab:parametros-impresion}{{9.3}{212}{Parámetros de impresión por material en la Bambu Lab P1S}{table.caption.586}{}}
+\@writefile{toc}{\contentsline {paragraph}{Acabados.}{212}{paragraph*.587}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.3}{\ignorespaces Acabados de las piezas finales en ABS. (Fuente propia)}}{213}{figure.caption.588}\protected@file@percent }
+\newlabel{fig:acabados}{{9.3}{213}{Acabados de las piezas finales en ABS. (Fuente propia)}{figure.caption.588}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9.4}{\ignorespaces Acabados de las piezas finales en ABS. (Fuente propia)}}{213}{figure.caption.589}\protected@file@percent }
+\newlabel{fig:acabados}{{9.4}{213}{Acabados de las piezas finales en ABS. (Fuente propia)}{figure.caption.589}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2.2}Montaje de la electrónica}{213}{subsection.590}\protected@file@percent }
+\newlabel{subsec:montaje-electronica}{{9.2.2}{213}{Montaje de la electrónica}{subsection.590}{}}
+\@writefile{toc}{\contentsline {paragraph}{Pedalera VH Axis.}{213}{paragraph*.591}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Aro VH Formula Apex.}{214}{paragraph*.592}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Base VH Grid DD15.}{214}{paragraph*.593}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.5}{\ignorespaces Electrónica montada de los tres periféricos. (Fuente propia)}}{215}{figure.caption.594}\protected@file@percent }
+\newlabel{fig:electronica-montada}{{9.5}{215}{Electrónica montada de los tres periféricos. (Fuente propia)}{figure.caption.594}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2.3}Firmware de la base VH Grid DD15}{215}{subsection.595}\protected@file@percent }
+\newlabel{subsec:fw-base}{{9.2.3}{215}{Firmware de la base VH Grid DD15}{subsection.595}{}}
+\@writefile{toc}{\contentsline {paragraph}{De FFBeast a un firmware propio sobre ODrive.}{215}{paragraph*.596}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Control de par a 8~kHz.}{216}{paragraph*.597}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Dispositivo HID PID y motor de efectos.}{217}{paragraph*.598}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9.4}{\ignorespaces Efectos implementados en el motor de efectos de la base.}}{218}{table.caption.599}\protected@file@percent }
+\newlabel{tab:efectos}{{9.4}{218}{Efectos implementados en el motor de efectos de la base}{table.caption.599}{}}
+\@writefile{toc}{\contentsline {paragraph}{Procesado de la fuerza.}{219}{paragraph*.600}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9.5}{\ignorespaces Parámetros de la base configurables desde la aplicación.}}{221}{table.caption.605}\protected@file@percent }
+\newlabel{tab:parametros-base}{{9.5}{221}{Parámetros de la base configurables desde la aplicación}{table.caption.605}{}}
+\@writefile{toc}{\contentsline {paragraph}{\textit  {Anti-cogging}.}{221}{paragraph*.606}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Configuración en vivo y guardado en flash.}{222}{paragraph*.611}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Sistemas de seguridad.}{223}{paragraph*.612}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9.6}{\ignorespaces Umbrales de las protecciones de la base.}}{224}{table.caption.613}\protected@file@percent }
+\newlabel{tab:umbrales-protecciones}{{9.6}{224}{Umbrales de las protecciones de la base}{table.caption.613}{}}
+\@writefile{toc}{\contentsline {subparagraph}{Corte del par.}{224}{subparagraph*.614}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Limitación de la corriente.}{224}{subparagraph*.615}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Tope de giro.}{225}{subparagraph*.616}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Detector de oscilaciones.}{225}{subparagraph*.617}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Arranque seguro y rearme.}{226}{subparagraph*.618}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Actualización sin el puente BOOT0.}{226}{paragraph*.619}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2.4}Firmware de la pedalera VH Axis}{227}{subsection.624}\protected@file@percent }
+\newlabel{subsec:fw-pedalera}{{9.2.4}{227}{Firmware de la pedalera VH Axis}{subsection.624}{}}
+\@writefile{toc}{\contentsline {paragraph}{Lectura de los sensores y filtrado.}{228}{paragraph*.625}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Calibración, curvas y zona muerta.}{229}{paragraph*.628}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Embrague con campana.}{230}{paragraph*.632}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Canal serie y guardado en EEPROM.}{230}{paragraph*.633}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2.5}Firmware del aro VH Formula Apex}{231}{subsection.634}\protected@file@percent }
+\newlabel{subsec:fw-aro}{{9.2.5}{231}{Firmware del aro VH Formula Apex}{subsection.634}{}}
+\@writefile{toc}{\contentsline {paragraph}{Lectura de botones y \textit  {encoders}.}{231}{paragraph*.635}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lectura de las palancas de embrague.}{232}{paragraph*.636}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{I2C por software para el expansor.}{232}{paragraph*.637}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Control de los LEDs y saludo con la aplicación.}{233}{paragraph*.638}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pulsación de botones desde la aplicación.}{234}{paragraph*.639}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Integración de la pantalla HDMI.}{234}{paragraph*.640}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.3}Implementación de la aplicación VH SimGrid}{235}{section.641}\protected@file@percent }
+\newlabel{sec:impl-aplicacion}{{9.3}{235}{Implementación de la aplicación VH SimGrid}{section.641}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.1}Comunicación con los periféricos}{235}{subsection.642}\protected@file@percent }
+\newlabel{subsec:comunicacion-perifericos}{{9.3.1}{235}{Comunicación con los periféricos}{subsection.642}{}}
+\@writefile{toc}{\contentsline {paragraph}{Enlaces con los periféricos.}{235}{paragraph*.643}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Actualización de firmware.}{236}{paragraph*.644}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.2}Páginas de configuración y perfiles}{237}{subsection.645}\protected@file@percent }
+\newlabel{subsec:paginas-configuracion}{{9.3.2}{237}{Páginas de configuración y perfiles}{subsection.645}{}}
+\@writefile{toc}{\contentsline {paragraph}{Cambios en vivo.}{237}{paragraph*.646}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lecturas en vivo.}{237}{paragraph*.647}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.6}{\ignorespaces Página de la base: pestaña \textit  {Varios}}}{238}{figure.caption.648}\protected@file@percent }
+\newlabel{fig:impl-base-varios}{{9.6}{238}{Página de la base: pestaña \textit {Varios}}{figure.caption.648}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9.7}{\ignorespaces Página de la pedalera}}{239}{figure.caption.649}\protected@file@percent }
+\newlabel{fig:impl-pedalera}{{9.7}{239}{Página de la pedalera}{figure.caption.649}{}}
+\@writefile{toc}{\contentsline {paragraph}{Luces del aro.}{239}{paragraph*.650}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.8}{\ignorespaces Página del aro: asignación de luces}}{240}{figure.caption.651}\protected@file@percent }
+\newlabel{fig:impl-aro-luces}{{9.8}{240}{Página del aro: asignación de luces}{figure.caption.651}{}}
+\@writefile{toc}{\contentsline {paragraph}{Perfiles.}{240}{paragraph*.652}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ajustes rápidos desde el aro.}{241}{paragraph*.653}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.3}Telemetría de los simuladores}{241}{subsection.654}\protected@file@percent }
+\newlabel{subsec:impl-telemetria}{{9.3.3}{241}{Telemetría de los simuladores}{subsection.654}{}}
+\@writefile{toc}{\contentsline {paragraph}{Proveedores.}{241}{paragraph*.655}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9.7}{\ignorespaces Proveedores de telemetría y medio de lectura.}}{241}{table.caption.656}\protected@file@percent }
+\newlabel{tab:proveedores-telemetria}{{9.7}{241}{Proveedores de telemetría y medio de lectura}{table.caption.656}{}}
+\@writefile{toc}{\contentsline {paragraph}{El concentrador.}{242}{paragraph*.657}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Canales calculados.}{242}{paragraph*.658}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Detección y estado de cada juego.}{243}{paragraph*.659}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.9}{\ignorespaces Página de inicio con los periféricos conectados}}{243}{figure.caption.660}\protected@file@percent }
+\newlabel{fig:impl-inicio}{{9.9}{243}{Página de inicio con los periféricos conectados}{figure.caption.660}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9.10}{\ignorespaces Visor de telemetría}}{244}{figure.caption.661}\protected@file@percent }
+\newlabel{fig:impl-telemetria}{{9.10}{244}{Visor de telemetría}{figure.caption.661}{}}
+\@writefile{toc}{\contentsline {paragraph}{El puente de telemetría.}{244}{paragraph*.662}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.4}\textit  {Dash}: pantallas, editor y móvil}{244}{subsection.663}\protected@file@percent }
+\newlabel{subsec:impl-dash}{{9.3.4}{244}{\textit {Dash}: pantallas, editor y móvil}{subsection.663}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tipos de elemento.}{245}{paragraph*.664}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Fórmulas.}{245}{paragraph*.665}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Editor.}{245}{paragraph*.666}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.11}{\ignorespaces Editor de \textit  {dashes}}}{246}{figure.caption.667}\protected@file@percent }
+\newlabel{fig:impl-dash-editor}{{9.11}{246}{Editor de \textit {dashes}}{figure.caption.667}{}}
+\@writefile{toc}{\contentsline {paragraph}{Reproducción.}{246}{paragraph*.668}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\textit  {Dash} en el móvil.}{246}{paragraph*.669}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Compartir \textit  {dashes}.}{247}{paragraph*.670}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.5}Ingeniero de pista}{247}{subsection.671}\protected@file@percent }
+\newlabel{subsec:impl-ingeniero}{{9.3.5}{247}{Ingeniero de pista}{subsection.671}{}}
+\@writefile{toc}{\contentsline {paragraph}{Reglas como datos.}{247}{paragraph*.672}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Del aviso a la frase.}{248}{paragraph*.673}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{La cola y el momento oportuno.}{248}{paragraph*.674}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.12}{\ignorespaces Ingeniero de pista: avisos}}{249}{figure.caption.675}\protected@file@percent }
+\newlabel{fig:impl-ingeniero-avisos}{{9.12}{249}{Ingeniero de pista: avisos}{figure.caption.675}{}}
+\@writefile{toc}{\contentsline {paragraph}{La voz.}{249}{paragraph*.676}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Hablar con el ingeniero.}{249}{paragraph*.677}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.6}Estrategia de carrera}{250}{subsection.678}\protected@file@percent }
+\newlabel{subsec:impl-estrategia}{{9.3.6}{250}{Estrategia de carrera}{subsection.678}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9.13}{\ignorespaces Calculadora de estrategia}}{250}{figure.caption.679}\protected@file@percent }
+\newlabel{fig:impl-estrategia}{{9.13}{250}{Calculadora de estrategia}{figure.caption.679}{}}
+\@writefile{toc}{\contentsline {paragraph}{La calculadora.}{250}{paragraph*.680}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Datos medidos en pista.}{251}{paragraph*.681}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{La estrategia en carrera.}{251}{paragraph*.682}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.7}Análisis de telemetría}{252}{subsection.683}\protected@file@percent }
+\newlabel{subsec:impl-analisis}{{9.3.7}{252}{Análisis de telemetría}{subsection.683}{}}
+\@writefile{toc}{\contentsline {paragraph}{Grabación.}{252}{paragraph*.684}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lista de sesiones.}{252}{paragraph*.685}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Preparación de las vueltas.}{252}{paragraph*.686}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Dibujo.}{253}{paragraph*.687}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.14}{\ignorespaces Análisis de una sesión}}{253}{figure.caption.688}\protected@file@percent }
+\newlabel{fig:impl-analisis}{{9.14}{253}{Análisis de una sesión}{figure.caption.688}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.8}Ajustes, copias de seguridad e idiomas}{254}{subsection.689}\protected@file@percent }
+\newlabel{subsec:impl-ajustes}{{9.3.8}{254}{Ajustes, copias de seguridad e idiomas}{subsection.689}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ajustes.}{254}{paragraph*.690}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9.15}{\ignorespaces Ajustes de la aplicación}}{254}{figure.caption.691}\protected@file@percent }
+\newlabel{fig:impl-ajustes}{{9.15}{254}{Ajustes de la aplicación}{figure.caption.691}{}}
+\@writefile{toc}{\contentsline {paragraph}{Copias de seguridad y diagnóstico.}{254}{paragraph*.692}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Idiomas.}{255}{paragraph*.693}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.9}Pruebas automáticas}{255}{subsection.694}\protected@file@percent }
+\newlabel{subsec:impl-pruebas}{{9.3.9}{255}{Pruebas automáticas}{subsection.694}{}}
+\@writefile{toc}{\contentsline {paragraph}{El lanzador.}{255}{paragraph*.695}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Datos de prueba.}{255}{paragraph*.696}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Espejo del protocolo.}{256}{paragraph*.697}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3.10}Empaquetado y distribución}{256}{subsection.698}\protected@file@percent }
+\newlabel{subsec:empaquetado}{{9.3.10}{256}{Empaquetado y distribución}{subsection.698}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ejecutable.}{256}{paragraph*.699}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Instalador.}{256}{paragraph*.700}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Publicación.}{256}{paragraph*.701}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Actualización segura.}{257}{paragraph*.702}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9.4}Desafíos encontrados y soluciones adoptadas}{257}{section.703}\protected@file@percent }
+\newlabel{sec:desafios}{{9.4}{257}{Desafíos encontrados y soluciones adoptadas}{section.703}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9.8}{\ignorespaces Resumen de los principales desafíos y sus soluciones.}}{258}{table.caption.704}\protected@file@percent }
+\newlabel{tab:desafios}{{9.8}{258}{Resumen de los principales desafíos y sus soluciones}{table.caption.704}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.4.1}Mecánica y electrónica}{259}{subsection.705}\protected@file@percent }
+\newlabel{subsec:desafios-hardware}{{9.4.1}{259}{Mecánica y electrónica}{subsection.705}{}}
+\@writefile{toc}{\contentsline {paragraph}{Los componentes no encajaban en el diseño.}{259}{paragraph*.706}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{El cableado impedía cerrar el aro.}{259}{paragraph*.707}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{La pantalla apagaba el aro.}{259}{paragraph*.708}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Averías internas del motor.}{260}{paragraph*.709}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Piezas rotas por la fuerza del motor.}{260}{paragraph*.710}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Cambio de criterio en los componentes eléctricos.}{260}{paragraph*.711}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.4.2}Base VH Grid DD15}{261}{subsection.712}\protected@file@percent }
+\newlabel{subsec:desafios-base}{{9.4.2}{261}{Base VH Grid DD15}{subsection.712}{}}
+\@writefile{toc}{\contentsline {paragraph}{La base no aparecía en Windows.}{261}{paragraph*.713}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{La calibración del motor fallaba de forma intermitente.}{262}{paragraph*.714}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{El volante vibraba estando quieto.}{262}{paragraph*.715}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Latigazos y rebotes en un choque.}{263}{paragraph*.716}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Desconexiones USB espontáneas.}{263}{paragraph*.717}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.4.3}Pedalera y aro}{264}{subsection.718}\protected@file@percent }
+\newlabel{subsec:desafios-pedalera-aro}{{9.4.3}{264}{Pedalera y aro}{subsection.718}{}}
+\@writefile{toc}{\contentsline {paragraph}{Una espera oculta ralentizaba la pedalera.}{264}{paragraph*.719}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{El aro y la pedalera se confundían.}{264}{paragraph*.720}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Colores cruzados en la tira de LEDs.}{265}{paragraph*.721}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.4.4}Aplicación VH SimGrid}{265}{subsection.722}\protected@file@percent }
+\newlabel{subsec:desafios-aplicacion}{{9.4.4}{265}{Aplicación VH SimGrid}{subsection.722}{}}
+\@writefile{toc}{\contentsline {paragraph}{El reconocedor de voz se perdía la primera palabra.}{265}{paragraph*.723}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{La vuelta de formación contaba como vuelta de carrera.}{265}{paragraph*.724}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lecciones generales.}{266}{paragraph*.725}\protected@file@percent }
 \@setckpt{capitulos/09_implementacion}{
-\setcounter{page}{206}
+\setcounter{page}{267}
 \setcounter{equation}{0}
 \setcounter{enumi}{3}
 \setcounter{enumii}{0}
@@ -18,16 +204,16 @@
 \setcounter{mpfootnote}{0}
 \setcounter{part}{0}
 \setcounter{chapter}{9}
-\setcounter{section}{3}
-\setcounter{subsection}{0}
+\setcounter{section}{4}
+\setcounter{subsection}{4}
 \setcounter{subsubsection}{0}
 \setcounter{paragraph}{0}
 \setcounter{subparagraph}{0}
-\setcounter{figure}{0}
-\setcounter{table}{0}
+\setcounter{figure}{15}
+\setcounter{table}{8}
 \setcounter{parentequation}{0}
 \setcounter{float@type}{16}
-\setcounter{caption@flags}{0}
+\setcounter{caption@flags}{2}
 \setcounter{continuedfloat}{0}
 \setcounter{LT@tables}{3}
 \setcounter{LT@chunks}{3}
@@ -43,9 +229,9 @@
 \setcounter{tcblisting}{0}
 \setcounter{@todonotes@numberoftodonotes}{1}
 \setcounter{section@level}{0}
-\setcounter{Item}{107}
+\setcounter{Item}{124}
 \setcounter{Hfootnote}{1}
-\setcounter{bookmark@seq@number}{108}
+\setcounter{bookmark@seq@number}{130}
 \setcounter{tabx@nest}{0}
 \setcounter{listtotal}{0}
 \setcounter{listcount}{0}
@@ -55,7 +241,7 @@
 \setcounter{citetotal}{0}
 \setcounter{multicitecount}{0}
 \setcounter{multicitetotal}{0}
-\setcounter{instcount}{230}
+\setcounter{instcount}{236}
 \setcounter{maxnames}{2}
 \setcounter{minnames}{1}
 \setcounter{maxitems}{3}
