@@ -38,6 +38,14 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{caption}                     % \captionsetup para ajustar los pies de una figura concreta
+\usepackage{subcaption}                  % subfiguras (a), (b)... en las composiciones de renders
+% \subrender{ancho (fracción de \textwidth)}{alto máximo}{imagen en img/renders}{pie}
+\newcommand{\subrender}[4]{%
+	\begin{subfigure}[b]{#1\textwidth}%
+		\centering
+		\includegraphics[width=\linewidth,height=#2,keepaspectratio]{img/renders/#3}%
+		\caption{#4}%
+	\end{subfigure}}
 % Colocación de figuras: que compartan página con el texto en lugar de quedarse solas en una
 % página con huecos arriba y abajo
 \renewcommand{\topfraction}{0.85}        % hasta el 85 % de una página puede ser figuras arriba

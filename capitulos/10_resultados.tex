@@ -3,7 +3,7 @@
 \label{cap:resultados}
 Este capítulo corresponde a la etapa de evaluación de la metodología (capítulo~\ref{cap:metodologia}). Una vez construido el ecosistema, tal como se ha descrito en el capítulo~\ref{cap:implementacion}, toca comprobar si hace lo requerido en el capítulo~\ref{cap:requisitos}. Para ello, el capítulo se divide en dos partes.
 
-La primera, la sección~\ref{sec:resultados-pruebas}, presenta los resultados de las pruebas en el mismo orden en que se diseñaron en la sección~\ref{sec:diseno-pruebas}, primero las pruebas automáticas y la integración continua, después las pruebas de los periféricos en banco y, por último, la validación en pista con el equipo completo. La segunda, la sección~\ref{sec:analisis-resultados}, analiza esos resultados qué requisitos se cumplen, cuánto ha costado realmente el ecosistema, cómo se compara con el equipo comercial más parecido y qué limitaciones se han detectado. La valoración de los objetivos del trabajo se deja para el capítulo~\ref{cap:conclusiones}, que se apoya en lo que aquí se presenta.
+La primera, la sección~\ref{sec:resultados-pruebas}, presenta los resultados de las pruebas en el mismo orden en que se diseñaron en la sección~\ref{sec:diseno-pruebas}: primero las pruebas automáticas y la integración continua, después las pruebas de los periféricos en banco y, por último, la validación en pista con el equipo completo. La segunda, la sección~\ref{sec:analisis-resultados}, analiza esos resultados: qué requisitos se cumplen, cuánto ha costado realmente el ecosistema, cómo se compara con el equipo comercial más parecido y qué limitaciones se han detectado. La valoración de los objetivos del trabajo se deja para el capítulo~\ref{cap:conclusiones}, que se apoya en lo que aquí se presenta.
 
 \section{Resultados de las pruebas}
 \label{sec:resultados-pruebas}
@@ -11,7 +11,7 @@ Los resultados corresponden a la versión 0.11.0 de la aplicación y a las versi
 
 \subsection{Pruebas automáticas e integración continua}
 \label{subsec:res-automaticas}
-La tabla~\ref{tab:res-automaticas} resume la batería de pruebas automáticas por área de la aplicación (tabla~\ref{tab:pruebas-areas}).
+La tabla~\ref{tab:res-automaticas} resume la batería de pruebas automáticas por área de la aplicación, con las mismas áreas que se definieron en la tabla~\ref{tab:pruebas-areas}.
 
 \begin{table}[H]
 	\centering
@@ -42,7 +42,7 @@ Además, la integración continua detectó, antes de publicar ninguna versión, 
 
 \subsection{Prueba de los periféricos en banco}
 \label{subsec:res-banco}
-En este nivel se comprobaron los periféricos reales conectados al ordenador, siguiendo las pruebas previstas en el aparatado~\ref{subsec:pruebas-banco}. Primero se presentan los resultados de cada periférico y después las comprobaciones comunes de estos tres periféricos.
+En este nivel se comprobaron los periféricos reales conectados al ordenador, siguiendo las pruebas previstas en el apartado~\ref{subsec:pruebas-banco}. Primero se presentan los resultados de cada periférico y después las comprobaciones comunes a los tres.
 
 \subsubsection{Base VH Grid DD15}
 Las protecciones se probaron con la prueba de castigo descrita en la sección~\ref{sec:desafios}: choques frontales con las manos fuera del volante, pianos, césped, volantazos y apoyos contra el tope, con el monitor de seguridad registrando cada evento. La tabla~\ref{tab:res-castigo} compara la primera sesión con la repetición tras aplicar las correcciones.
@@ -118,9 +118,9 @@ Los tres periféricos funcionan como mandos USB estándar con la aplicación cer
 Durante el desarrollo se grabaron con la propia aplicación 70 sesiones de conducción con los tres periféricos sumando un total de más de 30 horas en pista.
 
 \subsubsection{Comportamiento en conducción}
-Para probar el comportamiento de uso prolongado se grabo una sesión que tomaremos de referencia. Esta cuenta con dos tandas de entrenamientos de una hora cada una, dos clasificaciones de 45 minutos cada una y por ultimo una carrera de 3 horas, todo esto fue probado en Assetto Corsa Competizone con el Ferrari 296 GT3 en el circuito de Barcelona. Esta combinación nos permite probar a fondo el comportamiento del volante ante diferentes situaciones reales de carrera y en un circuito que cuenta con todo tipo de circunstancias contando con curvas rapidas, lentas, frenadas fuertes y rectas largas.
+Para probar el comportamiento en un uso prolongado se grabó una sesión de referencia, formada por dos tandas de entrenamientos de una hora cada una, dos clasificaciones de 45 minutos y una carrera de tres horas, en Assetto Corsa Competizione con el Ferrari 296 GT3 en el circuito de Barcelona. Esta combinación permite probar a fondo el comportamiento del volante en situaciones reales de carrera y en un circuito con todo tipo de tramos: curvas rápidas y lentas, frenadas fuertes y rectas largas.
 
-Durante esta sesión no hubo ningún corte de sobrevelocidad ni rearme. La temperatura de los transistores no pasó de los 47~ºC, el modelo térmico no superó el 25~\% y la tensión del bus se mantuvo por debajo de los 25~V, sin llegar al umbral del limitador de regeneración. Las salidas de fuerza al 100~\% muestra que le juego pide a veces más de lo que la base tiene configurado, lo que se resuelve modificando la ganancia en los ajustes del simulador y no supone ningún fallo. A continuación se muestra la gráfica (figura~\ref{fig:res-sesion-larga}) con los datos proporcionados de esta sesión.
+Durante esta sesión no hubo ningún corte de sobrevelocidad ni rearme. La temperatura de los transistores no pasó de los 47~ºC, el modelo térmico no superó el 25~\% y la tensión del bus se mantuvo por debajo de los 25~V, sin llegar al umbral del limitador de regeneración. Las salidas de fuerza al 100~\% muestran que el juego pide a veces más de lo que la base tiene configurado, lo que se resuelve modificando la ganancia en los ajustes del simulador y no supone ningún fallo. A continuación se muestra la gráfica (figura~\ref{fig:res-sesion-larga}) con los datos de esta sesión.
 
 \begin{figure}[H]
 	\centering
@@ -180,7 +180,7 @@ Esta sección interpreta los resultados anteriores desde cuatro puntos de vista:
 
 \subsection{Grado de cumplimiento de los requisitos}
 \label{subsec:cumplimiento-requisitos}
-Los 56 requisitos funcionales se dan por cumplidos, ya que los 15 casos de uso que los recogen se completaron sobre el equipo real (apartado~\ref{subsec:res-pista}). De los 44 requisitos no funcionales, la tabla~\ref{tab:res-rnf} recoge el resultado de los medibles frente a su criterio de aceptación (tabla~\ref{tab:pruebas-rnf}).
+Los 56 requisitos funcionales se dan por cumplidos, ya que los 15 casos de uso que los recogen se completaron sobre el equipo real (apartado~\ref{subsec:res-pista}). De los 44 requisitos no funcionales, la tabla~\ref{tab:res-rnf} recoge el resultado de los medibles frente al criterio de aceptación fijado en la tabla~\ref{tab:pruebas-rnf}.
 
 \begin{table}[H]
 	\centering
@@ -201,12 +201,12 @@ Los 56 requisitos funcionales se dan por cumplidos, ya que los 15 casos de uso q
 		RNF21 & Sesión continua con el equipo completo & 3~h sin fallos & Verificado & Sí \\
 		RNF38 & Acciones con el aro hasta un ajuste del menú & $\leq$ 3 & Verificado & Sí \\
 		RNF40 & Instalación y uso en Windows & 10 y 11, 64 bits & Verificado & Sí \\
-		RNF41 & Telemetría correcta por simulador & 18 títulos & 8 de 15 títulos & Parcial \\
+		RNF41 & Telemetría correcta por simulador & 18 títulos & 8 de 18 títulos & Parcial \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
 
-Se cumplen todos los requisitos medibles salvo RNF41, que se cumple de forma parcial: la telemetría de los quince simuladores de la biblioteca está implementada, pero solo ocho se han validado en el equipo (apartado~\ref{subsec:limitaciones}).
+Se cumplen todos los requisitos medibles salvo RNF41, que se cumple de forma parcial: la telemetría de los dieciocho simuladores de la biblioteca está implementada, pero solo ocho se han validado en el equipo (apartado~\ref{subsec:limitaciones}).
 
 \subsection{Coste real del ecosistema}
 \label{subsec:coste-real}
@@ -223,7 +223,7 @@ La tabla~\ref{tab:coste-real} recoge el coste de los materiales de los tres peri
 		\midrule
 		\multicolumn{2}{@{}l}{\textit{Base VH Grid DD15}} \\
 		Controladora MKS ODrive Mini y resistencia de frenado & 35 \\
-		Motor de hoverboard y fuente de alimentación & 50 \\
+		Motor de patinete eléctrico y fuente de alimentación & 50 \\
 		Encoder óptico & 20 \\
 		Eje, rodamientos, anclaje del aro y tornillería & 30 \\
 		Filamento & 25 \\
@@ -256,16 +256,16 @@ La tabla~\ref{tab:coste-real} recoge el coste de los materiales de los tres peri
 	\end{tabular}
 \end{table}
 
-El ecosistema completo cuesta 364~€ en materiales, frente a los 600~€ que se estimaron en el estudio de viabilidad (capítulo~\ref{cap:problema-solucion}). La base concentra casi la mitad del coste (170~€), a pesar de ser el periférico más complejo, gracias a reutilizar un motor y una fuente de hoverboard y a una controladora de código abierto.
+El ecosistema completo cuesta 364~€ en materiales, frente a los 600~€ que se estimaron en el estudio de viabilidad (capítulo~\ref{cap:problema-solucion}). La base, el periférico más complejo, concentra casi la mitad del coste (170~€), una cifra contenida gracias a reutilizar el motor sin escobillas de un patinete eléctrico y a una controladora de código abierto.
 
 \subsection{Comparativa con los equipos comerciales}
 \label{subsec:comparativa}
-Para valorar el coste, cada periférico se compara con el producto comercial más parecido en función y prestaciones (tabla~\ref{tab:comparativa}): una base \textit{direct drive} de 15~N\,m, un volante de tipo fórmula con pantalla, luces y levas, y una pedalera de tres pedales con célula de carga en el freno. Los precios son los de venta al público en Europa a finales de 2026.
+Para valorar el coste, cada periférico se compara con el producto comercial más parecido en función y prestaciones (tabla~\ref{tab:comparativa-coste}): una base \textit{direct drive} de 15~N\,m, un volante de tipo fórmula con pantalla, luces y levas, y una pedalera de tres pedales con célula de carga en el freno. Los precios son los de venta al público en Europa a finales de 2026.
 
 \begin{table}[H]
 	\centering
 	\caption{Comparativa de coste con los equipos comerciales más parecidos.}
-	\label{tab:comparativa}
+	\label{tab:comparativa-coste}
 	\small
 	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X r r@{}}
 		\toprule
@@ -286,11 +286,11 @@ El ecosistema completo cuesta alrededor de un 20~\% de su equivalente comercial,
 \label{subsec:limitaciones}
 Las pruebas han puesto de manifiesto las siguientes limitaciones:
 \begin{itemize}
-	\item \textbf{Simuladores sin validar.} Siete de los quince simuladores de la biblioteca no se han probado en el equipo por no disponer de sus licencias, aunque su telemetría está implementada y cubierta por las pruebas automáticas.
+	\item \textbf{Simuladores sin validar.} Diez de los dieciocho simuladores de la biblioteca no se han probado en el equipo por no disponer de sus licencias, aunque su telemetría está implementada y cubierta por las pruebas automáticas.
 	\item \textbf{Enlace USB de la base.} En las fases más violentas de conducción, el enlace USB de la base puede caer un instante por las interferencias del motor. La placa no se reinicia y se reconecta sola, pero el problema solo se mitiga con un cable corto y con ferrita, sin eliminarse del todo.
 	\item \textbf{Resistencia de frenado.} La resistencia instalada no disipa la energía que devuelve el motor al frenar. El limitador de regeneración evita las sobretensiones, pero a costa de recortar la fuerza de frenado cuando la tensión del bus sube; una resistencia adecuada eliminaría ese recorte.
-	\item \textbf{Hardware de la base.} El motor de hoverboard presenta un rizado magnético que el anti-cogging reduce pero no elimina, y el encoder de 2400 cuentas por vuelta limita la finura de los efectos más sutiles frente a las bases comerciales, que usan encoders de mucha más resolución.
+	\item \textbf{Hardware de la base.} El motor sin escobillas de patinete eléctrico presenta un rizado magnético que el anti-cogging reduce pero no elimina, y el encoder de 2400 cuentas por vuelta limita la finura de los efectos más sutiles frente a las bases comerciales, que usan encoders de mucha más resolución.
 	\item \textbf{Par disponible.} En los picos de fuerza el juego pide a veces más del 100~\% de lo configurado, lo que obliga a ajustar la ganancia para evitar el recorte.
-	\item \textbf{Validación de un solo usuario.} Todas las pruebas las ha realizado el autor, por lo que la usabilidad y la sensación de conducción no se han contrastado con otros pilotos{\color{red}, a falta del cuestionario de usabilidad}.
+	\item \textbf{Validación de un solo usuario.} Todas las pruebas las ha realizado el autor, por lo que la usabilidad y la sensación de conducción no se han contrastado con otros pilotos, a falta del cuestionario de usabilidad.
 \end{itemize}
 

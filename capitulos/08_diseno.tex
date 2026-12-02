@@ -1,13 +1,13 @@
 % !TeX root = ../main.tex
 \chapter{Diseño del sistema}
 \label{cap:diseno}
-Este capítulo describe el diseño de VH SimGrid, indicando qué piezas componen el ecosistema, cómo se organiza cada una y por qué se tomaron las decisiones que le dan forma. El objetivo es poder entender el sistema en su conjunto antes de entrar en su construcción. Para ello, nos centraremos en la estructura, las responsabilidades y los contratos entre las partes.
+Este capítulo describe el diseño de VH SimGrid, indicando qué piezas componen el ecosistema, cómo se organiza cada una y por qué se tomaron las decisiones que le dan forma. El objetivo es poder entender el sistema en su conjunto antes de entrar en su construcción. Para ello, se centra en la estructura, las responsabilidades y los contratos entre las partes.
 
-Avanzaremos de lo general a lo particular. Primero se presenta la arquitectura conceptual del ecosistema y el diseño mecánico y electrónico de los tres periféricos. Después se describe la arquitectura software del firmware y de la aplicación, los protocolos de comunicación que los unen y dónde se guarda cada dato. Para finalizar, se abordan la experiencia de usuario, el diseño de las interfaces y la guía de estilos, cerrando con el plan de pruebas y validación.
+El capítulo avanza de lo general a lo particular. Primero se presenta la arquitectura conceptual del ecosistema y el diseño mecánico y electrónico de los tres periféricos. Después se describe la arquitectura software del firmware y de la aplicación, los protocolos de comunicación que los unen y dónde se guarda cada dato. Para finalizar, se abordan la experiencia de usuario, el diseño de las interfaces y la guía de estilos, cerrando con el plan de pruebas y validación.
 
 \section{Arquitectura conceptual}
 \label{sec:arquitectura-conceptual}
-VH SimGrid es un ecosistema de cuatro elementos que colaboran entre sí, los cuales son tres periféricos y una aplicación de escritorio. Este apartado presenta esos elementos, los actores externos con los que se relacionan y el principio que guía el reparto de funciones entre ellos.
+VH SimGrid es un ecosistema de cuatro elementos que colaboran entre sí: tres periféricos y una aplicación de escritorio. Este apartado presenta esos elementos, los actores externos con los que se relacionan y el principio que guía el reparto de funciones entre ellos.
 
 \subsection{Visión general del ecosistema}
 \label{subsec:vision-general}
@@ -136,13 +136,25 @@ La pantalla es la excepción: no se conecta al microcontrolador, sino directamen
 \end{figure}
 
 \paragraph{Concepto mecánico.}
-El aro sigue la forma de los volantes de los monoplazas actuales, los cuales se caracterizan por su pequeño diámetro, con dos empuñaduras laterales y los mandos concentrados en el frontal, alrededor de la pantalla, para que el piloto los alcance con los pulgares sin soltar las manos. La pantalla ocupa el centro del frontal, a la altura de la vista pero por debajo de la línea de visión hacia la pista (RNF31), y su soporte forma parte del propio cuerpo del aro para resistir las vibraciones (RNF37). La tira de LEDs se sitúa en la parte superior, en la línea de visión del piloto hacia la pista. Las levas de cambio y las palancas de embrague van en la parte trasera, al alcance de los dedos. El cuerpo se divide en piezas que alojan la electrónica en su interior, y el aro se une a la base mediante un sistema de desmontaje rápido por el que pasan también los cables de USB y HDMI (RNF35). La figura~\ref{fig:render-aro} muestra el diseño.
+El aro sigue la forma de los volantes de los monoplazas actuales, los cuales se caracterizan por su pequeño diámetro, con dos empuñaduras laterales y los mandos concentrados en el frontal, alrededor de la pantalla, para que el piloto los alcance con los pulgares sin soltar las manos. La pantalla ocupa el centro del frontal, a la altura de la vista pero por debajo de la línea de visión hacia la pista (RNF31), y su soporte forma parte del propio cuerpo del aro para resistir las vibraciones (RNF37). La tira de LEDs se sitúa en la parte superior, en la línea de visión del piloto hacia la pista. Las levas de cambio y las palancas de embrague van en la parte trasera, al alcance de los dedos. El cuerpo se divide en piezas que alojan la electrónica en su interior, y el aro se une a la base mediante un sistema de desmontaje rápido por el que pasan también los cables de USB y HDMI (RNF35). Las figuras~\ref{fig:render-aro} y~\ref{fig:renders-aro} muestran el plano y los renders del diseño.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.8\textwidth]{img/VFA-plano.png}
+	\includegraphics[width=0.72\textwidth]{img/VFA-plano.png}
 	\caption{Diseño del aro VH Formula Apex. (Fuente propia)}
 	\label{fig:render-aro}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\subrender{0.49}{3.3cm}{aro-perspectiva}{Perspectiva frontal}\hfill
+	\subrender{0.49}{3.3cm}{aro-alzado}{Alzado}\\[1mm]
+	\subrender{0.24}{2.5cm}{aro-perfil}{Perfil}\hfill
+	\subrender{0.37}{2.5cm}{aro-trasera}{Perspectiva trasera}\hfill
+	\subrender{0.37}{2.5cm}{aro-perillas}{Detalle de los selectores}\\[1mm]
+	\subrender{0.75}{3cm}{aro-despiece}{Despiece}
+	\caption{Renders del aro VH Formula Apex. (Fuente propia)}
+	\label{fig:renders-aro}
 \end{figure}
 
 \subsection{Pedalera VH Axis}
@@ -179,14 +191,26 @@ El freno mide la fuerza con una célula de carga de 200~kg. Su señal es del ord
 \end{figure}
 
 \paragraph{Concepto mecánico.}
-Cada pedal es un brazo que gira sobre un eje fijado a la base de la pedalera, con su sensor en el propio pivote o en el recorrido del brazo. El acelerador y el embrague recuperan su posición con un muelle, porque lo que importa en ellos es el recorrido. En el freno, en cambio, el pedal apenas debe moverse: el brazo empuja contra la célula de carga a través de un elemento elástico que le da una resistencia progresiva, de modo que el pie sienta una dureza creciente parecida a la de un freno hidráulico. El brazo del freno y su apoyo sobre la célula se dimensionan para la fuerza máxima de esta, de modo que una frenada a fondo no deforme la estructura ni desplace la célula (RNF23). Los tres pedales se montan sobre una base común, con la separación y la inclinación de un pedalier de competición. La figura~\ref{fig:render-pedalera} muestra el diseño.
+Cada pedal es un brazo que gira sobre un eje fijado a la base de la pedalera, con su sensor en el propio pivote o en el recorrido del brazo. El acelerador y el embrague recuperan su posición con un muelle, porque lo que importa en ellos es el recorrido. En el freno, en cambio, el pedal apenas debe moverse: el brazo empuja contra la célula de carga a través de un elemento elástico que le da una resistencia progresiva, de modo que el pie sienta una dureza creciente parecida a la de un freno hidráulico. El brazo del freno y su apoyo sobre la célula se dimensionan para la fuerza máxima de esta, de modo que una frenada a fondo no deforme la estructura ni desplace la célula (RNF23). Los tres pedales se montan sobre una base común, con la separación y la inclinación de un pedalier de competición. Las figuras~\ref{fig:render-pedalera} y~\ref{fig:renders-pedalera} muestran el plano y los renders del diseño.
 
 \begin{figure}[H]
 	\centering
-	% TODO: render CAD de la pedalera
 	\includegraphics[width=0.8\textwidth]{img/PED-plano.png}
 	\caption{Diseño de la pedalera VH Axis. (Fuente propia)}
 	\label{fig:render-pedalera}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\subrender{0.49}{3.3cm}{ped-perspectiva}{Perspectiva frontal}\hfill
+	\subrender{0.49}{3.3cm}{ped-trasera}{Perspectiva trasera}\\[1mm]
+	\subrender{0.49}{3.1cm}{ped-alzado}{Alzado}\hfill
+	\subrender{0.49}{3.1cm}{ped-perfil}{Perfil}\\[1mm]
+	\subrender{0.32}{3cm}{ped-acelerador}{Acelerador}\hfill
+	\subrender{0.32}{3cm}{ped-freno}{Freno}\hfill
+	\subrender{0.32}{3cm}{ped-embrague}{Embrague}
+	\caption{Renders de la pedalera VH Axis. (Fuente propia)}
+	\label{fig:renders-pedalera}
 \end{figure}
 % TODO: elemento elástico del freno (elastómero, muelles...) y material de la estructura y los brazos.
 
@@ -227,19 +251,30 @@ Para controlar el motor se usa una controladora MKS ODrive Mini, compatible con 
 \end{figure}
 
 \paragraph{Concepto mecánico.}
-En un motor de buje el eje es fijo y lo que gira es la carcasa exterior, que en el patinete es la propia rueda. El diseño aprovecha esta disposición: el eje del motor se fija a la estructura de la base y el aro se une a la carcasa giratoria mediante un adaptador con el sistema de desmontaje rápido, de modo que el par del motor llega al volante sin ningún elemento intermedio. La estructura aloja el motor, la controladora y el encoder, y se ancla con firmeza al puesto de conducción. La figura~\ref{fig:render-base} muestra el diseño.
+En un motor de buje el eje es fijo y lo que gira es la carcasa exterior, que en el patinete es la propia rueda. El diseño aprovecha esta disposición: el eje del motor se fija a la estructura de la base y el aro se une a la carcasa giratoria mediante un adaptador con el sistema de desmontaje rápido, de modo que el par del motor llega al volante sin ningún elemento intermedio. La estructura aloja el motor, la controladora y el encoder, y se ancla con firmeza al puesto de conducción. Las figuras~\ref{fig:render-base} y~\ref{fig:renders-base} muestran el plano y los renders del diseño.
 
 \begin{figure}[H]
 	\centering
-	% TODO: render CAD de la base
 	\includegraphics[width=0.8\textwidth]{img/BFF-plano.png}
 	\caption{Diseño de la base VH Grid DD15. (Fuente propia)}
 	\label{fig:render-base}
 \end{figure}
 
+\begin{figure}[H]
+	\centering
+	\subrender{0.32}{4.4cm}{base-perspectiva}{Perspectiva}\hfill
+	\subrender{0.32}{4.4cm}{base-alzado}{Alzado}\hfill
+	\subrender{0.32}{4.4cm}{base-despiece}{Despiece}\\[2mm]
+	\subrender{0.32}{3.2cm}{base-perfil}{Perfil}\hfill
+	\subrender{0.32}{3.2cm}{base-planta}{Planta}\hfill
+	\subrender{0.32}{3.2cm}{base-qr}{Unión con el aro}
+	\caption{Renders de la base VH Grid DD15. (Fuente propia)}
+	\label{fig:renders-base}
+\end{figure}
+
 \section{Arquitectura tecnológica}
 \label{sec:arquitectura-tecnologica}
-El sistema tiene dos tipos de software: por un lado, el firmware que se ejecuta en cada periférico y, por otro, la aplicación de escritorio. Ambos se organizan en capas, de modo que cada capa solo depende de la que tiene debajo y ofrece sus servicios a la capa que tiene por encima. Esta separación permite cambiar una parte sin tocar el resto, por ejemplo sustituir un sensor afecta solo a la capa más baja del firmware, y añadir un simulador nuevo afecta solo al módulo de telemetría de la aplicación, como exige el requisito RNF43. Esta sección describe la organización de ambos.
+El sistema tiene dos tipos de software: por un lado, el firmware que se ejecuta en cada periférico y, por otro, la aplicación de escritorio. Ambos se organizan en capas, de modo que cada capa solo depende de la que tiene debajo y ofrece sus servicios a la capa que tiene por encima. Esta separación permite cambiar una parte sin tocar el resto, por ejemplo, sustituir un sensor afecta solo a la capa más baja del firmware, y añadir un simulador nuevo afecta solo al módulo de telemetría de la aplicación, como exige el requisito RNF43. Esta sección describe la organización de ambos.
 
 \subsection{Firmware}
 \label{subsec:arq-firmware}
@@ -378,7 +413,7 @@ El recorrido de un cambio de ajuste muestra cómo colaboran las capas. Cuando el
 \label{sec:protocolos}
 Los protocolos de comunicación son el contrato entre las partes del sistema, es decir, fijan cómo se identifica el periférico, qué mensajes intercambia con el simulador y con la aplicación y, además, cómo se comunica la aplicación con un dispositivo móvil para reproducir el \textit{dash}.
 
-Todos los periféricos siguen el mismo patrón, ya presentado en la sección~\ref{sec:arquitectura-tecnologica}: cada uno ofrece dos canales, uno HID estándar para el simulador y otro de configuración para la aplicación. El primero sigue especificaciones públicas y no se modifica; el segundo es propio del proyecto y es la que se describe con más detalle. Además, todas las comunicaciones de configuración siguen la misma secuencia al conectar un periférico, representada en la figura~\ref{fig:secuencia-conexion}:
+Todos los periféricos siguen el mismo patrón, ya presentado en la sección~\ref{sec:arquitectura-tecnologica}: cada uno ofrece dos canales, uno HID estándar para el simulador y otro de configuración para la aplicación. El primero sigue especificaciones públicas y no se modifica; el segundo es propio del proyecto y es el que se describe con más detalle. Además, todas las comunicaciones de configuración siguen la misma secuencia al conectar un periférico, representada en la figura~\ref{fig:secuencia-conexion}:
 
 \begin{enumerate}
 	\item Al enchufarlo, el periférico se identifica ante Windows con su identidad USB y su nombre, y el sistema avisa a la aplicación.
@@ -668,7 +703,7 @@ La calibración indica a la pedalera dónde empieza y dónde acaba el recorrido 
 	\label{fig:ux-calibracion}
 \end{figure}
 
-En una calibración tradicional, el usuario introduce a mano los valores mínimo y máximo de cada eje, unos números que no significan nada para un piloto. La calibración de VH SimGrid sustituye esos números por acciones físicas, como es soltar los pedales, pisarlos a fondo y frenar con la fuerza deseada. La aplicación toma cada lectura de la traza en vivo, de modo que el piloto ve en todo momento cómo responde el pedal mientras lo pisa, y después envía los valores a la pedalera con el mensaje de calibración (apartado~\ref{subsec:protocolo-pedalera-aro}).
+En una calibración tradicional, el usuario introduce a mano los valores mínimo y máximo de cada eje, unos números que no significan nada para un piloto. La calibración de VH SimGrid sustituye esos números por acciones físicas, como soltar los pedales, pisarlos a fondo y frenar con la fuerza deseada. La aplicación toma cada lectura de la traza en vivo, de modo que el piloto ve en todo momento cómo responde el pedal mientras lo pisa, y después envía los valores a la pedalera con el mensaje de calibración (apartado~\ref{subsec:protocolo-pedalera-aro}).
 
 El freno merece un tratamiento propio. Como mide la fuerza y no el recorrido, su fondo no es una posición física, sino la fuerza máxima con la que el piloto quiere frenar, que la aplicación muestra en kilos. Así el piloto decide la dureza del freno en una unidad que entiende, y puede reconocer de un vistazo si ha calibrado un freno blando o uno firme.
 
@@ -715,7 +750,7 @@ Como toda decisión automática, el cambio de perfil debe ser visible y reversib
 
 \section{Interfaces de usuario (UI)}
 \label{sec:ui}
-Este proyecto, aparte del diseño físico del hardware, también necesita una aplicación que permita controlar y calibrar dichos periféricos. Para ello, en esta sección trataremos cómo es cada pantalla de la aplicación, qué contiene, dónde está cada cosa y por qué. Todas las páginas se apoyan en dos ideas. La primera es que el piloto pueda ver el estado real del equipo, leído de los periféricos, y no unos valores que haya escrito antes (RF29 y RNF28). La segunda es que los elementos más usados queden a la vista y los menos usados queden un nivel más abajo, en una pestaña o en un desplegable.
+Este proyecto, aparte del diseño físico del hardware, también necesita una aplicación que permita controlar y calibrar dichos periféricos. Para ello, en esta sección se describe cómo es cada pantalla de la aplicación, qué contiene, dónde está cada cosa y por qué. Todas las páginas se apoyan en dos ideas. La primera es que el piloto pueda ver el estado real del equipo, leído de los periféricos, y no unos valores que haya escrito antes (RF29 y RNF28). La segunda es que los elementos más usados queden a la vista y los menos usados queden un nivel más abajo, en una pestaña o en un desplegable.
 
 Las figuras de esta sección son \textit{mockups} de baja fidelidad. Usan tonos neutros para que se vea la estructura sin distraer con el color, y solo marcan en rojo, el color de acento de la marca, los elementos activos. Los colores, las tipografías y los componentes reales se tratan en la sección~\ref{sec:guia-estilos}. Los números en rojo de cada figura señalan los elementos que se explican en el texto.
 
@@ -796,7 +831,7 @@ La página del aro VH Formula Apex configura sus luces y sus palancas de embragu
 \begin{enumerate}
 	\item \textbf{Barra de perfil.} Igual que en la base, aunque aquí cada perfil guarda la asignación de luces (RF20).
 	\item \textbf{Pestañas.} Separan los ajustes que se fijan una vez, en la primera pestaña, de los que cambian de un coche a otro, en las otras dos.
-	\item \textbf{Vista previa.} Una fila de 24 círculos reproduce la tira de LEDs del aro con los mismos colores que se ven en el aro.
+	\item \textbf{Vista previa.} Una fila de 22 círculos reproduce la tira de LEDs del aro con los mismos colores que se ven en el aro.
 	\item \textbf{Añadir efecto.} Crea una regla nueva que enciende las luces cuando ocurre algo en el juego (RF19).
 	\item \textbf{Fila de efecto.} Cada regla se lee de izquierda a derecha como una frase: si está activa, su grupo (bandera, coche o RPM), el evento, los LEDs que usa, el color y el modo, fijo o parpadeo.
 	\item \textbf{Qué está pasando.} Muestra los datos del juego que usan las luces y la regla que manda en cada momento. Así el piloto ve por qué se ha encendido una luz y no tiene que adivinarlo.
@@ -1083,7 +1118,7 @@ En total, las pruebas suman más de 140 ficheros y unos 2400 casos. Su diseño s
 	\item \textbf{Sin pantalla y con tiempo límite.} Las pruebas que necesitan la interfaz se ejecutan con Qt en modo sin pantalla, y cada una tiene un tiempo máximo, para que una prueba bloqueada no detenga toda la batería.
 \end{itemize}
 
-Hay además una prueba que merece mención aparte, el \textbf{espejo del protocolo}. El firmware de la base y la aplicación definen por separado, uno en C y otra en Python, los mismos códigos de mensaje y la misma estructura de configuración (sección~\ref{sec:protocolos}). Esta prueba lee ambos ficheros y comprueba que coinciden, de modo que un cambio en un lado que no se haya hecho en el otro se detecta antes de grabar un firmware que la aplicación no entendería.
+Hay además una prueba que merece mención aparte, el \textbf{espejo del protocolo}. El firmware de la base y la aplicación definen por separado, uno en C y la otra en Python, los mismos códigos de mensaje y la misma estructura de configuración (sección~\ref{sec:protocolos}). Esta prueba lee ambos ficheros y comprueba que coinciden, de modo que un cambio en un lado que no se haya hecho en el otro se detecta antes de grabar un firmware que la aplicación no entendería.
 
 \subsection{Integración continua}
 \label{subsec:pruebas-ci}

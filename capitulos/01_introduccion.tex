@@ -1,47 +1,61 @@
 % !TeX root = ../main.tex
 \chapter{Introducción}
+\label{cap:introduccion}
+Este capitulo pone en contexto el simracing en su momento actual y se explica por que es un ambito relevante (sección~\ref{sec:intro-simracing}). A continuación se resume el problema por el cual surge el proyecto (sección~\ref{sec:intro-problema}), se describe el propósito y el alcance del trabajo (sección~\ref{sec:intro-proposito}) y, por último, se enumeran sus aportaciones principales (sección~\ref{sec:intro-aportaciones}).
 
-Texto de la introducción. Ejemplos de uso de la plantilla:
+\section{El simracing hoy en día}
+\label{sec:intro-simracing}
 
-\begin{itemize}[label=$\bullet$]
-	\item Cita entre paréntesis: \citapendiente{}.
-	\item Cita en el texto: según \citapendiente{}, \dots
-	\item Término del glosario: una \gls{api} expone varios \glspl{endpoint}.
-	\item Acrónimo (la primera vez sale completo): \gls{tfg}, y después \gls{tfg}.
-	\item Nota a pie con enlace\footnote{\url{https://www.ejemplo.com}}.
-	\item Nota pendiente en el margen.\todo{Revisar este párrafo}
+El \textit{simracing}, la conducción de vehículos de competición en simuladores que reproducen con fidelidad el comportamiento del vehiculo y del circuito o tramo, ha dejado de ser una afición minoritaria. En algo más de una década ha pasado a tener competiciones oficiales organizadas por las propias categorías del automovilismo, equipos profesionales y una comunidad de aficionados que no ha dejado de crecer, solo con iRacing upera hoy los 300\,000 miembros activos \parencite{iracing_news}, y la pandemia de COVID-19, con las competiciones reales suspendidas, aceleró ese crecimiento y llevó a pilotos en activo de Fórmula~1 a competir en carreras virtuales seguidas por millones de espectadores \parencite{formula1_news}.
+
+El simulador es, además, una herramienta de trabajo en el automovilismo profesional. Los equipos de Fórmula~1 y de resistencia lo emplean para preparar cada carrera y desarrollar el coche, y los pilotos lo utilizan en casa para aprender circuitos y mantener la forma entre pruebas (sección~\ref{sec:simracing-entrenamiento}). Esa doble condición de deporte y de herramienta de entrenamiento explica el interés por el sector, cuyo mercado de simuladores se estima en torno a 0,9~miles de millones de dólares en 2025, con un crecimiento anual del orden del 7--8\,\% \parencite{tbrc_2026_racing_sim}.
+
+Uno de los factores que más ha impulsado este crecimiento es la llegada al consumidor de tecnologías que hasta hace pocos años eran exclusivas de la gama profesional \parencite{mordor_2025_racing_sim}, como las bases \textit{direct drive}, en las que el volante va montado directamente sobre el eje del motor, o las pedaleras que miden la fuerza aplicada sobre el freno mediante una célula de carga. Son precisamente estos periféricos los que separan un videojuego de conducción de una simulación realista, y son también el componente más caro de un equipo de simracing. El estado del arte (capítulo~\ref{cap:estado-arte}) desarrolla en detalle esta evolución y el mercado de periféricos actual.
+
+\section{El problema}
+\label{sec:intro-problema}
+
+A pesar de esta evolución, el acceso a un equipo de simulación de calidad sigue encontrando tres obstáculos, que se analizan en el capítulo~\ref{cap:problema-solucion}. El primero es el \textbf{coste}el cuál, un equipo de gama media, con base \textit{direct drive}, aro y pedalera con célula de carga, supera con facilidad los 1.200~euros sin contar el \textit{cockpit} ni el ordenador \parencite{moza_web, fanatec_web}, y buena parte de ese precio no se explica por la tecnología, que se basa en componentes cada vez más baratos, sino por la marca y los márgenes de un mercado dominado por pocos fabricantes. El segundo es que los periféricos son \textbf{cerrados} los cuales cada fabricante protege su ecosistema con anclajes, firmwares y protocolos propietarios, lo que ata al usuario a la continuidad de la marca \parencite{businesswire_2024_corsair_fanatec}. El tercero es la \textbf{fragmentación del software} donde cada periférico requiere su propia aplicación de configuración, y las herramientas de apoyo al piloto, como las pantallas de datos, el ingeniero de pista por voz o el análisis de telemetría, se reparten entre programas de terceros que no conocen el hardware sobre el que se ejecutan.
+
+Los proyectos abiertos y de fabricación propia DIY, como ODrive \parencite{odrive_github} u OpenFFBoard \parencite{openffboard_github}, ofrecen una alternativa al modelo comercial, pero suelen centrarse en un único periférico y exigen al usuario conocimientos técnicos para montar y configurar el conjunto (sección~\ref{sec:estado-arte-conclusion}). No existe, en definitiva, un sistema que ofrezca un puesto de simracing completo, con prestaciones de gama media y a un coste sensiblemente inferior al de los equipos comerciales, cuyos periféricos y cuyo software se hayan diseñado juntos.
+
+
+\section{Propósito y alcance del trabajo}
+\label{sec:intro-proposito}
+
+El propósito de este trabajo es dar respuesta a ese problema mediante el diseño, la construcción y la validación de \textbf{VH SimGrid}, un ecosistema de simracing de fabricación propia en el que el hardware y el software se conciben como un único sistema. El ecosistema está formado por cuatro elementos (figura~\ref{fig:intro-puesto}):
+
+\begin{itemize}
+	\item \textbf{VH Grid DD15}: una base de volante \textit{direct drive} con \textit{force feedback}, construida sobre una controladora MKS ODrive Mini y un motor sin escobillas procedente de un patinete eléctrico, con protecciones por firmware frente a golpes, bloqueos y fallos.
+	\item \textbf{VH Axis}: una pedalera de tres pedales, con sensores de efecto Hall en el acelerador y el embrague y una célula de carga en el freno, para que la frenada responda a la fuerza aplicada y no al recorrido.
+	\item \textbf{VH Formula Apex}: un aro inspirado en los volantes de los monoplazas actuales, con botones, \textit{encoders} rotativos, levas, palancas de embrague, una tira de LEDs y una pantalla que muestra la información del vehículo y de la pista.
+	\item \textbf{Aplicación VH SimGrid}: una aplicación de escritorio para Windows que configura los tres periféricos en vivo y reúne en un mismo programa el \textit{dash}, el ingeniero de pista por voz y el análisis de telemetría.
 \end{itemize}
 
-% ---------- Figura ----------
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.6\linewidth]{img/ejemplo.png}
-	\caption[Figura de ejemplo]{Figura de ejemplo. (Fuente propia)}
-	\label{fig:ejemplo}
+	\subrender{0.52}{5.2cm}{conjunto-perspectiva}{Aro VH Formula Apex montado sobre la base VH Grid DD15}\hfill
+	\subrender{0.44}{5.2cm}{ped-perspectiva}{Pedalera VH Axis}
+	\caption[Periféricos del ecosistema VH SimGrid]{Periféricos del ecosistema VH SimGrid, renderizados a partir de su modelo 3D. (Fuente propia)}
+	\label{fig:intro-puesto}
 \end{figure}
 
-Como se ve en la Figura~\ref{fig:ejemplo}, \dots
+Los tres periféricos se presentan al ordenador como dispositivos USB estándar, de modo que funcionan con los simuladores más extendidos sin controladores ni software adicional, y siguen funcionando como mandos aunque la aplicación esté cerrada. El objetivo es que el conjunto ofrezca prestaciones comparables a las de los equipos comerciales de gama media con un coste claramente inferior, y que pueda utilizarlo a diario un piloto sin conocimientos de electrónica ni de programación. Los objetivos concretos que se derivan de este propósito se detallan en el capítulo~\ref{cap:objetivos}.
 
-% ---------- Tabla ----------
-\begin{table}[H]
-	\centering
-	\renewcommand{\arraystretch}{1.5}
-	\begin{tabularx}{\textwidth}{p{3cm} >{\raggedright\arraybackslash}X}
-		\textbf{Columna 1} & \textbf{Columna 2} \\
-		\midrule
-		Dato & Descripción más larga que se ajusta al ancho disponible. \\
-		\midrule
-		Dato & Otra descripción. \\
-	\end{tabularx}
-	\caption{Tabla de ejemplo}
-	\label{tab:ejemplo}
-\end{table}
+En cuanto al alcance, el trabajo abarca el ciclo completo de desarrollo de los cuatro elementos desde el diseño mecánico y electrónico de los periféricos, su fabricación mediante impresión 3D y componentes comerciales de bajo coste, hasta el desarrollo de sus firmwares y de la aplicación de escritorio, y su validación tanto en banco como en sesiones reales de conducción. Quedan fuera del alcance la comercialización del producto y los trámites asociados a ella, como la certificación o la garantía, así como el soporte para consolas y para sistemas operativos distintos de Windows. El trabajo no pretende competir con los fabricantes en acabado ni en marca, sino demostrar que un puesto de gama media, integrado de principio a fin, puede construirse con componentes accesibles y a una fracción de su precio.
 
-% ---------- Código ----------
-\begin{lstlisting}[language=JavaScript, style=codigo, caption={Código de ejemplo}, label={lst:ejemplo}]
-// Comentario de ejemplo
-export async function saludar(nombre) {
-	const mensaje = "Hola, " + nombre;
-	return mensaje;
-}
-\end{lstlisting}
+
+\section{Aportaciones principales}
+\label{sec:intro-aportaciones}
+
+Las principales aportaciones de este trabajo son las siguientes:
+
+\begin{itemize}
+	\item \textbf{Un ecosistema completo diseñado como un único sistema.} A diferencia de los proyectos abiertos existentes, que cubren un solo periférico, VH SimGrid integra base, pedalera, aro y software, diseñados para funcionar juntos desde el principio.
+	\item \textbf{Una base \textit{direct drive} de bajo coste con seguridad integrada.} La base reutiliza un motor de movilidad eléctrica y una controladora de robótica, y su firmware incorpora protecciones frente a las situaciones anómalas que pueden dañar al usuario o a la electrónica.
+	\item \textbf{Una pedalera con medida de fuerza en el freno.} La célula de carga, junto con los sensores Hall del resto de pedales, acerca al usuario doméstico el tacto de frenada de las pedaleras de gama media.
+	\item \textbf{Configuración en vivo, sin controladores y sin reprogramar.} Todos los ajustes de los periféricos se modifican desde la aplicación y se aplican al instante, mientras los dispositivos siguen siendo mandos USB estándar compatibles con cualquier simulador.
+	\item \textbf{Herramientas de apoyo al piloto en un solo programa.} La aplicación reúne el \textit{dash}, el ingeniero de pista por voz y el análisis de telemetría, que hoy exigen combinar varias aplicaciones de terceros, y lo hace conociendo el hardware sobre el que trabaja.
+	\item \textbf{Un desarrollo abierto y reproducible.} El instalador y los firmwares se distribuyen a través del repositorio público del proyecto, y el sistema se basa en componentes que se pueden adquirir al por menor, de modo que cualquier usuario puede construir y actualizar su propio puesto.
+\end{itemize}
+

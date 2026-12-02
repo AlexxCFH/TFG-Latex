@@ -1,7 +1,149 @@
 % !TeX root = ../main.tex
 \chapter{Conclusiones}
 \label{cap:conclusiones}
-Texto \citapendiente{}.
+Este trabajo ha diseñado, construido y validado VH SimGrid, un ecosistema de \textit{simracing} de fabricación propia formado por tres periféricos, la base \textit{direct drive} VH Grid DD15, la pedalera VH Axis y el aro VH Formula Apex, y por una aplicación de escritorio que los configura en vivo y reúne las herramientas de apoyo al piloto. Los resultados del capítulo~\ref{cap:resultados} muestran que el sistema funciona como un equipo completo con los simuladores comerciales, que sus protecciones mantienen la base dentro de unos márgenes seguros incluso en una sesión de seis horas y media, y que su coste en materiales es de 364~€, alrededor de una quinta parte del equipo comercial más parecido. Se puede concluir, por tanto, que el objetivo general planteado en el capítulo~\ref{cap:objetivos} se ha cumplido.
 
+Este capítulo valora el cumplimiento de cada uno de los objetivos (sección~\ref{sec:cumplimiento-objetivos}), resume las principales aportaciones del trabajo (sección~\ref{sec:aportaciones}), recoge una valoración personal del proyecto (sección~\ref{sec:valoracion-personal}) y plantea las líneas de trabajo futuro (sección~\ref{sec:trabajo-futuro}).
+
+%======================================================================
+\section{Cumplimiento de los objetivos}
+\label{sec:cumplimiento-objetivos}
+Los objetivos se valoran a partir de los resultados del capítulo~\ref{cap:resultados}, siguiendo la misma división en objetivos funcionales y no funcionales del capítulo~\ref{cap:objetivos}.
+
+\subsection{Objetivos funcionales}
+\label{subsec:conc-of}
+Los 36 objetivos funcionales se han cumplido. Cada uno se concretó en uno o varios requisitos funcionales, y los 15 casos de uso que recogen esos requisitos se completaron de principio a fin sobre el equipo real (apartado~\ref{subsec:res-pista}).
+
+\begin{itemize}
+	\item \textbf{Base VH Grid DD15 (OF-01 a OF-07).} Windows reconoce la base como un volante con \textit{force feedback} mediante el estándar HID PID, sin drivers, y reproduce los efectos que piden los juegos. Todos sus ajustes, el ecualizador, la curva de respuesta, la calibración \textit{anti-cogging} y la monitorización del motor se manejan desde la aplicación.
+	\item \textbf{Pedalera VH Axis (OF-08 a OF-13).} La pedalera se presenta como un mando de tres ejes, mide el freno por fuerza con una célula de carga y se calibra de forma guiada. Sus curvas y zonas muertas se guardan en su EEPROM, y en pista entrega frenadas continuas, sin escalones ni ruido (figura~\ref{fig:res-pedalera}).
+	\item \textbf{Aro VH Formula Apex (OF-14 a OF-20).} El aro reúne la matriz de botones, los \textit{encoders}, las palancas de embrague, la tira de LEDs con la barra de revoluciones y los eventos de la carrera, y una pantalla que muestra el \textit{dash} y permite cambiar ajustes del equipo sin soltar el volante.
+	\item \textbf{Aplicación: configuración (OF-21 a OF-28).} La aplicación detecta los periféricos, aplica cada cambio al momento, cambia de perfil según el juego, actualiza el firmware con un clic y guía la primera puesta en marcha.
+	\item \textbf{Aplicación: apoyo al piloto (OF-29 a OF-36).} El \textit{dash} con su editor, el ingeniero de pista por voz, la estrategia de carrera, la grabación de sesiones y el análisis de telemetría están integrados en la misma aplicación, de modo que no hace falta ningún programa de terceros.
+\end{itemize}
+
+\subsection{Objetivos no funcionales}
+\label{subsec:conc-onf}
+De los 12 objetivos no funcionales, 11 se cumplen por completo y uno, el de compatibilidad con los simuladores, de forma parcial:
+
+\begin{itemize}
+	\item \textbf{Rendimiento (ONF-01 y ONF-02).} La base se sondea cada milisegundo y tarda menos de 2~ms en pasar la fuerza del juego al motor. La pedalera lee los pedales a unos 1000~Hz, y cualquier ajuste de la aplicación tiene efecto en menos de 200~ms.
+	\item \textbf{Seguridad (ONF-03).} Las protecciones de la base se probaron provocando a propósito sus casos más exigentes. En la sesión de referencia, de seis horas y media, no hubo ningún corte por sobrevelocidad ni rearme, y la temperatura y la tensión del bus se mantuvieron lejos de sus límites.
+	\item \textbf{Compatibilidad (ONF-04 y ONF-05).} Los tres periféricos funcionan como dispositivos HID estándar en Windows~10 y~11. La telemetría de los dieciocho simuladores de la biblioteca está implementada y se comprueba con muestras reales, pero solo ocho se han validado conduciendo en el equipo, por lo que ONF-05 se cumple de forma parcial.
+	\item \textbf{Usabilidad (ONF-06 y ONF-07).} Toda la configuración se hace desde la interfaz gráfica, con asistente inicial, dos idiomas y tema claro u oscuro, y los ajustes de uso diario están en la pantalla de inicio.
+	\item \textbf{Mantenibilidad y fiabilidad (ONF-08 y ONF-09).} Las actualizaciones no requieren permisos de administrador ni pierden los ajustes, y cada periférico guarda su configuración y funciona como un mando aunque la aplicación esté cerrada.
+	\item \textbf{Privacidad y legalidad (ONF-10 y ONF-12).} La voz del ingeniero se reconoce y se sintetiza en local, la telemetría se queda en el equipo del usuario y se respetan las licencias de los componentes y las voces de terceros.
+	\item \textbf{Coste (ONF-11).} Los materiales cuestan 364~€, por debajo de los 600~€ estimados en el estudio de viabilidad y muy por debajo de los 1807~€ de los equipos comerciales equivalentes (apartado~\ref{subsec:comparativa}).
+\end{itemize}
+
+La tabla~\ref{tab:conc-objetivos} resume el grado de cumplimiento de cada grupo de objetivos y el apartado que lo justifica.
+
+\begin{table}[H]
+	\centering
+	\caption{Grado de cumplimiento de los objetivos.}
+	\label{tab:conc-objetivos}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}X>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+		\toprule
+		\textbf{Objetivos} & \textbf{Grupo} & \textbf{Grado} & \textbf{Justificación} \\
+		\midrule
+		OF-01 a OF-07 & Base VH Grid DD15 & Cumplido & Apartados~\ref{subsec:res-banco} y~\ref{subsec:res-pista} \\
+		OF-08 a OF-13 & Pedalera VH Axis & Cumplido & Apartados~\ref{subsec:res-banco} y~\ref{subsec:res-pista} \\
+		OF-14 a OF-20 & Aro VH Formula Apex & Cumplido & Apartados~\ref{subsec:res-banco} y~\ref{subsec:res-pista} \\
+		OF-21 a OF-28 & Aplicación: configuración & Cumplido & Apartado~\ref{subsec:res-pista} \\
+		OF-29 a OF-36 & Aplicación: apoyo al piloto & Cumplido & Apartado~\ref{subsec:res-pista} \\
+		\midrule
+		ONF-01, ONF-02 & Rendimiento & Cumplido & Apartado~\ref{subsec:cumplimiento-requisitos} \\
+		ONF-03 & Seguridad & Cumplido & Apartado~\ref{subsec:res-pista} \\
+		ONF-04 & Compatibilidad con Windows & Cumplido & Apartado~\ref{subsec:cumplimiento-requisitos} \\
+		ONF-05 & Compatibilidad con los simuladores & Parcial & Apartado~\ref{subsec:limitaciones} \\
+		ONF-06, ONF-07 & Usabilidad & Cumplido & Apartado~\ref{subsec:res-pista} \\
+		ONF-08, ONF-09 & Mantenibilidad y fiabilidad & Cumplido & Apartado~\ref{subsec:res-banco} \\
+		ONF-10 & Privacidad & Cumplido & Apartado~\ref{subsec:impl-ingeniero} \\
+		ONF-11 & Coste & Cumplido & Apartados~\ref{subsec:coste-real} y~\ref{subsec:comparativa} \\
+		ONF-12 & Legalidad & Cumplido & Apartado~\ref{subsec:herramientas-desarrollo} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Aportaciones del trabajo}
+\label{sec:aportaciones}
+Más allá del cumplimiento de los objetivos, el trabajo deja varias aportaciones que lo diferencian de otros proyectos de \textit{simracing} caseros y de los equipos comerciales:
+
+\begin{itemize}
+	\item \textbf{Un firmware propio para la base sobre una controladora de código abierto.} En lugar de depender de un firmware cerrado, la base usa un firmware propio sobre la MKS ODrive Mini que implementa el estándar HID PID, el procesado de la fuerza, el \textit{anti-cogging} y un conjunto de protecciones ajustadas y probadas sobre el hardware real.
+	\item \textbf{Una sola aplicación para todo el equipo.} VH SimGrid configura los tres periféricos y reúne el \textit{dash}, el ingeniero de pista, la estrategia y el análisis de telemetría, que en un equipo comercial suelen exigir el software de cada fabricante y varios programas de terceros.
+	\item \textbf{Periféricos que no dependen de la aplicación.} Cada periférico guarda su configuración y funciona como un mando estándar, de modo que el equipo sigue siendo útil aunque la aplicación no esté abierta.
+	\item \textbf{Un coste muy inferior al comercial.} Con materiales baratos, piezas reutilizadas y fabricación propia, el ecosistema completo cuesta unas cinco veces menos que su equivalente comercial.
+	\item \textbf{Un proceso de desarrollo propio de un producto.} El proyecto se ha desarrollado con control de versiones, integración continua, 2425 pruebas automáticas y actualizaciones firmadas, con 19 versiones publicadas de una aplicación de unas 93\,000 líneas de código.
+\end{itemize}
+
+%======================================================================
+\section{Valoración personal}
+\label{sec:valoracion-personal}
+% Revisar y adaptar este apartado con la experiencia propia.
+Este proyecto nació de mi afición por el mundo del \textit{motorsport} y de la idea de construir un equipo completo y poder simular desde mi casa la competición. Lo que empezó como una idea ambiciosa ha acabado siendo un ecosistema con tres periféricos y una aplicación, y me ha obligado a trabajar en campos muy distintos entre sí de los que no tenía conocimientos y que me han permitido aprender de varias áreas: el diseño 3D y la fabricación, la electrónica, el firmware de microcontroladores, el control de motores y el desarrollo de una aplicación de escritorio de gran tamaño.
+
+La parte más exigente ha sido la base. Controlar un motor capaz de lesionar al usuario me obligó a entender a fondo cómo se comporta, a medir antes de cambiar nada y a tratar la seguridad como un requisito más, no como un añadido. Problemas como las sobretensiones al frenar, el rizado del motor o las desconexiones USB me enseñaron que en un sistema físico muchas decisiones solo se pueden validar sobre el hardware real. Poner la seguridad del usuario en el centro me ha ayudado a ver, como ingeniero, la responsabilidad que tenemos de crear un producto seguro para el usuario final.
+
+La fabricación también me ha dejado lecciones importantes, como la importancia de estructurar un proyecto grande en pequeños hitos que, en conjunto, permiten crear un producto final completo. Otro punto satisfactorio ha sido ver cómo las ideas, diseños, bocetos y prototipos cobran vida.
+
+En conjunto, el proyecto me ha permitido aplicar y ampliar lo aprendido en el grado de Ingeniería Multimedia entrando en ramas muy diferentes que se complementan y refuerzan entre sí, hasta llegar a un producto final completo.
+
+%======================================================================
 \section{Trabajo futuro}
-Texto.
+\label{sec:trabajo-futuro}
+El ecosistema cumple su objetivo general, pero tanto las limitaciones detectadas en las pruebas (apartado~\ref{subsec:limitaciones}) como las ideas que han surgido durante el desarrollo abren varias líneas de continuación. Se agrupan en cuatro bloques: la mejora del hardware actual, la ampliación del ecosistema con nuevos periféricos, la evolución de la aplicación y la ampliación de las pruebas.
+
+\subsection{Mejora del hardware actual}
+\label{subsec:futuro-hardware}
+\begin{itemize}
+	\item \textbf{Mejora de los materiales.} Las piezas finales se han fabricado en ABS impreso, una solución barata y fácil de iterar, pero con menor rigidez y durabilidad que los materiales de los equipos comerciales. El siguiente paso es sustituir las piezas más solicitadas por materiales más resistentes y con mejor acabado.
+	\item \textbf{Pedalera en perfiles metálicos cortados por láser.} Los brazos y la estructura de la pedalera soportan las mayores cargas del sistema, sobre todo el freno con su célula de carga. Fabricarlos con perfiles y chapa metálica cortados por láser eliminaría la flexión de la estructura, daría una sensación más firme al pisar y alargaría la vida del periférico.
+	\item \textbf{Placa de circuito impreso propia para el aro.} El aro usa una placa comercial a la que se añaden el expansor, los diodos y el cableado de los mandos mediante conectores Dupont, y ese volumen de cables fue el que impidió cerrarlo en un principio (sección~\ref{sec:desafios}). Una placa diseñada a medida, con el microcontrolador, el expansor, los diodos y los conectores ya integrados, reduciría el cableado y el espacio, simplificaría el montaje y haría el aro más fiable.
+	\item \textbf{Encoder de mayor resolución en la base.} El encoder actual, de 2400 cuentas por vuelta, limita la finura de los efectos más sutiles. Un encoder de mayor resolución permitiría transmitir con más detalle las texturas de la pista y mejoraría también la compensación del \textit{cogging} del motor.
+\end{itemize}
+
+\subsection{Ampliación del ecosistema}
+\label{subsec:futuro-ecosistema}
+\begin{itemize}
+	\item \textbf{Nuevos periféricos.} La arquitectura del sistema, con una aplicación que reconoce cada periférico por su identidad USB y lo configura en vivo, permite añadir nuevos dispositivos sin cambiar lo existente. Las ampliaciones más naturales son otros aros intercambiables, como uno redondo para turismos y rally o uno tipo GT, un freno de mano y dos palancas de cambio, una secuencial y otra en H.
+	\item \textbf{Puesto de conducción (\textit{cockpit}) propio.} Los periféricos se han probado anclados a un puesto ya existente, y el coste del ecosistema no incluye el \textit{cockpit} (apartado~\ref{subsec:coste-real}). El paso natural es completar el ecosistema con un puesto propio, diseñado para los tres periféricos. Ya se ha realizado un primer diseño en CAD (figura~\ref{fig:futuro-cockpit}): un bastidor de perfil de aluminio de $40\times40$~mm con ranura de 8~mm, unido por completo con escuadras y tuercas en T, sin soldaduras, sobre el que se montan un asiento baquet Sparco Pro ADV, la base, el aro y la pedalera. La ventaja del perfil ranurado es que todos los elementos se desplazan a lo largo de las ranuras sin taladros de regulación, de modo que el mismo bastidor admite las posturas de conducción de los distintos tipos de coche. En la postura de Fórmula el respaldo se reclina 32° y la pedalera sube unos 200~mm hasta quedar casi a la altura de la cadera, y la base baja y se inclina 8° hacia el piloto; en la de GT el respaldo se reclina 22° con la pedalera a ras del suelo; y en la de Rally el piloto se sienta más erguido, con 14° de respaldo, y el volante más alto. La ergonomía de cada postura se ha comprobado con un modelo 3D de un piloto, verificando la altura de los hombros frente a las ranuras del arnés, la del casco frente al asiento y el apoyo de los talones en la pedalera. El bastidor pesa unos 33~kg, unos 45~kg con el asiento, y del modelo se obtiene directamente la lista de corte de los perfiles, por lo que puede construirse con material comercial y herramientas básicas.
+	\item \textbf{Plataforma de movimiento de tres grados de libertad.} Una plataforma 3DOF movería el \textit{cockpit} completo según las aceleraciones del coche, de modo que el piloto sentiría también en el cuerpo las frenadas, las curvas y los baches. Sobre el diseño del puesto anterior se ha planteado una plataforma que reproduce el cabeceo, el balanceo y el movimiento vertical (figura~\ref{fig:futuro-3dof}). El puesto se apoya en tres actuadores lineales eléctricos, formados por un servomotor y un husillo de bolas con 100~mm de carrera y rótulas en ambos extremos: dos en la parte delantera, por fuera de los largueros a la altura de la pedalera, y uno detrás del asiento. Una columna central guiada, formada por un tubo de $80\times80$~mm con otro de $60\times60$~mm que desliza en su interior y una junta cardan en su extremo superior, impide que el puesto se desplace o gire sobre sí mismo y deja libres los tres movimientos útiles. A partir de la postura deseada se calcula la longitud que debe tener cada actuador (cinemática inversa), y con ella se han generado las posturas de frenada y aceleración, con un cabeceo de 2,5°, y de curva, con un balanceo de 6°. La aplicación ya lee de los simuladores las aceleraciones necesarias para gobernarla, por lo que el trabajo pendiente está en la fabricación, en la electrónica de control de los actuadores, que se integraría como un periférico más con su propia identidad USB, y en el algoritmo que convierte las aceleraciones del coche en movimientos dentro de los límites de la plataforma (\textit{motion cueing}).
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\subrender{0.49}{4.6cm}{cockpit-perspectiva}{Perspectiva}\hfill
+	\subrender{0.49}{4.6cm}{cockpit-planta}{Planta}\\[2mm]
+	\subrender{0.32}{3.4cm}{cockpit-formula}{Postura Fórmula}\hfill
+	\subrender{0.32}{3.4cm}{cockpit-gt}{Postura GT}\hfill
+	\subrender{0.32}{3.4cm}{cockpit-rally}{Postura Rally}
+	\caption{Diseño del \textit{cockpit} propio con los tres periféricos y las tres posturas de conducción. (Fuente propia)}
+	\label{fig:futuro-cockpit}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\subrender{0.42}{5cm}{3dof-reposo}{Reposo}\hspace{1cm}
+	\subrender{0.32}{5cm}{3dof-curva}{Curva (balanceo de 6°)}\\[2mm]
+	\subrender{0.49}{4.2cm}{3dof-frenada}{Frenada (cabeceo de $-2{,}5$°)}\hfill
+	\subrender{0.49}{4.2cm}{3dof-aceleracion}{Aceleración (cabeceo de $+2{,}5$°)}
+	\caption{Diseño de la plataforma de movimiento 3DOF en distintas posturas. (Fuente propia)}
+	\label{fig:futuro-3dof}
+\end{figure}
+
+\subsection{Evolución de la aplicación}
+\label{subsec:futuro-aplicacion}
+\begin{itemize}
+	\item \textbf{Ingeniero de pista con más datos e inteligencia artificial.} El ingeniero actual decide sus avisos mediante reglas y lo que aprende de cada coche en cada circuito. Recoger más datos de sesiones reales, con más coches, circuitos y pilotos, permitiría afinar esas reglas, e incorporar un modelo de inteligencia artificial le daría la capacidad de analizar la conducción con más profundidad, dar consejos más personalizados y mantener una conversación más natural con el piloto.
+	\item \textbf{Aplicación móvil para los periféricos.} Hoy el móvil solo muestra el \textit{dash}. Una aplicación móvil que se conecte directamente a los periféricos permitiría configurarlos y cambiar de perfil sin necesidad de tener el ordenador delante.
+\end{itemize}
+
+\subsection{Ampliación de las pruebas}
+\label{subsec:futuro-pruebas}
+\begin{itemize}
+	\item \textbf{Validación del resto de simuladores.} Diez de los dieciocho simuladores de la biblioteca solo se han comprobado con muestras de telemetría en las pruebas automáticas (apartado~\ref{subsec:res-pista}). Queda probarlos en el equipo real con los tres periféricos.
+	\item \textbf{Mejora de las pruebas.} Las pruebas en pista las ha realizado un único piloto. Ampliarlas con otros usuarios, mediante un cuestionario de usabilidad y sesiones de conducción guiadas, permitiría contrastar la sensación de conducción y la facilidad de uso. También convendría automatizar más pruebas sobre el hardware, como las medidas de latencia, para repetirlas en cada versión.
+\end{itemize}

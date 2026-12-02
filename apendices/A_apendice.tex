@@ -1,5 +1,121 @@
 % !TeX root = ../main.tex
-\chapter{Título del apéndice}
-\label{ap:a}
+\chapter{Manual de usuario de VH SimGrid}
+\label{ap:manual}
 
-Contenido del apéndice.
+Este apéndice resume, a modo de guía rápida, cómo se pone en marcha y se utiliza el ecosistema VH SimGrid. Está dirigido al piloto, por lo que no requiere conocimientos de electrónica ni de programación. El diseño de cada pantalla y de cada flujo se explica con más detalle en las secciones~\ref{sec:ux} y~\ref{sec:ui}.
+
+\section{Requisitos y conexión}
+\label{ap:manual-requisitos}
+
+\begin{itemize}
+	\item Un ordenador con Windows~10 u~11 y uno de los simuladores compatibles instalado.
+	\item Los periféricos montados en el \textit{cockpit} y conectados al ordenador por \gls{usb}: la base VH Grid DD15 (además de a su fuente de alimentación), la pedalera VH Axis y el aro VH Formula Apex. La pantalla del aro se conecta como un monitor más.
+	\item No es necesario instalar controladores: Windows reconoce los tres periféricos como mandos estándar al conectarlos.
+\end{itemize}
+
+\section{Instalación y primera puesta en marcha}
+\label{ap:manual-instalacion}
+
+\begin{enumerate}
+	\item Ejecutar el instalador de VH SimGrid. Las actualizaciones posteriores de la aplicación se instalan desde ella misma, sin permisos de administrador y sin perder los ajustes.
+	\item Abrir la aplicación. La primera vez se inicia automáticamente el asistente de primera configuración, que guía paso a paso por todo el equipo.
+	\item \textbf{Firmware.} El asistente comprueba la versión de cada periférico conectado y, si hay una más reciente, ofrece actualizarla antes de configurar nada.
+	\item \textbf{Volante.} Se fija el centro y el rango de giro de la base.
+	\item \textbf{Pedales.} Se realiza la calibración guiada de la pedalera (apartado~\ref{ap:manual-pedalera}).
+	\item \textbf{Aro y pantalla.} Se comprueban las luces y se elige el monitor que corresponde a la pantalla del aro.
+	\item \textbf{Juegos.} El asistente detecta los simuladores instalados e indica, para cada uno, qué opción hay que activar en el juego para que publique su telemetría.
+\end{enumerate}
+
+Si falta algún periférico, el asistente omite sus pasos y lo configura cuando se conecte. El asistente puede cerrarse en cualquier momento y volver a abrirse desde \textit{Ajustes} $\rightarrow$ \textit{Puesta a punto}.
+
+\section{Página de inicio}
+\label{ap:manual-inicio}
+
+La página de inicio permite comprobar de un vistazo si el equipo está listo:
+
+\begin{itemize}
+	\item \textbf{Lanzador de juegos.} Cada simulador compatible aparece con su portada y se abre con un clic. Debajo se indica si el juego está instalado y si tiene la telemetría activada. Si el aro o el \textit{dash} no responden en un juego, lo primero que se debe comprobar es este indicador.
+	\item \textbf{Tarjetas de los periféricos.} Muestran el estado de cada periférico y permiten conectarlo, desconectarlo o actualizar su firmware.
+	\item \textbf{Ajustes rápidos.} El rango de giro y la fuerza máxima de la base, y los botones \textit{Mín} y \textit{Máx} de cada pedal para corregir su recorrido sin abrir la calibración completa.
+\end{itemize}
+
+\section{Configuración de los periféricos}
+\label{ap:manual-perifericos}
+
+Todos los cambios se aplican al momento, incluso con el juego abierto, y se guardan solos en la memoria del periférico. Gracias a ello, cada periférico conserva su configuración aunque la aplicación esté cerrada o se conecte a otro ordenador.
+
+\subsection{Base VH Grid DD15}
+La página de la base tiene cuatro pestañas:
+\begin{itemize}
+	\item \textbf{Configuración.} Rango de giro y centro, ajustes de sensación del \textit{force feedback} y efectos propios de la base. Cada control incluye una ayuda que explica el efecto que se nota en las manos.
+	\item \textbf{Ecualizador FFB.} Realza o atenúa las fuerzas según su frecuencia, por ejemplo para notar más los pianos o suavizar las vibraciones.
+	\item \textbf{Curva FFB base.} Modifica la relación entre la fuerza que pide el juego y la que entrega el motor.
+	\item \textbf{Varios.} Estado del motor y registro de los últimos segundos de giro y fuerza.
+\end{itemize}
+Las operaciones de mantenimiento, como el reinicio, el recalibrado o la calibración \textit{anti-cogging}, se encuentran al final de la pestaña \textit{Configuración}.
+
+\subsection{Pedalera VH Axis}
+\label{ap:manual-pedalera}
+Para calibrar la pedalera se pulsa \textit{Calibrar} y se siguen las indicaciones: soltar los pedales, pisar a fondo el acelerador y el embrague, y frenar con la fuerza máxima que se desea aplicar. La fuerza del freno se muestra en kilos. Si una lectura es inestable o el recorrido es demasiado corto, la aplicación avisa y repite el paso.
+
+Tras la calibración, cada pedal permite:
+\begin{itemize}
+	\item Aplicar una curva predefinida (lineal, progresiva o suave) o editarla arrastrando sus puntos.
+	\item Ajustar las zonas muertas al principio y al final del recorrido.
+	\item Invertir el eje.
+\end{itemize}
+La traza en tiempo real muestra los tres pedales superpuestos, lo que permite comprobar la progresividad de la frenada o si un pedal tiene ruido.
+
+\subsection{Aro VH Formula Apex}
+La página del aro tiene tres pestañas:
+\begin{itemize}
+	\item \textbf{Configuraciones generales.} Brillo de los LEDs y modo de las levas de embrague, como embrague convencional o con punto de mordida.
+	\item \textbf{Configuración de las RPM.} Umbrales y colores de la barra de revoluciones.
+	\item \textbf{Asignación de luces.} Reglas que encienden los LEDs cuando ocurre un evento en el juego, como una bandera o la presencia de un coche cerca. Cada regla indica el evento, los LEDs, el color y si la luz es fija o parpadea. El banco de pruebas permite simular una vuelta para ajustar las luces sin abrir el juego.
+\end{itemize}
+
+\section{Perfiles}
+\label{ap:manual-perfiles}
+
+Los ajustes de los periféricos, la asignación de luces y el \textit{dash} se guardan en perfiles, que se gestionan desde la barra de perfil de cada página. Con la casilla \textit{Automático} activada, la aplicación carga el perfil del juego al detectar que se ha abierto y, cuando identifica el coche, el perfil específico de ese coche si existe. Cada cambio de perfil se notifica con un aviso discreto, y el perfil puede cambiarse a mano en cualquier momento desde la aplicación o desde la pantalla del aro.
+
+\section{Herramientas de apoyo al piloto}
+\label{ap:manual-herramientas}
+
+\subsection{\textit{Dash}}
+La biblioteca incluye 20 \textit{dashes} de serie. Para usar uno, se selecciona, se elige la pantalla de destino y se pulsa \textit{Reproducir}. El botón \textit{Editar} abre el editor, en el que se arrastran elementos al lienzo y se configuran sus propiedades, que pueden ser fijas o calculadas a partir de la telemetría. Un \textit{dash} puede tener varias pantallas, que se recorren con los botones del aro. También se puede mostrar en un móvil escaneando el código \gls{qr} de la biblioteca.
+
+\subsection{Ingeniero de pista}
+La página del ingeniero se activa con el interruptor de la cabecera y tiene tres pestañas:
+\begin{itemize}
+	\item \textbf{Voz.} Micrófono, altavoces, voz del ingeniero y botón del aro con el que se le habla. Cada dispositivo tiene un botón de prueba. La voz se procesa siempre en el propio ordenador.
+	\item \textbf{Avisos.} Personalidad general (\textit{Seco}, \textit{Normal} o \textit{Hablador}) y nivel de cada familia de avisos, con la posibilidad de activar o desactivar cada aviso por separado.
+	\item \textbf{Estrategia.} Calculadora que compara estrategias con distinto número de paradas según el reglamento de la carrera. Los datos de consumo, ritmo y desgaste pueden medirse en una sesión de libres. La estrategia activa es la que sigue el ingeniero durante la carrera.
+\end{itemize}
+
+\subsection{Análisis de telemetría}
+Cada sesión se graba automáticamente. En la página de análisis se busca la sesión por juego, coche o circuito y se abre con doble clic. Dentro, las hojas \textit{Base}, \textit{Vehículo}, \textit{Suspensión} y \textit{Circuito} muestran los canales apilados sobre un mismo eje de tiempo, comparando la vuelta estudiada con la de referencia, que por defecto es la más rápida y se marca en morado. Las tiras de vuelta, sector y curva permiten saltar a cualquier punto, y los sectores se colorean según se gane o se pierda tiempo.
+
+\section{Ajustes, copias de seguridad y resolución de problemas}
+\label{ap:manual-ajustes}
+
+La página de \textit{Ajustes} reúne el idioma, el tema claro u oscuro, el límite de espacio de las grabaciones, la búsqueda de actualizaciones y la exportación e importación de la copia de seguridad. Al cerrar la ventana, la aplicación puede seguir en el área de notificación para que los perfiles automáticos, las luces del aro y el ingeniero sigan funcionando mientras se juega. La tabla~\ref{tab:ap-problemas} recoge los problemas más habituales y cómo resolverlos.
+
+\begin{table}[H]
+	\centering
+	\caption{Problemas habituales y su solución.}
+	\label{tab:ap-problemas}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}X@{}}
+		\toprule
+		\textbf{Problema} & \textbf{Solución} \\
+		\midrule
+		El aro o el \textit{dash} no responden en un juego & Comprobar en la página de inicio que la telemetría del juego está activada. La pestaña \textit{Telemetría} de \textit{Ajustes} muestra si el juego está enviando datos. \\
+		Un pedal no llega al 100~\% & Repetir la calibración o ajustar su recorrido con los botones \textit{Mín} y \textit{Máx} de la página de inicio. \\
+		La fuerza llega al 100~\% con frecuencia & Reducir la ganancia del \textit{force feedback} en los ajustes del propio simulador. \\
+		El \textit{dash} aparece en otro monitor & Elegir de nuevo la pantalla de destino en la biblioteca de \textit{dashes}. \\
+		Un periférico no vuelve a conectarse tras actualizar el firmware & Seguir las indicaciones de la aplicación para reintentar la grabación. Como último recurso, la base puede recuperarse por \gls{dfu}. \\
+		Se necesita notificar una incidencia & Adjuntar el fichero de diagnóstico, accesible desde la sección \textit{Carpetas} de \textit{Ajustes}. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}

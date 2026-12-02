@@ -43,17 +43,50 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Super GT [canal de YouTube]}
-      \field{urlday}{29}
-      \field{urlmonth}{10}
+      \field{urlday}{1}
+      \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{year}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://www.youtube.com/@SuperGT
+      \verb https://www.youtube.com/@Super_GT
       \endverb
       \verb{url}
-      \verb https://www.youtube.com/@SuperGT
+      \verb https://www.youtube.com/@Super_GT
       \endverb
+    \endentry
+    \entry{anderson_2010_kanban}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0a973851a43085e15cf35614e386cd69}{%
+           family={Anderson},
+           familyi={A\bibinitperiod},
+           given={David\bibnamedelima J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Sequim}%
+      }
+      \list{publisher}{1}{%
+        {Blue Hole Press}%
+      }
+      \strng{namehash}{0a973851a43085e15cf35614e386cd69}
+      \strng{fullhash}{0a973851a43085e15cf35614e386cd69}
+      \strng{fullhashraw}{0a973851a43085e15cf35614e386cd69}
+      \strng{bibnamehash}{0a973851a43085e15cf35614e386cd69}
+      \strng{authorbibnamehash}{0a973851a43085e15cf35614e386cd69}
+      \strng{authornamehash}{0a973851a43085e15cf35614e386cd69}
+      \strng{authorfullhash}{0a973851a43085e15cf35614e386cd69}
+      \strng{authorfullhashraw}{0a973851a43085e15cf35614e386cd69}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-9845214-0-1}
+      \field{title}{Kanban: Successful Evolutionary Change for Your Technology Business}
+      \field{year}{2010}
     \endentry
     \entry{hx711_datasheet}{manual}{}{}
       \name{author}{1}{}{%
@@ -131,6 +164,76 @@
       \field{year}{1987}
       \verb{doi}
       \verb 10.4271/870421
+      \endverb
+    \endentry
+    \entry{bambu_abs}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f471deb2fd4dd91c54f0fbcbf0d75442}{%
+           family={{Bambu Lab}},
+           familyi={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{fullhash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{fullhashraw}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{bibnamehash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{authorbibnamehash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{authornamehash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{authorfullhash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{authorfullhashraw}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \field{extraname}{1}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Bambu ABS: ficha de producto y hoja de datos técnicos}
+      \field{urlday}{1}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://eu.store.bambulab.com/products/abs-filament
+      \endverb
+      \verb{url}
+      \verb https://eu.store.bambulab.com/products/abs-filament
+      \endverb
+    \endentry
+    \entry{bambu_pla_basic}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f471deb2fd4dd91c54f0fbcbf0d75442}{%
+           family={{Bambu Lab}},
+           familyi={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{fullhash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{fullhashraw}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{bibnamehash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{authorbibnamehash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{authornamehash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{authorfullhash}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \strng{authorfullhashraw}{f471deb2fd4dd91c54f0fbcbf0d75442}
+      \field{extraname}{2}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Bambu PLA Basic: ficha de producto y hoja de datos técnicos}
+      \field{urlday}{1}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://eu.store.bambulab.com/products/pla-basic-filament
+      \endverb
+      \verb{url}
+      \verb https://eu.store.bambulab.com/products/pla-basic-filament
       \endverb
     \endentry
     \entry{bianchi_2002_cogging}{article}{}{}
@@ -422,39 +525,6 @@
       \verb https://businesswire.com/news/home/20240923956832/en/
       \endverb
     \endentry
-    \entry{caranddriver_verstappen_sim}{online}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=43cc1190bd2b57769771f8d6a0687a93}{%
-           family={{Car and Driver}},
-           familyi={C\bibinitperiod}}}%
-      }
-      \strng{namehash}{43cc1190bd2b57769771f8d6a0687a93}
-      \strng{fullhash}{43cc1190bd2b57769771f8d6a0687a93}
-      \strng{fullhashraw}{43cc1190bd2b57769771f8d6a0687a93}
-      \strng{bibnamehash}{43cc1190bd2b57769771f8d6a0687a93}
-      \strng{authorbibnamehash}{43cc1190bd2b57769771f8d6a0687a93}
-      \strng{authornamehash}{43cc1190bd2b57769771f8d6a0687a93}
-      \strng{authorfullhash}{43cc1190bd2b57769771f8d6a0687a93}
-      \strng{authorfullhashraw}{43cc1190bd2b57769771f8d6a0687a93}
-      \field{sortinit}{C}
-      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Max Verstappen Gives Us His Tips on Building an Accurate Racing Simulator}
-      \field{urlday}{20}
-      \field{urlmonth}{10}
-      \field{urlyear}{2026}
-      \field{year}{2024}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://www.aol.com/articles/max-verstappen-gives-us-tips-170700688.html
-      \endverb
-      \verb{url}
-      \verb https://www.aol.com/articles/max-verstappen-gives-us-tips-170700688.html
-      \endverb
-    \endentry
     \entry{choi_2013_vibrotactile}{article}{}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=3dfa8234859aa52e32924f547fa84569}{%
@@ -686,18 +756,18 @@
       \field{labeltitlesource}{title}
       \field{endyear}{2023}
       \field{title}{Comunicados corporativos y de resultados}
-      \field{urlday}{20}
-      \field{urlmonth}{10}
+      \field{urlday}{1}
+      \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{year}{2017}
       \field{enddateera}{ce}
       \field{dateera}{ce}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://endor.ag/?lang=en
+      \verb https://endor.ag/
       \endverb
       \verb{url}
-      \verb https://endor.ag/?lang=en
+      \verb https://endor.ag/
       \endverb
     \endentry
     \entry{fanatec_web}{online}{}{}
@@ -754,16 +824,16 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Documentación y licencias}
-      \field{urlday}{20}
-      \field{urlmonth}{10}
+      \field{urlday}{1}
+      \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{year}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://ffbeast.github.io/docs/en/
+      \verb https://ffbeast.github.io/docs/en/wheel.html
       \endverb
       \verb{url}
-      \verb https://ffbeast.github.io/docs/en/
+      \verb https://ffbeast.github.io/docs/en/wheel.html
       \endverb
     \endentry
     \entry{fiawec_news}{online}{}{}
@@ -802,6 +872,33 @@
       \verb https://www.fiawec.com/en/news
       \endverb
     \endentry
+    \entry{caranddriver_verstappen_sim}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7b62cbd196541df78ad2b5a9971a783e}{%
+           family={Fitzgerald},
+           familyi={F\bibinitperiod},
+           given={Jack},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{7b62cbd196541df78ad2b5a9971a783e}
+      \strng{fullhash}{7b62cbd196541df78ad2b5a9971a783e}
+      \strng{fullhashraw}{7b62cbd196541df78ad2b5a9971a783e}
+      \strng{bibnamehash}{7b62cbd196541df78ad2b5a9971a783e}
+      \strng{authorbibnamehash}{7b62cbd196541df78ad2b5a9971a783e}
+      \strng{authornamehash}{7b62cbd196541df78ad2b5a9971a783e}
+      \strng{authorfullhash}{7b62cbd196541df78ad2b5a9971a783e}
+      \strng{authorfullhashraw}{7b62cbd196541df78ad2b5a9971a783e}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Car and Driver}
+      \field{title}{Max Verstappen Gives Us His Tips on Building an Accurate Racing Simulator}
+      \field{year}{2026}
+    \endentry
     \entry{formula1_news}{online}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=5df6ac71e119d30b437e6554ceb48b5d}{%
@@ -816,6 +913,7 @@
       \strng{authornamehash}{5df6ac71e119d30b437e6554ceb48b5d}
       \strng{authorfullhash}{5df6ac71e119d30b437e6554ceb48b5d}
       \strng{authorfullhashraw}{5df6ac71e119d30b437e6554ceb48b5d}
+      \field{extraname}{1}
       \field{sortinit}{F}
       \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
       \field{extradatescope}{labelyear}
@@ -836,6 +934,40 @@
       \endverb
       \verb{url}
       \verb https://www.formula1.com/en/latest
+      \endverb
+    \endentry
+    \entry{ferrari_2021_simulator}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=5df6ac71e119d30b437e6554ceb48b5d}{%
+           family={{Formula 1}},
+           familyi={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{5df6ac71e119d30b437e6554ceb48b5d}
+      \strng{fullhash}{5df6ac71e119d30b437e6554ceb48b5d}
+      \strng{fullhashraw}{5df6ac71e119d30b437e6554ceb48b5d}
+      \strng{bibnamehash}{5df6ac71e119d30b437e6554ceb48b5d}
+      \strng{authorbibnamehash}{5df6ac71e119d30b437e6554ceb48b5d}
+      \strng{authornamehash}{5df6ac71e119d30b437e6554ceb48b5d}
+      \strng{authorfullhash}{5df6ac71e119d30b437e6554ceb48b5d}
+      \strng{authorfullhashraw}{5df6ac71e119d30b437e6554ceb48b5d}
+      \field{extraname}{2}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Ferrari unveil `cutting edge' simulator at Fiorano to help develop all-new 2022 F1 car}
+      \field{urlday}{1}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.formula1.com/en/latest/article/ferrari-unveil-cutting-edge-simulator-at-fiorano-to-help-develop-all-new.zYL1LUv9GnlSZozHgMuyT
+      \endverb
+      \verb{url}
+      \verb https://www.formula1.com/en/latest/article/ferrari-unveil-cutting-edge-simulator-at-fiorano-to-help-develop-all-new.zYL1LUv9GnlSZozHgMuyT
       \endverb
     \endentry
     \entry{garage61_web}{online}{}{}
@@ -1106,6 +1238,46 @@
       \endverb
       \verb{url}
       \verb https://github.com/MHeironimus/ArduinoJoystickLibrary
+      \endverb
+    \endentry
+    \entry{bumpmesh}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b32b8c16abcc88ce35e3671dd7508cc9}{%
+           family={Hermann},
+           familyi={H\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{organization}{1}{%
+        {CNC Kitchen}%
+      }
+      \strng{namehash}{b32b8c16abcc88ce35e3671dd7508cc9}
+      \strng{fullhash}{b32b8c16abcc88ce35e3671dd7508cc9}
+      \strng{fullhashraw}{b32b8c16abcc88ce35e3671dd7508cc9}
+      \strng{bibnamehash}{b32b8c16abcc88ce35e3671dd7508cc9}
+      \strng{authorbibnamehash}{b32b8c16abcc88ce35e3671dd7508cc9}
+      \strng{authornamehash}{b32b8c16abcc88ce35e3671dd7508cc9}
+      \strng{authorfullhash}{b32b8c16abcc88ce35e3671dd7508cc9}
+      \strng{authorfullhashraw}{b32b8c16abcc88ce35e3671dd7508cc9}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Código fuente: \url{https://github.com/CNCKitchen/stlTexturizer}}
+      \field{title}{BumpMesh: herramienta web para aplicar texturas de desplazamiento a modelos 3D}
+      \field{urlday}{1}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://bumpmesh.com/
+      \endverb
+      \verb{url}
+      \verb https://bumpmesh.com/
       \endverb
     \endentry
     \entry{heusinkveld_web}{online}{}{}
@@ -2565,6 +2737,48 @@
       \verb 10.25130/tjes.32.4.22
       \endverb
     \endentry
+    \entry{schwaber_2020_scrum_guide}{online}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=ee6f08fcba839e09471a0bc69152b6a5}{%
+           family={Schwaber},
+           familyi={S\bibinitperiod},
+           given={Ken},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6e3f26f6f816a26c6ab36bc7a899bcde}{%
+           family={Sutherland},
+           familyi={S\bibinitperiod},
+           given={Jeff},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{fullhash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{fullhashraw}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{bibnamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorbibnamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authornamehash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorfullhash}{303ea1dc92fd8c772eac56316b2074ef}
+      \strng{authorfullhashraw}{303ea1dc92fd8c772eac56316b2074ef}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game}
+      \field{urlday}{29}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2020}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://scrumguides.org/scrum-guide.html
+      \endverb
+      \verb{url}
+      \verb https://scrumguides.org/scrum-guide.html
+      \endverb
+    \endentry
     \entry{sciencedirect_magic_formula}{online}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=ef7c6f0ea283a19b95a312f5ed3d44a4}{%
@@ -2598,39 +2812,6 @@
       \endverb
       \verb{url}
       \verb https://www.sciencedirect.com/topics/engineering/magic-formula
-      \endverb
-    \endentry
-    \entry{ferrari_2021_simulator}{online}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=9fda3cd6764eb5199488c510f1929768}{%
-           family={{Scuderia Ferrari}},
-           familyi={S\bibinitperiod}}}%
-      }
-      \strng{namehash}{9fda3cd6764eb5199488c510f1929768}
-      \strng{fullhash}{9fda3cd6764eb5199488c510f1929768}
-      \strng{fullhashraw}{9fda3cd6764eb5199488c510f1929768}
-      \strng{bibnamehash}{9fda3cd6764eb5199488c510f1929768}
-      \strng{authorbibnamehash}{9fda3cd6764eb5199488c510f1929768}
-      \strng{authornamehash}{9fda3cd6764eb5199488c510f1929768}
-      \strng{authorfullhash}{9fda3cd6764eb5199488c510f1929768}
-      \strng{authorfullhashraw}{9fda3cd6764eb5199488c510f1929768}
-      \field{sortinit}{S}
-      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Mission Winnow: new simulator is completed}
-      \field{urlday}{20}
-      \field{urlmonth}{10}
-      \field{urlyear}{2026}
-      \field{year}{2021}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://ferrari.com/en-EN/formula1/articles/scuderia-ferrari-mission-winnows-new-simulator-is-completed
-      \endverb
-      \verb{url}
-      \verb https://ferrari.com/en-EN/formula1/articles/scuderia-ferrari-mission-winnows-new-simulator-is-completed
       \endverb
     \endentry
     \entry{segel_1970_pedal_force}{inproceedings}{}{}
@@ -3400,11 +3581,29 @@
       \verb https://www.z1simwheel.com/
       \endverb
     \endentry
+    \entry{zswheel}{manual}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d3f688c460e858ff288d0fe526f0d916}{%
+           family={{Zona Simulación}},
+           familyi={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{d3f688c460e858ff288d0fe526f0d916}
+      \strng{fullhash}{d3f688c460e858ff288d0fe526f0d916}
+      \strng{fullhashraw}{d3f688c460e858ff288d0fe526f0d916}
+      \strng{bibnamehash}{d3f688c460e858ff288d0fe526f0d916}
+      \strng{authorbibnamehash}{d3f688c460e858ff288d0fe526f0d916}
+      \strng{authornamehash}{d3f688c460e858ff288d0fe526f0d916}
+      \strng{authorfullhash}{d3f688c460e858ff288d0fe526f0d916}
+      \strng{authorfullhashraw}{d3f688c460e858ff288d0fe526f0d916}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labeldatesource}{nodate}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Placa de circuito impreso para Arduino Pro Micro. Adquirida de segunda mano; sin documentación pública en línea}
+      \field{title}{Placa ZS-Wheel v2.5 para volantes de simulación}
+    \endentry
   \enddatalist
-  \missing{bambu_abs}
-  \missing{bambu_pla_basic}
-  \missing{bumpmesh}
-  \missing{zswheel}
 \endrefsection
 \endinput
 

@@ -2,26 +2,115 @@
 %  GLOSARIO Y ACRÓNIMOS
 %  Uso en el texto:  \gls{clave}   (primera vez y siguientes)
 %                    \glspl{clave} (plural)
-%  Solo aparecen en el glosario los términos que se usan con \gls.
+%  En main.tex se usa \glsaddall, de modo que todos los términos
+%  definidos aquí aparecen en el glosario aunque no se usen con \gls.
 % =====================================================================
 
 % ---------- Términos del glosario ----------
-\newglossaryentry{api}{
-	name=API,
-	description={Interfaz de Programación de Aplicaciones. Conjunto de reglas y protocolos que permite a diferentes aplicaciones comunicarse entre sí \citapendiente{}}
+\newglossaryentry{simracing}{
+	name=simracing,
+	description={Práctica de conducir coches de competición en simuladores informáticos que reproducen con realismo el comportamiento del vehículo y del circuito, utilizando periféricos específicos como volantes y pedaleras}
 }
 
-\newglossaryentry{endpoint}{
-	name=endpoint,
-	description={Punto de acceso de una API o servicio web, identificado por una URL y un método HTTP}
+\newglossaryentry{directdrive}{
+	name=direct drive,
+	description={Arquitectura de base de volante en la que el aro se monta directamente sobre el eje del motor, sin engranajes ni correas, de modo que la fuerza llega al piloto sin holguras ni rozamientos intermedios}
 }
 
-\newglossaryentry{token}{
-	name=Token,
-	description={Credencial digital que el cliente presenta en cada petición para demostrar que está autorizado a acceder a un recurso}
+\newglossaryentry{cockpit}{
+	name=cockpit,
+	description={Estructura sobre la que se montan el asiento, la base, la pedalera y las pantallas de un puesto de simulación}
+}
+
+\newglossaryentry{aro}{
+	name=aro,
+	description={Parte del volante que sujeta el piloto, donde se sitúan los botones, las levas y los indicadores. Se une a la base mediante un anclaje}
+}
+
+\newglossaryentry{celulacarga}{
+	name=célula de carga,
+	description={Sensor que produce una señal eléctrica proporcional a la fuerza que se le aplica. En una pedalera permite medir la presión sobre el freno en lugar de su recorrido}
+}
+
+\newglossaryentry{efectohall}{
+	name=efecto Hall,
+	description={Fenómeno por el que aparece una tensión en un conductor sometido a un campo magnético. Los sensores basados en él miden la posición de un imán sin contacto físico, por lo que no sufren desgaste}
+}
+
+\newglossaryentry{encoder}{
+	name=encoder,
+	plural=encoders,
+	description={Sensor que convierte el giro de un eje en impulsos eléctricos. Se usa en la base para medir el ángulo del motor y en el aro como selector rotativo}
+}
+
+\newglossaryentry{cogging}{
+	name=cogging,
+	description={Par pulsante que aparece en los motores de imanes permanentes por la atracción entre los imanes y los dientes del estator, y que se percibe como pequeños saltos al girar el eje}
+}
+
+\newglossaryentry{firmware}{
+	name=firmware,
+	description={Programa grabado en la memoria de un microcontrolador que controla el funcionamiento de un dispositivo}
+}
+
+\newglossaryentry{telemetria}{
+	name=telemetría,
+	description={Conjunto de datos del vehículo y de la carrera, como la velocidad, la marcha, las revoluciones o la posición en pista, que un simulador publica en cada instante para que otras aplicaciones los utilicen}
+}
+
+\newglossaryentry{dash}{
+	name=dash,
+	plural=dashes,
+	description={Pantalla de datos que muestra al piloto la información del coche y de la carrera, como la marcha, las revoluciones, los tiempos por vuelta o el combustible, a semejanza de la de un coche de competición}
+}
+
+\newglossaryentry{spotter}{
+	name=spotter,
+	description={Persona, o función de un programa, que avisa al piloto de la posición de los coches que tiene alrededor}
+}
+
+\newglossaryentry{eeprom}{
+	name=EEPROM,
+	description={Memoria no volátil que se puede borrar y reescribir eléctricamente. La pedalera y el aro la usan para conservar su configuración sin alimentación}
+}
+
+\newglossaryentry{microcontrolador}{
+	name=microcontrolador,
+	description={Circuito integrado que reúne un procesador, memoria y periféricos de entrada y salida, y que ejecuta el firmware de un dispositivo}
+}
+
+\newglossaryentry{kanban}{
+	name=Kanban,
+	description={Método de gestión del trabajo que representa las tareas como tarjetas en un tablero dividido en columnas según su estado, limitando el trabajo en curso}
+}
+
+\newglossaryentry{perfil}{
+	name=perfil,
+	description={Conjunto de ajustes de los periféricos, las luces del aro y el dash que la aplicación guarda con un nombre y aplica a la vez, manual o automáticamente según el juego y el coche}
+}
+
+\newglossaryentry{integracioncontinua}{
+	name=integración continua,
+	description={Práctica de desarrollo en la que cada cambio en el código se compila y se prueba automáticamente en un servidor, para detectar los errores lo antes posible}
 }
 
 % ---------- Acrónimos ----------
 \newacronym{tfg}{TFG}{Trabajo de Fin de Grado}
+\newacronym{ffb}{FFB}{\textit{Force Feedback}}
+\newacronym{foc}{FOC}{\textit{Field Oriented Control} (control vectorial)}
+\newacronym{hid}{HID}{\textit{Human Interface Device}}
+\newacronym{pid}{PID}{\textit{Physical Interface Device}}
+\newacronym{usb}{USB}{\textit{Universal Serial Bus}}
+\newacronym{led}{LED}{\textit{Light-Emitting Diode}}
+\newacronym{dfu}{DFU}{\textit{Device Firmware Upgrade}}
+\newacronym{udp}{UDP}{\textit{User Datagram Protocol}}
+\newacronym{rpm}{RPM}{Revoluciones por minuto}
+\newacronym{dsr}{DSR}{\textit{Design Science Research}}
+\newacronym{dafo}{DAFO}{Debilidades, Amenazas, Fortalezas y Oportunidades}
+\newacronym{ux}{UX}{\textit{User Experience} (experiencia de usuario)}
+\newacronym{ui}{UI}{\textit{User Interface} (interfaz de usuario)}
 \newacronym{ia}{IA}{Inteligencia Artificial}
-\newacronym{iot}{IoT}{Internet of Things}
+\newacronym{abs}{ABS}{Acrilonitrilo butadieno estireno}
+\newacronym{pcb}{PCB}{\textit{Printed Circuit Board} (placa de circuito impreso)}
+\newacronym{ects}{ECTS}{\textit{European Credit Transfer and Accumulation System}}
+\newacronym{qr}{QR}{\textit{Quick Response}}
