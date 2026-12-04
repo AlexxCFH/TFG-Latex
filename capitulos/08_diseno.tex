@@ -115,16 +115,16 @@ La pantalla es la excepción: no se conecta al microcontrolador, sino directamen
 	\caption{Componentes electrónicos del aro VH Formula Apex.}
 	\label{tab:componentes-aro}
 	\small
-	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.6cm}X@{}}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4cm}X@{}}
 		\toprule
 		\textbf{Componente} & \textbf{Función} & \textbf{Motivo de la elección} \\
 		\midrule
-		Microcontrolador ATmega32U4 & Lee los mandos, gobierna los LEDs y se comunica con el PC & USB nativo, que permite ser mando HID y puerto serie a la vez sin hardware adicional. \\
+		ATmega32U4 & Mandos, LEDs y PC & USB nativo: HID y puerto serie a la vez. \\
 		Matriz de pulsadores & Botones del aro & Lee muchos pulsadores con pocos pines. \\
-		Expansor MCP23017 & Lectura de los \textit{encoders} & Añade entradas por I2C sin ocupar pines del microcontrolador. \\
-		Tira de LEDs WS2812 & Barra de RPM y luces por eventos & Cada LED se controla por separado en color y brillo con una sola línea de datos. \\
-		Palancas de embrague & Embrague manual desde el aro & Permiten las salidas con punto de mordida (RF17). \\
-		Pantalla HDMI & Reproduce el \textit{dash} y el menú de configuración & Se conecta al PC como un monitor y se alimenta por USB; el \textit{dash} lo dibuja la aplicación. \\
+		Expansor MCP23017 & Lectura de los \textit{encoders} & Más entradas por I2C sin gastar pines. \\
+		Tira de LEDs WS2812 & RPM y luces por eventos & Cada LED se controla con una sola línea. \\
+		Palancas de embrague & Embrague desde el aro & Salidas con punto de mordida (RF17). \\
+		Pantalla HDMI & Muestra el \textit{dash} y el menú & Monitor del PC alimentado por USB. \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -195,20 +195,20 @@ Cada pedal es un brazo que gira sobre un eje fijado a la base de la pedalera, co
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.8\textwidth]{img/PED-plano.png}
+	\includegraphics[width=0.7\textwidth]{img/PED-plano.png}
 	\caption{Diseño de la pedalera VH Axis. (Fuente propia)}
 	\label{fig:render-pedalera}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	\subrender{0.49}{3.3cm}{ped-perspectiva}{Perspectiva frontal}\hfill
-	\subrender{0.49}{3.3cm}{ped-trasera}{Perspectiva trasera}\\[1mm]
-	\subrender{0.49}{3.1cm}{ped-alzado}{Alzado}\hfill
-	\subrender{0.49}{3.1cm}{ped-perfil}{Perfil}\\[1mm]
-	\subrender{0.32}{3cm}{ped-acelerador}{Acelerador}\hfill
-	\subrender{0.32}{3cm}{ped-freno}{Freno}\hfill
-	\subrender{0.32}{3cm}{ped-embrague}{Embrague}
+	\subrender{0.49}{2.7cm}{ped-perspectiva}{Perspectiva frontal}\hfill
+	\subrender{0.49}{2.7cm}{ped-trasera}{Perspectiva trasera}\\[1mm]
+	\subrender{0.49}{2.6cm}{ped-alzado}{Alzado}\hfill
+	\subrender{0.49}{2.6cm}{ped-perfil}{Perfil}\\[1mm]
+	\subrender{0.32}{2.5cm}{ped-acelerador}{Acelerador}\hfill
+	\subrender{0.32}{2.5cm}{ped-freno}{Freno}\hfill
+	\subrender{0.32}{2.5cm}{ped-embrague}{Embrague}
 	\caption{Renders de la pedalera VH Axis. (Fuente propia)}
 	\label{fig:renders-pedalera}
 \end{figure}
@@ -1149,33 +1149,30 @@ El último nivel es el uso real: sesiones de conducción con los simuladores com
 
 La tabla~\ref{tab:pruebas-rnf} recoge los requisitos no funcionales medibles, cómo se mide cada uno y el criterio para darlo por cumplido.
 
-{\small
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-10cm\relax}@{}}
-	\caption{Validación de los requisitos no funcionales medibles.}
-	\label{tab:pruebas-rnf} \\
-	\toprule
-	\textbf{Req.} & \textbf{Cómo se mide} & \textbf{Criterio de aceptación} \\
-	\midrule
-	\endfirsthead
-	\toprule
-	\textbf{Req.} & \textbf{Cómo se mide} & \textbf{Criterio de aceptación} \\
-	\midrule
-	\endhead
-		RNF1 & Intervalo de sondeo USB de la base, medido en Windows & 1~ms \\
-		RNF2 & Tiempo desde el informe de fuerza hasta la orden al motor & Menos de 2~ms \\
-		RNF4 & Retardo entre un cambio de la telemetría y la tira de LEDs & Menos de 50~ms \\
-		RNF5 & Retardo entre un ajuste en la aplicación y su efecto & Menos de 200~ms \\
-		RNF6, RNF34 & Imágenes por segundo del \textit{dash} en la pantalla del aro & 30 o más \\
-		RNF7 & Uso de CPU de la aplicación con un simulador en marcha & 10~\% o menos \\
-		RNF13 & Tiempo hasta que el par llega a cero tras cerrar el juego & A cero en menos de 1~s tras 2~s sin informes \\
-		RNF21 & Sesión continua con el equipo completo & 3~h sin fallos ni desconexiones \\
-		RNF38 & Acciones con el aro para llegar a un parámetro general del menú & 3 o menos \\
-		RNF40 & Instalación y uso en ambas versiones de Windows & Windows 10 y 11 de 64 bits \\
-		RNF41 & Sesión de prueba con cada simulador soportado & Telemetría correcta en los 18 títulos \\
-	\bottomrule
-\end{longtable}
-}
-
 Los requisitos funcionales se validan recorriendo los casos de uso del capítulo~\ref{cap:requisitos} de principio a fin sobre el equipo real, como la primera puesta en marcha (CU1), la calibración de la pedalera (CU3), la actualización de firmware (CU5) o una sesión asistida por el ingeniero (CU9). Un caso de uso se da por superado cuando se completa sin errores y sin necesidad de herramientas externas a la aplicación.
 
 Por último, cuando en el banco o en pista aparece un fallo que las pruebas automáticas no habían detectado, además de corregirlo se añade una prueba automática que reproduce esa misma situación. Es lo que se conoce como prueba de regresión. A partir de ese momento, la prueba se ejecuta con cada cambio, de modo que si el fallo vuelve a aparecer se detecta en segundos y no hay que volver a encontrarlo conduciendo.
+
+\begin{table}[H]
+	\centering
+	\caption{Validación de los requisitos no funcionales medibles.}
+	\label{tab:pruebas-rnf}
+	\small
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+	\toprule
+	\textbf{Req.} & \textbf{Cómo se mide} & \textbf{Criterio de aceptación} \\
+	\midrule
+		RNF1 & Intervalo de sondeo USB de la base & 1~ms \\
+		RNF2 & Del informe de fuerza a la orden al motor & Menos de 2~ms \\
+		RNF4 & De un cambio de telemetría a los LEDs & Menos de 50~ms \\
+		RNF5 & De un ajuste en la aplicación a su efecto & Menos de 200~ms \\
+		RNF6, 34 & Imágenes por segundo del \textit{dash} en el aro & 30 o más \\
+		RNF7 & CPU de la aplicación con un simulador abierto & 10~\% o menos \\
+		RNF13 & Par tras cerrar el juego & 0 en 1~s tras 2~s sin informes \\
+		RNF21 & Sesión continua con el equipo completo & 3~h sin fallos \\
+		RNF38 & Acciones en el aro hasta un ajuste del menú & 3 o menos \\
+		RNF40 & Instalación y uso en Windows & Windows 10 y 11 de 64 bits \\
+		RNF41 & Sesión con cada simulador soportado & Telemetría correcta en los 18 \\
+	\bottomrule
+	\end{tabularx}
+\end{table}

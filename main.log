@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.18)  2 DEC 2026 12:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.18)  3 DEC 2026 19:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1902,11 +1902,11 @@ Package: glossary-tree 2026/04/21 v5.1 (NLCT)
 \glo@main@file=\write6
 \openout6 = `main.glo'.
 
-Package glossaries Info: Writing glossary file main.glo on input line 160.
+Package glossaries Info: Writing glossary file main.glo on input line 163.
 \glo@acronym@file=\write7
 \openout7 = `main.acn'.
 
-Package glossaries Info: Writing glossary file main.acn on input line 160.
+Package glossaries Info: Writing glossary file main.acn on input line 163.
 
 (C:\Users\Alejandro\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.s
 ty
@@ -2268,26 +2268,26 @@ LaTeX Font Info:    Font shape `T1/zpltlf/b/sc' will be
  [5
 
 ]
-LaTeX Info: Redefining \sptext on input line 184.
-LaTeX Info: Redefining \. on input line 184.
-LaTeX Info: Redefining \% on input line 184.
+LaTeX Info: Redefining \sptext on input line 186.
+LaTeX Info: Redefining \. on input line 186.
+LaTeX Info: Redefining \% on input line 186.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 184.
+(babel)             Reported on input line 186.
  [6]
-LaTeX Info: Redefining \sptext on input line 243.
-LaTeX Info: Redefining \. on input line 243.
-LaTeX Info: Redefining \% on input line 243.
+LaTeX Info: Redefining \sptext on input line 247.
+LaTeX Info: Redefining \. on input line 247.
+LaTeX Info: Redefining \% on input line 247.
  [7]
-LaTeX Info: Redefining \sptext on input line 382.
-LaTeX Info: Redefining \. on input line 382.
-LaTeX Info: Redefining \% on input line 382.
+LaTeX Info: Redefining \sptext on input line 385.
+LaTeX Info: Redefining \. on input line 385.
+LaTeX Info: Redefining \% on input line 385.
  [8])
 \tf@toc=\write9
 \openout9 = `main.toc'.
 
-LaTeX Info: Redefining \sptext on input line 32.
-LaTeX Info: Redefining \. on input line 32.
-LaTeX Info: Redefining \% on input line 32.
+LaTeX Info: Redefining \sptext on input line 34.
+LaTeX Info: Redefining \. on input line 34.
+LaTeX Info: Redefining \% on input line 34.
  [9] (main.lof
 LaTeX Info: Redefining \sptext on input line 1.
 LaTeX Info: Redefining \. on input line 1.
@@ -2306,9 +2306,9 @@ LaTeX Info: Redefining \% on input line 75.
 \tf@lof=\write10
 \openout10 = `main.lof'.
 
-LaTeX Info: Redefining \sptext on input line 33.
-LaTeX Info: Redefining \. on input line 33.
-LaTeX Info: Redefining \% on input line 33.
+LaTeX Info: Redefining \sptext on input line 35.
+LaTeX Info: Redefining \. on input line 35.
+LaTeX Info: Redefining \% on input line 35.
  [12] (main.lot
 LaTeX Info: Redefining \sptext on input line 1.
 LaTeX Info: Redefining \. on input line 1.
@@ -2430,7 +2430,7 @@ LaTeX Info: Redefining \sptext on input line 31.
 LaTeX Info: Redefining \. on input line 31.
 LaTeX Info: Redefining \% on input line 31.
  [2]
-<img/renders/conjunto-perspectiva.jpg, id=1650, 1424.32124pt x 983.675pt>
+<img/renders/conjunto-perspectiva.jpg, id=1651, 1424.32124pt x 983.675pt>
 File: img/renders/conjunto-perspectiva.jpg Graphic file (type jpg)
 <use img/renders/conjunto-perspectiva.jpg>
 Package pdftex.def Info: img/renders/conjunto-perspectiva.jpg  used on input li
@@ -2438,7 +2438,7 @@ ne 37.
 (pdftex.def)             Requested size: 214.22577pt x 147.95013pt.
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 37.
-<img/renders/ped-perspectiva.jpg, id=1651, 1177.39874pt x 856.19875pt>
+<img/renders/ped-perspectiva.jpg, id=1652, 1177.39874pt x 856.19875pt>
 File: img/renders/ped-perspectiva.jpg Graphic file (type jpg)
 <use img/renders/ped-perspectiva.jpg>
 Package pdftex.def Info: img/renders/ped-perspectiva.jpg  used on input line 38
@@ -2452,9 +2452,9 @@ LaTeX Info: Redefining \% on input line 48.
 LaTeX Font Info:    Font shape `T1/zpltlf/b/it' will be
 (Font)              scaled to size 12.0pt on input line 55.
 )
-LaTeX Info: Redefining \sptext on input line 42.
-LaTeX Info: Redefining \. on input line 42.
-LaTeX Info: Redefining \% on input line 42.
+LaTeX Info: Redefining \sptext on input line 45.
+LaTeX Info: Redefining \. on input line 45.
+LaTeX Info: Redefining \% on input line 45.
  [4]
 \openout2 = `capitulos/02_contexto_propuesta.aux'.
 
@@ -2466,9 +2466,9 @@ Cap\'{\i }tulo 2.
 
 
 ]
-LaTeX Info: Redefining \sptext on input line 21.
-LaTeX Info: Redefining \. on input line 21.
-LaTeX Info: Redefining \% on input line 21.
+LaTeX Info: Redefining \sptext on input line 18.
+LaTeX Info: Redefining \. on input line 18.
+LaTeX Info: Redefining \% on input line 18.
  [6]
 LaTeX Font Info:    Font shape `OT1/minzpl/m/n' will be
 (Font)              scaled to size 10.0pt on input line 33.
@@ -2484,80 +2484,80 @@ LaTeX Info: Redefining \sptext on input line 49.
 LaTeX Info: Redefining \. on input line 49.
 LaTeX Info: Redefining \% on input line 49.
  [7]
-LaTeX Info: Redefining \sptext on input line 62.
-LaTeX Info: Redefining \. on input line 62.
-LaTeX Info: Redefining \% on input line 62.
+LaTeX Info: Redefining \sptext on input line 59.
+LaTeX Info: Redefining \. on input line 59.
+LaTeX Info: Redefining \% on input line 59.
  [8]
-LaTeX Info: Redefining \sptext on input line 78.
-LaTeX Info: Redefining \. on input line 78.
-LaTeX Info: Redefining \% on input line 78.
+LaTeX Info: Redefining \sptext on input line 75.
+LaTeX Info: Redefining \. on input line 75.
+LaTeX Info: Redefining \% on input line 75.
  [9]
-LaTeX Info: Redefining \sptext on input line 89.
-LaTeX Info: Redefining \. on input line 89.
-LaTeX Info: Redefining \% on input line 89.
+LaTeX Info: Redefining \sptext on input line 86.
+LaTeX Info: Redefining \. on input line 86.
+LaTeX Info: Redefining \% on input line 86.
  [10]
-LaTeX Info: Redefining \sptext on input line 98.
-LaTeX Info: Redefining \. on input line 98.
-LaTeX Info: Redefining \% on input line 98.
+LaTeX Info: Redefining \sptext on input line 94.
+LaTeX Info: Redefining \. on input line 94.
+LaTeX Info: Redefining \% on input line 94.
  [11]
-LaTeX Info: Redefining \sptext on input line 109.
-LaTeX Info: Redefining \. on input line 109.
-LaTeX Info: Redefining \% on input line 109.
+LaTeX Info: Redefining \sptext on input line 104.
+LaTeX Info: Redefining \. on input line 104.
+LaTeX Info: Redefining \% on input line 104.
  [12]
-<img/DAFO.png, id=1741, 931.48pt x 690.58pt>
+LaTeX Info: Redefining \sptext on input line 119.
+LaTeX Info: Redefining \. on input line 119.
+LaTeX Info: Redefining \% on input line 119.
+ [13]
+<img/DAFO.png, id=1747, 931.48pt x 690.58pt>
 File: img/DAFO.png Graphic file (type png)
 <use img/DAFO.png>
 Package pdftex.def Info: img/DAFO.png  used on input line 122.
 (pdftex.def)             Requested size: 441.01773pt x 326.95409pt.
-LaTeX Info: Redefining \sptext on input line 126.
-LaTeX Info: Redefining \. on input line 126.
-LaTeX Info: Redefining \% on input line 126.
- [13]
-LaTeX Info: Redefining \sptext on input line 132.
-LaTeX Info: Redefining \. on input line 132.
-LaTeX Info: Redefining \% on input line 132.
+LaTeX Info: Redefining \sptext on input line 130.
+LaTeX Info: Redefining \. on input line 130.
+LaTeX Info: Redefining \% on input line 130.
  [14 <./img/DAFO.png (PNG copy)>]
-LaTeX Info: Redefining \sptext on input line 141.
-LaTeX Info: Redefining \. on input line 141.
-LaTeX Info: Redefining \% on input line 141.
+LaTeX Info: Redefining \sptext on input line 138.
+LaTeX Info: Redefining \. on input line 138.
+LaTeX Info: Redefining \% on input line 138.
 
 [15]
-LaTeX Info: Redefining \sptext on input line 165.
-LaTeX Info: Redefining \. on input line 165.
-LaTeX Info: Redefining \% on input line 165.
+LaTeX Info: Redefining \sptext on input line 162.
+LaTeX Info: Redefining \. on input line 162.
+LaTeX Info: Redefining \% on input line 162.
  [16]
 <img/Lean-Canvas.png, id=1775, 993.7125pt x 592.2125pt>
 File: img/Lean-Canvas.png Graphic file (type png)
 <use img/Lean-Canvas.png>
-Package pdftex.def Info: img/Lean-Canvas.png  used on input line 165.
+Package pdftex.def Info: img/Lean-Canvas.png  used on input line 162.
 (pdftex.def)             Requested size: 632.50154pt x 376.94536pt.
  [17
 
  <./img/Lean-Canvas.png (PNG copy)>]
-LaTeX Info: Redefining \sptext on input line 173.
-LaTeX Info: Redefining \. on input line 173.
-LaTeX Info: Redefining \% on input line 173.
+LaTeX Info: Redefining \sptext on input line 170.
+LaTeX Info: Redefining \. on input line 170.
+LaTeX Info: Redefining \% on input line 170.
  [18
 
 ]
-LaTeX Font Info:    Faking \texteuro for font family zpltlf
-(Font)              in TS1 encoding on input line 206.
-LaTeX Font Info:    Faking \texteuro for font family zpltlf
-(Font)              in TS1 encoding on input line 206.
-LaTeX Font Info:    Faking \texteuro for font family zpltlf
-(Font)              in TS1 encoding on input line 206.
-LaTeX Info: Redefining \sptext on input line 238.
-LaTeX Info: Redefining \. on input line 238.
-LaTeX Info: Redefining \% on input line 238.
+LaTeX Info: Redefining \sptext on input line 182.
+LaTeX Info: Redefining \. on input line 182.
+LaTeX Info: Redefining \% on input line 182.
  [19]
-LaTeX Info: Redefining \sptext on input line 241.
-LaTeX Info: Redefining \. on input line 241.
-LaTeX Info: Redefining \% on input line 241.
+LaTeX Font Info:    Faking \texteuro for font family zpltlf
+(Font)              in TS1 encoding on input line 206.
+LaTeX Font Info:    Faking \texteuro for font family zpltlf
+(Font)              in TS1 encoding on input line 206.
+LaTeX Font Info:    Faking \texteuro for font family zpltlf
+(Font)              in TS1 encoding on input line 206.
+LaTeX Info: Redefining \sptext on input line 233.
+LaTeX Info: Redefining \. on input line 233.
+LaTeX Info: Redefining \% on input line 233.
  [20{C:/Users/Alejandro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/newpx/px-
 lms.enc}]
-LaTeX Info: Redefining \sptext on input line 247.
-LaTeX Info: Redefining \. on input line 247.
-LaTeX Info: Redefining \% on input line 247.
+LaTeX Info: Redefining \sptext on input line 244.
+LaTeX Info: Redefining \. on input line 244.
+LaTeX Info: Redefining \% on input line 244.
  [21]
 LaTeX Info: Redefining \sptext on input line 286.
 LaTeX Info: Redefining \. on input line 286.
@@ -2571,15 +2571,19 @@ LaTeX Font Info:    Font shape `T1/zpltlf/b/n' will be
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 299.
 )
-LaTeX Info: Redefining \sptext on input line 43.
-LaTeX Info: Redefining \. on input line 43.
-LaTeX Info: Redefining \% on input line 43.
+LaTeX Info: Redefining \sptext on input line 46.
+LaTeX Info: Redefining \. on input line 46.
+LaTeX Info: Redefining \% on input line 46.
  [23]
+LaTeX Info: Redefining \sptext on input line 46.
+LaTeX Info: Redefining \. on input line 46.
+LaTeX Info: Redefining \% on input line 46.
+ [24]
 \openout2 = `capitulos/03_objetivos.aux'.
 
  (capitulos/03_objetivos.tex
 Cap\'{\i }tulo 3.
-[24
+[25
 
 
 
@@ -2588,19 +2592,19 @@ Cap\'{\i }tulo 3.
 LaTeX Info: Redefining \sptext on input line 119.
 LaTeX Info: Redefining \. on input line 119.
 LaTeX Info: Redefining \% on input line 119.
- [25]
+ [26]
 LaTeX Info: Redefining \sptext on input line 153.
 LaTeX Info: Redefining \. on input line 153.
 LaTeX Info: Redefining \% on input line 153.
- [26]
+ [27]
 LaTeX Info: Redefining \sptext on input line 188.
 LaTeX Info: Redefining \. on input line 188.
 LaTeX Info: Redefining \% on input line 188.
- [27]
-LaTeX Info: Redefining \sptext on input line 200.
-LaTeX Info: Redefining \. on input line 200.
-LaTeX Info: Redefining \% on input line 200.
  [28]
+LaTeX Info: Redefining \sptext on input line 199.
+LaTeX Info: Redefining \. on input line 199.
+LaTeX Info: Redefining \% on input line 199.
+ [29]
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 203.
 
@@ -2608,293 +2612,300 @@ ignored error: Infinite glue shrinkage found in box being split
 LaTeX Info: Redefining \sptext on input line 244.
 LaTeX Info: Redefining \. on input line 244.
 LaTeX Info: Redefining \% on input line 244.
- [29])
-LaTeX Info: Redefining \sptext on input line 44.
-LaTeX Info: Redefining \. on input line 44.
-LaTeX Info: Redefining \% on input line 44.
- [30]
+ [30])
+LaTeX Info: Redefining \sptext on input line 47.
+LaTeX Info: Redefining \. on input line 47.
+LaTeX Info: Redefining \% on input line 47.
+ [31]
 \openout2 = `capitulos/04_estado_arte.aux'.
 
 
 (capitulos/04_estado_arte.tex
 Cap\'{\i }tulo 4.
-[31
+[32
 
 
 
 
 ]
-LaTeX Info: Redefining \sptext on input line 30.
-LaTeX Info: Redefining \. on input line 30.
-LaTeX Info: Redefining \% on input line 30.
- [32]
-LaTeX Info: Redefining \sptext on input line 41.
-LaTeX Info: Redefining \. on input line 41.
-LaTeX Info: Redefining \% on input line 41.
- [33] (capitulos/figures/iracing_members.tex
+LaTeX Info: Redefining \sptext on input line 28.
+LaTeX Info: Redefining \. on input line 28.
+LaTeX Info: Redefining \% on input line 28.
+ [33]
+LaTeX Info: Redefining \sptext on input line 40.
+LaTeX Info: Redefining \. on input line 40.
+LaTeX Info: Redefining \% on input line 40.
+ [34] (capitulos/figures/iracing_members.tex
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 (Font)              scaled to size 9.0pt on input line 31.
 )
 LaTeX Info: Redefining \sptext on input line 54.
 LaTeX Info: Redefining \. on input line 54.
 LaTeX Info: Redefining \% on input line 54.
- [34{C:/Users/Alejandro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/newtx/ntx
+ [35{C:/Users/Alejandro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/newtx/ntx
 -ot1-tlf.enc}]
-LaTeX Info: Redefining \sptext on input line 65.
-LaTeX Info: Redefining \. on input line 65.
-LaTeX Info: Redefining \% on input line 65.
- [35]
-LaTeX Info: Redefining \sptext on input line 83.
-LaTeX Info: Redefining \. on input line 83.
-LaTeX Info: Redefining \% on input line 83.
+LaTeX Info: Redefining \sptext on input line 64.
+LaTeX Info: Redefining \. on input line 64.
+LaTeX Info: Redefining \% on input line 64.
+ [36]
+LaTeX Info: Redefining \sptext on input line 74.
+LaTeX Info: Redefining \. on input line 74.
+LaTeX Info: Redefining \% on input line 74.
 
-[36]
-LaTeX Info: Redefining \sptext on input line 99.
-LaTeX Info: Redefining \. on input line 99.
-LaTeX Info: Redefining \% on input line 99.
- [37]
-LaTeX Info: Redefining \sptext on input line 113.
-LaTeX Info: Redefining \. on input line 113.
-LaTeX Info: Redefining \% on input line 113.
+[37]
+LaTeX Info: Redefining \sptext on input line 91.
+LaTeX Info: Redefining \. on input line 91.
+LaTeX Info: Redefining \% on input line 91.
  [38]
-LaTeX Info: Redefining \sptext on input line 134.
-LaTeX Info: Redefining \. on input line 134.
-LaTeX Info: Redefining \% on input line 134.
- [39] (capitulos/figures/f1_esports_audience.tex
+LaTeX Info: Redefining \sptext on input line 112.
+LaTeX Info: Redefining \. on input line 112.
+LaTeX Info: Redefining \% on input line 112.
+ [39]
+LaTeX Info: Redefining \sptext on input line 127.
+LaTeX Info: Redefining \. on input line 127.
+LaTeX Info: Redefining \% on input line 127.
+ [40] (capitulos/figures/f1_esports_audience.tex
 LaTeX Font Info:    Font shape `OT1/minzpl/m/n' will be
 (Font)              scaled to size 9.0pt on input line 24.
 )
 LaTeX Info: Redefining \sptext on input line 146.
 LaTeX Info: Redefining \. on input line 146.
 LaTeX Info: Redefining \% on input line 146.
- [40]
-LaTeX Info: Redefining \sptext on input line 164.
-LaTeX Info: Redefining \. on input line 164.
-LaTeX Info: Redefining \% on input line 164.
  [41]
-LaTeX Info: Redefining \sptext on input line 178.
-LaTeX Info: Redefining \. on input line 178.
-LaTeX Info: Redefining \% on input line 178.
+LaTeX Info: Redefining \sptext on input line 156.
+LaTeX Info: Redefining \. on input line 156.
+LaTeX Info: Redefining \% on input line 156.
+ [42]
+LaTeX Info: Redefining \sptext on input line 172.
+LaTeX Info: Redefining \. on input line 172.
+LaTeX Info: Redefining \% on input line 172.
 
-[42] (capitulos/figures/communication_diagram.tex
+[43] (capitulos/figures/communication_diagram.tex
 LaTeX Font Info:    Font shape `T1/zpltlf/b/it' will be
 (Font)              scaled to size 10.0pt on input line 22.
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 (Font)              scaled to size 8.0pt on input line 34.
 )
-LaTeX Info: Redefining \sptext on input line 181.
-LaTeX Info: Redefining \. on input line 181.
-LaTeX Info: Redefining \% on input line 181.
- [43]
+LaTeX Info: Redefining \sptext on input line 185.
+LaTeX Info: Redefining \. on input line 185.
+LaTeX Info: Redefining \% on input line 185.
+ [44]
 LaTeX Font Info:    Font shape `T1/zpltlf/b/n' will be
-(Font)              scaled to size 10.95pt on input line 189.
-<img/EA-angulo-deriva-neumatico.png, id=2054, 322.20375pt x 265.59225pt>
+(Font)              scaled to size 10.95pt on input line 188.
+LaTeX Info: Redefining \sptext on input line 190.
+LaTeX Info: Redefining \. on input line 190.
+LaTeX Info: Redefining \% on input line 190.
+ [45]
+<img/EA-angulo-deriva-neumatico.png, id=2065, 322.20375pt x 265.59225pt>
 File: img/EA-angulo-deriva-neumatico.png Graphic file (type png)
 <use img/EA-angulo-deriva-neumatico.png>
 Package pdftex.def Info: img/EA-angulo-deriva-neumatico.png  used on input line
- 196.
+ 195.
 (pdftex.def)             Requested size: 132.30666pt x 109.06372pt.
 LaTeX Font Info:    Font shape `OT1/minzpl/m/n' will be
-(Font)              scaled to size 10.95pt on input line 197.
+(Font)              scaled to size 10.95pt on input line 196.
 LaTeX Font Info:    Font shape `OT1/minzpl/m/n' will be
-(Font)              scaled to size 8.0pt on input line 197.
+(Font)              scaled to size 8.0pt on input line 196.
 LaTeX Font Info:    Font shape `OT1/minzpl/m/n' will be
-(Font)              scaled to size 6.1pt on input line 197.
-<img/EA-formula-magica-neumatico.png, id=2057, 634.16925pt x 466.74374pt>
+(Font)              scaled to size 6.1pt on input line 196.
+<img/EA-formula-magica-neumatico.png, id=2068, 634.16925pt x 466.74374pt>
 File: img/EA-formula-magica-neumatico.png Graphic file (type png)
 <use img/EA-formula-magica-neumatico.png>
 Package pdftex.def Info: img/EA-formula-magica-neumatico.png  used on input lin
-e 203.
+e 202.
 (pdftex.def)             Requested size: 220.50887pt x 162.29446pt.
-LaTeX Info: Redefining \sptext on input line 208.
-LaTeX Info: Redefining \. on input line 208.
-LaTeX Info: Redefining \% on input line 208.
- [44
-
-]
-<img/EA-rpmHisto.png, id=2070, 841.9455pt x 393.26926pt>
-File: img/EA-rpmHisto.png Graphic file (type png)
-<use img/EA-rpmHisto.png>
-Package pdftex.def Info: img/EA-rpmHisto.png  used on input line 223.
-(pdftex.def)             Requested size: 210.80507pt x 98.46109pt.
-<img/EA-suspensionHisto.png, id=2071, 846.16125pt x 376.40625pt>
-File: img/EA-suspensionHisto.png Graphic file (type png)
-<use img/EA-suspensionHisto.png>
-Package pdftex.def Info: img/EA-suspensionHisto.png  used on input line 230.
-(pdftex.def)             Requested size: 221.39041pt x 98.48361pt.
-LaTeX Info: Redefining \sptext on input line 237.
-LaTeX Info: Redefining \. on input line 237.
-LaTeX Info: Redefining \% on input line 237.
- [45 <./img/EA-angulo-deriva-neumatico.png> <./img/EA-formula-magica-neumatico.
+LaTeX Info: Redefining \sptext on input line 213.
+LaTeX Info: Redefining \. on input line 213.
+LaTeX Info: Redefining \% on input line 213.
+ [46 <./img/EA-angulo-deriva-neumatico.png> <./img/EA-formula-magica-neumatico.
 png>]
-LaTeX Info: Redefining \sptext on input line 245.
-LaTeX Info: Redefining \. on input line 245.
-LaTeX Info: Redefining \% on input line 245.
- [46 <./img/EA-rpmHisto.png> <./img/EA-suspensionHisto.png>]
-LaTeX Info: Redefining \sptext on input line 260.
-LaTeX Info: Redefining \. on input line 260.
-LaTeX Info: Redefining \% on input line 260.
- [47]
-LaTeX Info: Redefining \sptext on input line 274.
-LaTeX Info: Redefining \. on input line 274.
-LaTeX Info: Redefining \% on input line 274.
- [48]
-LaTeX Font Info:    Font shape `T1/zpltlf/b/it' will be
-(Font)              scaled to size 10.95pt on input line 280.
-LaTeX Font Info:    Font shape `T1/zpltlf/m/it' will be
-(Font)              scaled to size 10.95pt on input line 287.
-LaTeX Info: Redefining \sptext on input line 308.
-LaTeX Info: Redefining \. on input line 308.
-LaTeX Info: Redefining \% on input line 308.
+<img/EA-motec-vuelta.png, id=2082, 1371.1225pt x 748.7975pt>
+File: img/EA-motec-vuelta.png Graphic file (type png)
+<use img/EA-motec-vuelta.png>
+Package pdftex.def Info: img/EA-motec-vuelta.png  used on input line 219.
+(pdftex.def)             Requested size: 352.81552pt x 192.67183pt.
+<img/EA-motec-comparativa.png, id=2085, 1027.84pt x 562.1pt>
+File: img/EA-motec-comparativa.png Graphic file (type png)
+<use img/EA-motec-comparativa.png>
+Package pdftex.def Info: img/EA-motec-comparativa.png  used on input line 226.
+(pdftex.def)             Requested size: 343.99329pt x 188.11812pt.
+LaTeX Info: Redefining \sptext on input line 233.
+LaTeX Info: Redefining \. on input line 233.
+LaTeX Info: Redefining \% on input line 233.
+ [47 <./img/EA-motec-vuelta.png (PNG copy)> <./img/EA-motec-comparativa.png (PN
+G copy)>]
+LaTeX Info: Redefining \sptext on input line 244.
+LaTeX Info: Redefining \. on input line 244.
+LaTeX Info: Redefining \% on input line 244.
+
+[48]
+LaTeX Info: Redefining \sptext on input line 255.
+LaTeX Info: Redefining \. on input line 255.
+LaTeX Info: Redefining \% on input line 255.
  [49]
-<img/EA-motorDC.png, id=2146, 236.082pt x 153.57375pt>
+LaTeX Info: Redefining \sptext on input line 269.
+LaTeX Info: Redefining \. on input line 269.
+LaTeX Info: Redefining \% on input line 269.
+ [50]
+LaTeX Font Info:    Font shape `T1/zpltlf/b/it' will be
+(Font)              scaled to size 10.95pt on input line 273.
+LaTeX Font Info:    Font shape `T1/zpltlf/m/it' will be
+(Font)              scaled to size 10.95pt on input line 280.
+LaTeX Info: Redefining \sptext on input line 301.
+LaTeX Info: Redefining \. on input line 301.
+LaTeX Info: Redefining \% on input line 301.
+ [51]
+<img/EA-motorDC.png, id=2158, 236.082pt x 153.57375pt>
 File: img/EA-motorDC.png Graphic file (type png)
 <use img/EA-motorDC.png>
-Package pdftex.def Info: img/EA-motorDC.png  used on input line 317.
+Package pdftex.def Info: img/EA-motorDC.png  used on input line 310.
 (pdftex.def)             Requested size: 141.12889pt x 91.80516pt.
-<img/EA-motorBLDC.png, id=2148, 643.40375pt x 390.45876pt>
+<img/EA-motorBLDC.png, id=2160, 643.40375pt x 390.45876pt>
 File: img/EA-motorBLDC.png Graphic file (type png)
 <use img/EA-motorBLDC.png>
-Package pdftex.def Info: img/EA-motorBLDC.png  used on input line 324.
+Package pdftex.def Info: img/EA-motorBLDC.png  used on input line 317.
 (pdftex.def)             Requested size: 141.12889pt x 85.64499pt.
-<img/EA-motorPMSM.png, id=2150, 257.16075pt x 188.50426pt>
+<img/EA-motorPMSM.png, id=2162, 257.16075pt x 188.50426pt>
 File: img/EA-motorPMSM.png Graphic file (type png)
 <use img/EA-motorPMSM.png>
-Package pdftex.def Info: img/EA-motorPMSM.png  used on input line 331.
+Package pdftex.def Info: img/EA-motorPMSM.png  used on input line 324.
 (pdftex.def)             Requested size: 141.12889pt x 103.45042pt.
-LaTeX Info: Redefining \sptext on input line 340.
-LaTeX Info: Redefining \. on input line 340.
-LaTeX Info: Redefining \% on input line 340.
- [50]
-LaTeX Info: Redefining \sptext on input line 353.
-LaTeX Info: Redefining \. on input line 353.
-LaTeX Info: Redefining \% on input line 353.
- [51 <./img/EA-motorDC.png> <./img/EA-motorBLDC.png> <./img/EA-motorPMSM.png>]
-LaTeX Info: Redefining \sptext on input line 371.
-LaTeX Info: Redefining \. on input line 371.
-LaTeX Info: Redefining \% on input line 371.
- [52]
-LaTeX Info: Redefining \sptext on input line 385.
-LaTeX Info: Redefining \. on input line 385.
-LaTeX Info: Redefining \% on input line 385.
+LaTeX Info: Redefining \sptext on input line 333.
+LaTeX Info: Redefining \. on input line 333.
+LaTeX Info: Redefining \% on input line 333.
+ [52 <./img/EA-motorDC.png> <./img/EA-motorBLDC.png> <./img/EA-motorPMSM.png>]
+LaTeX Info: Redefining \sptext on input line 348.
+LaTeX Info: Redefining \. on input line 348.
+LaTeX Info: Redefining \% on input line 348.
  [53]
-LaTeX Info: Redefining \sptext on input line 404.
-LaTeX Info: Redefining \. on input line 404.
-LaTeX Info: Redefining \% on input line 404.
-
-[54]
-<img/EA-celulaCarga.png, id=2215, 516.12825pt x 251.7405pt>
+LaTeX Info: Redefining \sptext on input line 365.
+LaTeX Info: Redefining \. on input line 365.
+LaTeX Info: Redefining \% on input line 365.
+ [54]
+LaTeX Info: Redefining \sptext on input line 378.
+LaTeX Info: Redefining \. on input line 378.
+LaTeX Info: Redefining \% on input line 378.
+ [55]
+<img/EA-celulaCarga.png, id=2216, 516.12825pt x 251.7405pt>
 File: img/EA-celulaCarga.png Graphic file (type png)
 <use img/EA-celulaCarga.png>
-Package pdftex.def Info: img/EA-celulaCarga.png  used on input line 411.
+Package pdftex.def Info: img/EA-celulaCarga.png  used on input line 404.
 (pdftex.def)             Requested size: 282.25107pt x 137.6664pt.
-LaTeX Info: Redefining \sptext on input line 432.
-LaTeX Info: Redefining \. on input line 432.
-LaTeX Info: Redefining \% on input line 432.
- [55 <./img/EA-celulaCarga.png>]
-LaTeX Info: Redefining \sptext on input line 448.
-LaTeX Info: Redefining \. on input line 448.
-LaTeX Info: Redefining \% on input line 448.
+LaTeX Info: Redefining \sptext on input line 408.
+LaTeX Info: Redefining \. on input line 408.
+LaTeX Info: Redefining \% on input line 408.
  [56]
-LaTeX Info: Redefining \sptext on input line 458.
-LaTeX Info: Redefining \. on input line 458.
-LaTeX Info: Redefining \% on input line 458.
- [57]
-LaTeX Info: Redefining \sptext on input line 472.
-LaTeX Info: Redefining \. on input line 472.
-LaTeX Info: Redefining \% on input line 472.
+LaTeX Info: Redefining \sptext on input line 425.
+LaTeX Info: Redefining \. on input line 425.
+LaTeX Info: Redefining \% on input line 425.
+ [57 <./img/EA-celulaCarga.png>]
+LaTeX Info: Redefining \sptext on input line 441.
+LaTeX Info: Redefining \. on input line 441.
+LaTeX Info: Redefining \% on input line 441.
  [58]
-LaTeX Info: Redefining \sptext on input line 481.
-LaTeX Info: Redefining \. on input line 481.
-LaTeX Info: Redefining \% on input line 481.
- [59]
-LaTeX Info: Redefining \sptext on input line 493.
-LaTeX Info: Redefining \. on input line 493.
-LaTeX Info: Redefining \% on input line 493.
+LaTeX Info: Redefining \sptext on input line 450.
+LaTeX Info: Redefining \. on input line 450.
+LaTeX Info: Redefining \% on input line 450.
+
+[59]
+LaTeX Info: Redefining \sptext on input line 459.
+LaTeX Info: Redefining \. on input line 459.
+LaTeX Info: Redefining \% on input line 459.
  [60]
-(capitulos/figures/market_estimates.tex
+LaTeX Info: Redefining \sptext on input line 471.
+LaTeX Info: Redefining \. on input line 471.
+LaTeX Info: Redefining \% on input line 471.
+ [61]
+LaTeX Info: Redefining \sptext on input line 483.
+LaTeX Info: Redefining \. on input line 483.
+LaTeX Info: Redefining \% on input line 483.
+ [62]
+LaTeX Info: Redefining \sptext on input line 500.
+LaTeX Info: Redefining \. on input line 500.
+LaTeX Info: Redefining \% on input line 500.
+ [63] (capitulos/figures/market_estimates.tex
 Package pgfplots info on input line 27: Using 'lua backend=false' for axis: x c
 oord trafo unsupported.
 )
+(capitulos/figures/fanatec_revenue.tex)
 LaTeX Info: Redefining \sptext on input line 513.
 LaTeX Info: Redefining \. on input line 513.
 LaTeX Info: Redefining \% on input line 513.
- [61]
-(capitulos/figures/fanatec_revenue.tex)
-LaTeX Info: Redefining \sptext on input line 520.
-LaTeX Info: Redefining \. on input line 520.
-LaTeX Info: Redefining \% on input line 520.
- [62]
+ [64]
+LaTeX Info: Redefining \sptext on input line 527.
+LaTeX Info: Redefining \. on input line 527.
+LaTeX Info: Redefining \% on input line 527.
+ [65]
 LaTeX Font Info:    Font shape `U/eurosym/b/n' in size <10.95> not available
-(Font)              Font shape `U/eurosym/bx/n' tried instead on input line 544
+(Font)              Font shape `U/eurosym/bx/n' tried instead on input line 537
 .
-LaTeX Info: Redefining \sptext on input line 553.
-LaTeX Info: Redefining \. on input line 553.
-LaTeX Info: Redefining \% on input line 553.
- [63]
 LaTeX Font Info:    Font shape `U/eurosym/b/n' in size <10> not available
-(Font)              Font shape `U/eurosym/bx/n' tried instead on input line 564
+(Font)              Font shape `U/eurosym/bx/n' tried instead on input line 557
 .
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
-(Font)              scaled to size 7.3pt on input line 592.
-LaTeX Info: Redefining \sptext on input line 602.
-LaTeX Info: Redefining \. on input line 602.
-LaTeX Info: Redefining \% on input line 602.
- [64]
-LaTeX Info: Redefining \sptext on input line 627.
-LaTeX Info: Redefining \. on input line 627.
-LaTeX Info: Redefining \% on input line 627.
- [65]
-LaTeX Info: Redefining \sptext on input line 700.
-LaTeX Info: Redefining \. on input line 700.
-LaTeX Info: Redefining \% on input line 700.
+(Font)              scaled to size 7.3pt on input line 585.
+LaTeX Info: Redefining \sptext on input line 589.
+LaTeX Info: Redefining \. on input line 589.
+LaTeX Info: Redefining \% on input line 589.
  [66]
-LaTeX Info: Redefining \sptext on input line 728.
-LaTeX Info: Redefining \. on input line 728.
-LaTeX Info: Redefining \% on input line 728.
+LaTeX Info: Redefining \sptext on input line 617.
+LaTeX Info: Redefining \. on input line 617.
+LaTeX Info: Redefining \% on input line 617.
  [67]
-LaTeX Info: Redefining \sptext on input line 774.
-LaTeX Info: Redefining \. on input line 774.
-LaTeX Info: Redefining \% on input line 774.
+LaTeX Info: Redefining \sptext on input line 647.
+LaTeX Info: Redefining \. on input line 647.
+LaTeX Info: Redefining \% on input line 647.
  [68]
-LaTeX Info: Redefining \sptext on input line 802.
-LaTeX Info: Redefining \. on input line 802.
-LaTeX Info: Redefining \% on input line 802.
+LaTeX Info: Redefining \sptext on input line 698.
+LaTeX Info: Redefining \. on input line 698.
+LaTeX Info: Redefining \% on input line 698.
+ [69]
+LaTeX Info: Redefining \sptext on input line 745.
+LaTeX Info: Redefining \. on input line 745.
+LaTeX Info: Redefining \% on input line 745.
+ [70]
+LaTeX Info: Redefining \sptext on input line 792.
+LaTeX Info: Redefining \. on input line 792.
+LaTeX Info: Redefining \% on input line 792.
 
-[69] (capitulos/figures/open_source_layers.tex
+[71] (capitulos/figures/open_source_layers.tex
 LaTeX Font Info:    Font shape `T1/zpltlf/b/n' will be
 (Font)              scaled to size 8.0pt on input line 30.
 )
+LaTeX Info: Redefining \sptext on input line 806.
+LaTeX Info: Redefining \. on input line 806.
+LaTeX Info: Redefining \% on input line 806.
+ [72]
 LaTeX Info: Redefining \sptext on input line 813.
 LaTeX Info: Redefining \. on input line 813.
 LaTeX Info: Redefining \% on input line 813.
- [70]
-LaTeX Info: Redefining \sptext on input line 827.
-LaTeX Info: Redefining \. on input line 827.
-LaTeX Info: Redefining \% on input line 827.
- [71]
+ [73]
+LaTeX Info: Redefining \sptext on input line 825.
+LaTeX Info: Redefining \. on input line 825.
+LaTeX Info: Redefining \% on input line 825.
+ [74]
+LaTeX Info: Redefining \sptext on input line 875.
+LaTeX Info: Redefining \. on input line 875.
+LaTeX Info: Redefining \% on input line 875.
+ [75]
 LaTeX Info: Redefining \sptext on input line 882.
 LaTeX Info: Redefining \. on input line 882.
 LaTeX Info: Redefining \% on input line 882.
- [72]
-LaTeX Info: Redefining \sptext on input line 886.
-LaTeX Info: Redefining \. on input line 886.
-LaTeX Info: Redefining \% on input line 886.
- [73]
-LaTeX Info: Redefining \sptext on input line 900.
-LaTeX Info: Redefining \. on input line 900.
-LaTeX Info: Redefining \% on input line 900.
- [74])
-LaTeX Info: Redefining \sptext on input line 45.
-LaTeX Info: Redefining \. on input line 45.
-LaTeX Info: Redefining \% on input line 45.
+ [76]
+LaTeX Info: Redefining \sptext on input line 899.
+LaTeX Info: Redefining \. on input line 899.
+LaTeX Info: Redefining \% on input line 899.
 
-[75]
+[77])
+LaTeX Info: Redefining \sptext on input line 48.
+LaTeX Info: Redefining \. on input line 48.
+LaTeX Info: Redefining \% on input line 48.
+ [78]
 \openout2 = `capitulos/05_metodologia.aux'.
 
  (capitulos/05_metodologia.tex
 Cap\'{\i }tulo 5.
-[76
+[79
 
 
 
@@ -2903,8 +2914,8 @@ Cap\'{\i }tulo 5.
 LaTeX Info: Redefining \sptext on input line 39.
 LaTeX Info: Redefining \. on input line 39.
 LaTeX Info: Redefining \% on input line 39.
- [77]
-<img/DSR.png, id=2527, 560.0925pt x 415.5525pt>
+ [80]
+<img/DSR.png, id=2543, 560.0925pt x 415.5525pt>
 File: img/DSR.png Graphic file (type png)
 <use img/DSR.png>
 Package pdftex.def Info: img/DSR.png  used on input line 43.
@@ -2912,262 +2923,262 @@ Package pdftex.def Info: img/DSR.png  used on input line 43.
 LaTeX Info: Redefining \sptext on input line 55.
 LaTeX Info: Redefining \. on input line 55.
 LaTeX Info: Redefining \% on input line 55.
- [78 <./img/DSR.png>]
+ [81 <./img/DSR.png>]
 LaTeX Info: Redefining \sptext on input line 71.
 LaTeX Info: Redefining \. on input line 71.
 LaTeX Info: Redefining \% on input line 71.
- [79]
-<img/Kanban.png, id=2548, 1112.958pt x 498.06075pt>
+ [82]
+<img/Kanban.png, id=2564, 1112.958pt x 498.06075pt>
 File: img/Kanban.png Graphic file (type png)
 <use img/Kanban.png>
 Package pdftex.def Info: img/Kanban.png  used on input line 76.
 (pdftex.def)             Requested size: 441.01773pt x 197.35881pt.
 )
-LaTeX Info: Redefining \sptext on input line 46.
-LaTeX Info: Redefining \. on input line 46.
-LaTeX Info: Redefining \% on input line 46.
- [80 <./img/Kanban.png>]
+LaTeX Info: Redefining \sptext on input line 49.
+LaTeX Info: Redefining \. on input line 49.
+LaTeX Info: Redefining \% on input line 49.
+ [83 <./img/Kanban.png>]
 \openout2 = `capitulos/06_planificacion.aux'.
 
 
 (capitulos/06_planificacion.tex
 Cap\'{\i }tulo 6.
-[81
+[84
 
 
 
 
-]
+] [85]
 LaTeX Info: Redefining \sptext on input line 55.
 LaTeX Info: Redefining \. on input line 55.
 LaTeX Info: Redefining \% on input line 55.
- [82]
-<img/gantt_github.png, id=2563, 1011.78pt x 578.16pt>
+ [86]
+<img/gantt_github.png, id=2584, 1011.78pt x 578.16pt>
 File: img/gantt_github.png Graphic file (type png)
 <use img/gantt_github.png>
 Package pdftex.def Info: img/gantt_github.png  used on input line 62.
 (pdftex.def)             Requested size: 617.41647pt x 352.80942pt.
- [83
+ [87
 
  <./img/gantt_github.png>])
 \openout2 = `capitulos/07_requisitos.aux'.
 
  (capitulos/07_requisitos.tex
 Cap\'{\i }tulo 7.
-[84
+[88
 
 
 
 
 
 ] (capitulos/figures/context_diagram.tex)
-LaTeX Info: Redefining \sptext on input line 30.
-LaTeX Info: Redefining \. on input line 30.
-LaTeX Info: Redefining \% on input line 30.
- [85]
-LaTeX Info: Redefining \sptext on input line 41.
-LaTeX Info: Redefining \. on input line 41.
-LaTeX Info: Redefining \% on input line 41.
- [86]
+LaTeX Info: Redefining \sptext on input line 26.
+LaTeX Info: Redefining \. on input line 26.
+LaTeX Info: Redefining \% on input line 26.
+ [89]
+LaTeX Info: Redefining \sptext on input line 35.
+LaTeX Info: Redefining \. on input line 35.
+LaTeX Info: Redefining \% on input line 35.
+ [90]
+LaTeX Info: Redefining \sptext on input line 66.
+LaTeX Info: Redefining \. on input line 66.
+LaTeX Info: Redefining \% on input line 66.
+ [91]
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 74.
-LaTeX Info: Redefining \sptext on input line 75.
-LaTeX Info: Redefining \. on input line 75.
-LaTeX Info: Redefining \% on input line 75.
- [87]
-LaTeX Info: Redefining \sptext on input line 90.
-LaTeX Info: Redefining \. on input line 90.
-LaTeX Info: Redefining \% on input line 90.
- [88]
-LaTeX Info: Redefining \sptext on input line 116.
-LaTeX Info: Redefining \. on input line 116.
-LaTeX Info: Redefining \% on input line 116.
- [89]
-LaTeX Info: Redefining \sptext on input line 160.
-LaTeX Info: Redefining \. on input line 160.
-LaTeX Info: Redefining \% on input line 160.
- [90]
-LaTeX Info: Redefining \sptext on input line 200.
-LaTeX Info: Redefining \. on input line 200.
-LaTeX Info: Redefining \% on input line 200.
-
-[91]
-LaTeX Info: Redefining \sptext on input line 240.
-LaTeX Info: Redefining \. on input line 240.
-LaTeX Info: Redefining \% on input line 240.
+LaTeX Info: Redefining \sptext on input line 76.
+LaTeX Info: Redefining \. on input line 76.
+LaTeX Info: Redefining \% on input line 76.
  [92]
-LaTeX Info: Redefining \sptext on input line 280.
-LaTeX Info: Redefining \. on input line 280.
-LaTeX Info: Redefining \% on input line 280.
+LaTeX Info: Redefining \sptext on input line 93.
+LaTeX Info: Redefining \. on input line 93.
+LaTeX Info: Redefining \% on input line 93.
  [93]
-LaTeX Info: Redefining \sptext on input line 320.
-LaTeX Info: Redefining \. on input line 320.
-LaTeX Info: Redefining \% on input line 320.
+LaTeX Info: Redefining \sptext on input line 139.
+LaTeX Info: Redefining \. on input line 139.
+LaTeX Info: Redefining \% on input line 139.
  [94]
-LaTeX Info: Redefining \sptext on input line 364.
-LaTeX Info: Redefining \. on input line 364.
-LaTeX Info: Redefining \% on input line 364.
- [95]
-LaTeX Info: Redefining \sptext on input line 404.
-LaTeX Info: Redefining \. on input line 404.
-LaTeX Info: Redefining \% on input line 404.
- [96]
-LaTeX Info: Redefining \sptext on input line 448.
-LaTeX Info: Redefining \. on input line 448.
-LaTeX Info: Redefining \% on input line 448.
- [97]
-LaTeX Info: Redefining \sptext on input line 488.
-LaTeX Info: Redefining \. on input line 488.
-LaTeX Info: Redefining \% on input line 488.
- [98]
-LaTeX Info: Redefining \sptext on input line 528.
-LaTeX Info: Redefining \. on input line 528.
-LaTeX Info: Redefining \% on input line 528.
- [99]
-LaTeX Info: Redefining \sptext on input line 572.
-LaTeX Info: Redefining \. on input line 572.
-LaTeX Info: Redefining \% on input line 572.
- [100]
-LaTeX Info: Redefining \sptext on input line 612.
-LaTeX Info: Redefining \. on input line 612.
-LaTeX Info: Redefining \% on input line 612.
- [101]
-LaTeX Info: Redefining \sptext on input line 652.
-LaTeX Info: Redefining \. on input line 652.
-LaTeX Info: Redefining \% on input line 652.
- [102]
-LaTeX Info: Redefining \sptext on input line 692.
-LaTeX Info: Redefining \. on input line 692.
-LaTeX Info: Redefining \% on input line 692.
- [103]
-LaTeX Info: Redefining \sptext on input line 736.
-LaTeX Info: Redefining \. on input line 736.
-LaTeX Info: Redefining \% on input line 736.
- [104]
-LaTeX Info: Redefining \sptext on input line 776.
-LaTeX Info: Redefining \. on input line 776.
-LaTeX Info: Redefining \% on input line 776.
+LaTeX Info: Redefining \sptext on input line 180.
+LaTeX Info: Redefining \. on input line 180.
+LaTeX Info: Redefining \% on input line 180.
 
-[105]
-LaTeX Info: Redefining \sptext on input line 816.
-LaTeX Info: Redefining \. on input line 816.
-LaTeX Info: Redefining \% on input line 816.
+[95]
+LaTeX Info: Redefining \sptext on input line 220.
+LaTeX Info: Redefining \. on input line 220.
+LaTeX Info: Redefining \% on input line 220.
+ [96]
+LaTeX Info: Redefining \sptext on input line 260.
+LaTeX Info: Redefining \. on input line 260.
+LaTeX Info: Redefining \% on input line 260.
+ [97]
+LaTeX Info: Redefining \sptext on input line 300.
+LaTeX Info: Redefining \. on input line 300.
+LaTeX Info: Redefining \% on input line 300.
+ [98]
+LaTeX Info: Redefining \sptext on input line 344.
+LaTeX Info: Redefining \. on input line 344.
+LaTeX Info: Redefining \% on input line 344.
+ [99]
+LaTeX Info: Redefining \sptext on input line 384.
+LaTeX Info: Redefining \. on input line 384.
+LaTeX Info: Redefining \% on input line 384.
+ [100]
+LaTeX Info: Redefining \sptext on input line 424.
+LaTeX Info: Redefining \. on input line 424.
+LaTeX Info: Redefining \% on input line 424.
+ [101]
+LaTeX Info: Redefining \sptext on input line 468.
+LaTeX Info: Redefining \. on input line 468.
+LaTeX Info: Redefining \% on input line 468.
+ [102]
+LaTeX Info: Redefining \sptext on input line 508.
+LaTeX Info: Redefining \. on input line 508.
+LaTeX Info: Redefining \% on input line 508.
+ [103]
+LaTeX Info: Redefining \sptext on input line 548.
+LaTeX Info: Redefining \. on input line 548.
+LaTeX Info: Redefining \% on input line 548.
+ [104]
+LaTeX Info: Redefining \sptext on input line 592.
+LaTeX Info: Redefining \. on input line 592.
+LaTeX Info: Redefining \% on input line 592.
+ [105]
+LaTeX Info: Redefining \sptext on input line 632.
+LaTeX Info: Redefining \. on input line 632.
+LaTeX Info: Redefining \% on input line 632.
  [106]
-LaTeX Info: Redefining \sptext on input line 856.
-LaTeX Info: Redefining \. on input line 856.
-LaTeX Info: Redefining \% on input line 856.
+LaTeX Info: Redefining \sptext on input line 672.
+LaTeX Info: Redefining \. on input line 672.
+LaTeX Info: Redefining \% on input line 672.
  [107]
-LaTeX Info: Redefining \sptext on input line 900.
-LaTeX Info: Redefining \. on input line 900.
-LaTeX Info: Redefining \% on input line 900.
- [108]
-LaTeX Info: Redefining \sptext on input line 940.
-LaTeX Info: Redefining \. on input line 940.
-LaTeX Info: Redefining \% on input line 940.
+LaTeX Info: Redefining \sptext on input line 716.
+LaTeX Info: Redefining \. on input line 716.
+LaTeX Info: Redefining \% on input line 716.
+
+[108]
+LaTeX Info: Redefining \sptext on input line 756.
+LaTeX Info: Redefining \. on input line 756.
+LaTeX Info: Redefining \% on input line 756.
  [109]
+LaTeX Info: Redefining \sptext on input line 796.
+LaTeX Info: Redefining \. on input line 796.
+LaTeX Info: Redefining \% on input line 796.
+ [110]
+LaTeX Info: Redefining \sptext on input line 836.
+LaTeX Info: Redefining \. on input line 836.
+LaTeX Info: Redefining \% on input line 836.
+ [111]
+LaTeX Info: Redefining \sptext on input line 876.
+LaTeX Info: Redefining \. on input line 876.
+LaTeX Info: Redefining \% on input line 876.
+ [112]
+LaTeX Info: Redefining \sptext on input line 920.
+LaTeX Info: Redefining \. on input line 920.
+LaTeX Info: Redefining \% on input line 920.
+ [113]
 LaTeX Info: Redefining \sptext on input line 980.
 LaTeX Info: Redefining \. on input line 980.
 LaTeX Info: Redefining \% on input line 980.
- [110]
+ [114]
 LaTeX Info: Redefining \sptext on input line 1024.
 LaTeX Info: Redefining \. on input line 1024.
 LaTeX Info: Redefining \% on input line 1024.
- [111]
+ [115]
 LaTeX Info: Redefining \sptext on input line 1064.
 LaTeX Info: Redefining \. on input line 1064.
 LaTeX Info: Redefining \% on input line 1064.
- [112]
+ [116]
 LaTeX Info: Redefining \sptext on input line 1124.
 LaTeX Info: Redefining \. on input line 1124.
 LaTeX Info: Redefining \% on input line 1124.
- [113]
+ [117]
 LaTeX Info: Redefining \sptext on input line 1164.
 LaTeX Info: Redefining \. on input line 1164.
 LaTeX Info: Redefining \% on input line 1164.
- [114]
+ [118]
 LaTeX Info: Redefining \sptext on input line 1208.
 LaTeX Info: Redefining \. on input line 1208.
 LaTeX Info: Redefining \% on input line 1208.
- [115]
+ [119]
 LaTeX Info: Redefining \sptext on input line 1248.
 LaTeX Info: Redefining \. on input line 1248.
 LaTeX Info: Redefining \% on input line 1248.
- [116]
+
+[120]
 LaTeX Info: Redefining \sptext on input line 1294.
 LaTeX Info: Redefining \. on input line 1294.
 LaTeX Info: Redefining \% on input line 1294.
-
-[117]
+ [121]
 LaTeX Info: Redefining \sptext on input line 1349.
 LaTeX Info: Redefining \. on input line 1349.
 LaTeX Info: Redefining \% on input line 1349.
- [118]
+ [122]
 LaTeX Info: Redefining \sptext on input line 1403.
 LaTeX Info: Redefining \. on input line 1403.
 LaTeX Info: Redefining \% on input line 1403.
- [119]
+ [123]
 LaTeX Info: Redefining \sptext on input line 1443.
 LaTeX Info: Redefining \. on input line 1443.
 LaTeX Info: Redefining \% on input line 1443.
- [120]
+ [124]
 LaTeX Info: Redefining \sptext on input line 1497.
 LaTeX Info: Redefining \. on input line 1497.
 LaTeX Info: Redefining \% on input line 1497.
- [121]
+ [125]
 LaTeX Info: Redefining \sptext on input line 1551.
 LaTeX Info: Redefining \. on input line 1551.
 LaTeX Info: Redefining \% on input line 1551.
- [122]
+ [126]
 LaTeX Info: Redefining \sptext on input line 1609.
 LaTeX Info: Redefining \. on input line 1609.
 LaTeX Info: Redefining \% on input line 1609.
- [123]
+ [127]
 LaTeX Info: Redefining \sptext on input line 1667.
 LaTeX Info: Redefining \. on input line 1667.
 LaTeX Info: Redefining \% on input line 1667.
- [124]
+ [128]
 LaTeX Info: Redefining \sptext on input line 1721.
 LaTeX Info: Redefining \. on input line 1721.
 LaTeX Info: Redefining \% on input line 1721.
- [125]
+ [129]
 LaTeX Info: Redefining \sptext on input line 1779.
 LaTeX Info: Redefining \. on input line 1779.
 LaTeX Info: Redefining \% on input line 1779.
- [126]
+ [130]
 LaTeX Info: Redefining \sptext on input line 1833.
 LaTeX Info: Redefining \. on input line 1833.
 LaTeX Info: Redefining \% on input line 1833.
- [127]
+ [131]
 LaTeX Info: Redefining \sptext on input line 1873.
 LaTeX Info: Redefining \. on input line 1873.
 LaTeX Info: Redefining \% on input line 1873.
- [128]
+
+[132]
 LaTeX Info: Redefining \sptext on input line 1927.
 LaTeX Info: Redefining \. on input line 1927.
 LaTeX Info: Redefining \% on input line 1927.
-
-[129]
+ [133]
 LaTeX Info: Redefining \sptext on input line 1981.
 LaTeX Info: Redefining \. on input line 1981.
 LaTeX Info: Redefining \% on input line 1981.
- [130]
+ [134]
 LaTeX Info: Redefining \sptext on input line 2039.
 LaTeX Info: Redefining \. on input line 2039.
 LaTeX Info: Redefining \% on input line 2039.
- [131]
+ [135]
 LaTeX Info: Redefining \sptext on input line 2093.
 LaTeX Info: Redefining \. on input line 2093.
 LaTeX Info: Redefining \% on input line 2093.
- [132]
+ [136]
 ignored error: Infinite glue shrinkage found in box being split
 LaTeX Info: Redefining \sptext on input line 2181.
 LaTeX Info: Redefining \. on input line 2181.
 LaTeX Info: Redefining \% on input line 2181.
- [133]
+ [137]
 LaTeX Info: Redefining \sptext on input line 2219.
 LaTeX Info: Redefining \. on input line 2219.
 LaTeX Info: Redefining \% on input line 2219.
- [134]
+ [138]
 (capitulos/figures/use_cases.tex
 LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 (Font)              scaled to size 6.0pt on input line 49.
@@ -3175,96 +3186,96 @@ LaTeX Font Info:    Font shape `T1/zpltlf/m/n' will be
 LaTeX Info: Redefining \sptext on input line 2275.
 LaTeX Info: Redefining \. on input line 2275.
 LaTeX Info: Redefining \% on input line 2275.
- [135]
+ [139]
 LaTeX Info: Redefining \sptext on input line 2275.
 LaTeX Info: Redefining \. on input line 2275.
 LaTeX Info: Redefining \% on input line 2275.
- [136]
+ [140]
 LaTeX Info: Redefining \sptext on input line 2278.
 LaTeX Info: Redefining \. on input line 2278.
 LaTeX Info: Redefining \% on input line 2278.
- [137]
+ [141]
 LaTeX Info: Redefining \sptext on input line 2316.
 LaTeX Info: Redefining \. on input line 2316.
 LaTeX Info: Redefining \% on input line 2316.
- [138
+ [142
 
 ]
 LaTeX Info: Redefining \sptext on input line 2350.
 LaTeX Info: Redefining \. on input line 2350.
 LaTeX Info: Redefining \% on input line 2350.
- [139
+ [143
 
 ]
 LaTeX Info: Redefining \sptext on input line 2386.
 LaTeX Info: Redefining \. on input line 2386.
 LaTeX Info: Redefining \% on input line 2386.
- [140
+ [144
 
 ]
 LaTeX Info: Redefining \sptext on input line 2423.
 LaTeX Info: Redefining \. on input line 2423.
 LaTeX Info: Redefining \% on input line 2423.
- [141
+ [145
 
 ]
 LaTeX Info: Redefining \sptext on input line 2457.
 LaTeX Info: Redefining \. on input line 2457.
 LaTeX Info: Redefining \% on input line 2457.
 
-[142
+[146
 
 ]
 LaTeX Info: Redefining \sptext on input line 2492.
 LaTeX Info: Redefining \. on input line 2492.
 LaTeX Info: Redefining \% on input line 2492.
- [143
+ [147
 
 ]
 LaTeX Info: Redefining \sptext on input line 2527.
 LaTeX Info: Redefining \. on input line 2527.
 LaTeX Info: Redefining \% on input line 2527.
- [144
+ [148
 
 ])
-LaTeX Info: Redefining \sptext on input line 48.
-LaTeX Info: Redefining \. on input line 48.
-LaTeX Info: Redefining \% on input line 48.
- [145
+LaTeX Info: Redefining \sptext on input line 51.
+LaTeX Info: Redefining \. on input line 51.
+LaTeX Info: Redefining \% on input line 51.
+ [149
 
 ]
 \openout2 = `capitulos/08_diseno.aux'.
 
  (capitulos/08_diseno.tex
 Cap\'{\i }tulo 8.
-[146
+[150
 
 
 
 
 ]
-<img/diagrama-bloques.png, id=2909, 3011.25pt x 2168.1pt>
+<img/diagrama-bloques.png, id=2930, 3011.25pt x 2168.1pt>
 File: img/diagrama-bloques.png Graphic file (type png)
 <use img/diagrama-bloques.png>
 Package pdftex.def Info: img/diagrama-bloques.png  used on input line 39.
 (pdftex.def)             Requested size: 370.45328pt x 271.80716pt.
-LaTeX Info: Redefining \sptext on input line 50.
-LaTeX Info: Redefining \. on input line 50.
-LaTeX Info: Redefining \% on input line 50.
- [147]
-LaTeX Info: Redefining \sptext on input line 84.
-LaTeX Info: Redefining \. on input line 84.
-LaTeX Info: Redefining \% on input line 84.
- [148 <./img/diagrama-bloques.png>]
-LaTeX Info: Redefining \sptext on input line 97.
-LaTeX Info: Redefining \. on input line 97.
-LaTeX Info: Redefining \% on input line 97.
- [149]
-LaTeX Info: Redefining \sptext on input line 110.
-LaTeX Info: Redefining \. on input line 110.
-LaTeX Info: Redefining \% on input line 110.
- [150]
-<img/aro-esquema.png, id=2943, 788.7066pt x 777.8661pt>
+LaTeX Info: Redefining \sptext on input line 49.
+LaTeX Info: Redefining \. on input line 49.
+LaTeX Info: Redefining \% on input line 49.
+ [151]
+LaTeX Info: Redefining \sptext on input line 59.
+LaTeX Info: Redefining \. on input line 59.
+LaTeX Info: Redefining \% on input line 59.
+ [152 <./img/diagrama-bloques.png>]
+LaTeX Info: Redefining \sptext on input line 95.
+LaTeX Info: Redefining \. on input line 95.
+LaTeX Info: Redefining \% on input line 95.
+ [153]
+LaTeX Info: Redefining \sptext on input line 107.
+LaTeX Info: Redefining \. on input line 107.
+LaTeX Info: Redefining \% on input line 107.
+ [154]
+<img/aro-esquema.png, id=2962, 788.7066pt x 777.8661pt>
 File: img/aro-esquema.png Graphic file (type png)
 <use img/aro-esquema.png>
 Package pdftex.def Info: img/aro-esquema.png  used on input line 133.
@@ -3272,8 +3283,8 @@ Package pdftex.def Info: img/aro-esquema.png  used on input line 133.
 LaTeX Info: Redefining \sptext on input line 137.
 LaTeX Info: Redefining \. on input line 137.
 LaTeX Info: Redefining \% on input line 137.
- [151]
-<img/VFA-plano.png, id=2950, 1194.98445pt x 844.8363pt>
+ [155]
+<img/VFA-plano.png, id=2971, 1194.98445pt x 844.8363pt>
 File: img/VFA-plano.png Graphic file (type png)
 <use img/VFA-plano.png>
 Package pdftex.def Info: img/VFA-plano.png  used on input line 143.
@@ -3281,34 +3292,34 @@ Package pdftex.def Info: img/VFA-plano.png  used on input line 143.
 LaTeX Info: Redefining \sptext on input line 146.
 LaTeX Info: Redefining \. on input line 146.
 LaTeX Info: Redefining \% on input line 146.
- [152 <./img/aro-esquema.png (PNG copy)>]
-<img/renders/aro-perspectiva.jpg, id=2956, 1606.0pt x 993.7125pt>
+ [156 <./img/aro-esquema.png (PNG copy)>]
+<img/renders/aro-perspectiva.jpg, id=2977, 1606.0pt x 993.7125pt>
 File: img/renders/aro-perspectiva.jpg Graphic file (type jpg)
 <use img/renders/aro-perspectiva.jpg>
 Package pdftex.def Info: img/renders/aro-perspectiva.jpg  used on input line 15
 0.
 (pdftex.def)             Requested size: 151.73839pt x 93.88812pt.
-<img/renders/aro-alzado.jpg, id=2957, 1606.0pt x 970.62625pt>
+<img/renders/aro-alzado.jpg, id=2978, 1606.0pt x 970.62625pt>
 File: img/renders/aro-alzado.jpg Graphic file (type jpg)
 <use img/renders/aro-alzado.jpg>
 Package pdftex.def Info: img/renders/aro-alzado.jpg  used on input line 151.
 (pdftex.def)             Requested size: 155.34071pt x 93.88403pt.
-<img/renders/aro-perfil.jpg, id=2958, 983.675pt x 1033.8625pt>
+<img/renders/aro-perfil.jpg, id=2979, 983.675pt x 1033.8625pt>
 File: img/renders/aro-perfil.jpg Graphic file (type jpg)
 <use img/renders/aro-perfil.jpg>
 Package pdftex.def Info: img/renders/aro-perfil.jpg  used on input line 152.
 (pdftex.def)             Requested size: 67.67851pt x 71.1315pt.
-<img/renders/aro-trasera.jpg, id=2959, 1606.0pt x 949.5475pt>
+<img/renders/aro-trasera.jpg, id=2980, 1606.0pt x 949.5475pt>
 File: img/renders/aro-trasera.jpg Graphic file (type jpg)
 <use img/renders/aro-trasera.jpg>
 Package pdftex.def Info: img/renders/aro-trasera.jpg  used on input line 153.
 (pdftex.def)             Requested size: 120.29776pt x 71.12605pt.
-<img/renders/aro-perillas.jpg, id=2960, 1606.0pt x 903.375pt>
+<img/renders/aro-perillas.jpg, id=2981, 1606.0pt x 903.375pt>
 File: img/renders/aro-perillas.jpg Graphic file (type jpg)
 <use img/renders/aro-perillas.jpg>
 Package pdftex.def Info: img/renders/aro-perillas.jpg  used on input line 154.
 (pdftex.def)             Requested size: 126.44865pt x 71.12737pt.
-<img/renders/aro-despiece.jpg, id=2961, 1606.0pt x 806.01125pt>
+<img/renders/aro-despiece.jpg, id=2982, 1606.0pt x 806.01125pt>
 File: img/renders/aro-despiece.jpg Graphic file (type jpg)
 <use img/renders/aro-despiece.jpg>
 Package pdftex.def Info: img/renders/aro-despiece.jpg  used on input line 155.
@@ -3316,79 +3327,79 @@ Package pdftex.def Info: img/renders/aro-despiece.jpg  used on input line 155.
 LaTeX Info: Redefining \sptext on input line 164.
 LaTeX Info: Redefining \. on input line 164.
 LaTeX Info: Redefining \% on input line 164.
- [153 <./img/VFA-plano.png> <./img/renders/aro-perspectiva.jpg> <./img/renders/
+ [157 <./img/VFA-plano.png> <./img/renders/aro-perspectiva.jpg> <./img/renders/
 aro-alzado.jpg> <./img/renders/aro-perfil.jpg> <./img/renders/aro-trasera.jpg> 
 <./img/renders/aro-perillas.jpg> <./img/renders/aro-despiece.jpg>]
-<img/pedalera-esquema.png, id=2969, 608.0316pt x 434.5836pt>
+<img/pedalera-esquema.png, id=2990, 608.0316pt x 434.5836pt>
 File: img/pedalera-esquema.png Graphic file (type png)
 <use img/pedalera-esquema.png>
 Package pdftex.def Info: img/pedalera-esquema.png  used on input line 188.
 (pdftex.def)             Requested size: 441.01773pt x 315.2275pt.
-LaTeX Info: Redefining \sptext on input line 192.
-LaTeX Info: Redefining \. on input line 192.
-LaTeX Info: Redefining \% on input line 192.
- [154]
-<img/PED-plano.png, id=2978, 2392.8597pt x 1690.03395pt>
+LaTeX Info: Redefining \sptext on input line 191.
+LaTeX Info: Redefining \. on input line 191.
+LaTeX Info: Redefining \% on input line 191.
+ [158]
+LaTeX Info: Redefining \sptext on input line 195.
+LaTeX Info: Redefining \. on input line 195.
+LaTeX Info: Redefining \% on input line 195.
+ [159 <./img/pedalera-esquema.png (PNG copy)>]
+<img/PED-plano.png, id=3004, 2392.8597pt x 1690.03395pt>
 File: img/PED-plano.png Graphic file (type png)
 <use img/PED-plano.png>
 Package pdftex.def Info: img/PED-plano.png  used on input line 198.
-(pdftex.def)             Requested size: 352.81552pt x 249.18759pt.
-LaTeX Info: Redefining \sptext on input line 202.
-LaTeX Info: Redefining \. on input line 202.
-LaTeX Info: Redefining \% on input line 202.
- [155 <./img/pedalera-esquema.png (PNG copy)>]
+(pdftex.def)             Requested size: 308.71106pt x 218.03592pt.
 File: img/renders/ped-perspectiva.jpg Graphic file (type jpg)
 <use img/renders/ped-perspectiva.jpg>
 Package pdftex.def Info: img/renders/ped-perspectiva.jpg  used on input line 20
 5.
-(pdftex.def)             Requested size: 129.10104pt x 93.88167pt.
-<img/renders/ped-trasera.jpg, id=2985, 1112.155pt x 893.3375pt>
+(pdftex.def)             Requested size: 105.63792pt x 76.8194pt.
+<img/renders/ped-trasera.jpg, id=3005, 1112.155pt x 893.3375pt>
 File: img/renders/ped-trasera.jpg Graphic file (type jpg)
 <use img/renders/ped-trasera.jpg>
 Package pdftex.def Info: img/renders/ped-trasera.jpg  used on input line 206.
-(pdftex.def)             Requested size: 116.89003pt x 93.8918pt.
-<img/renders/ped-alzado.jpg, id=2986, 1349.04pt x 983.675pt>
+(pdftex.def)             Requested size: 95.6265pt x 76.81189pt.
+<img/renders/ped-alzado.jpg, id=3006, 1349.04pt x 983.675pt>
 File: img/renders/ped-alzado.jpg Graphic file (type jpg)
 <use img/renders/ped-alzado.jpg>
 Package pdftex.def Info: img/renders/ped-alzado.jpg  used on input line 207.
-(pdftex.def)             Requested size: 120.95549pt x 88.19672pt.
-<img/renders/ped-perfil.jpg, id=2987, 1429.34pt x 987.69pt>
+(pdftex.def)             Requested size: 101.44122pt x 73.96756pt.
+<img/renders/ped-perfil.jpg, id=3007, 1429.34pt x 987.69pt>
 File: img/renders/ped-perfil.jpg Graphic file (type jpg)
 <use img/renders/ped-perfil.jpg>
 Package pdftex.def Info: img/renders/ped-perfil.jpg  used on input line 208.
-(pdftex.def)             Requested size: 127.63179pt x 88.19499pt.
-<img/renders/ped-acelerador.jpg, id=2988, 640.3925pt x 869.2475pt>
+(pdftex.def)             Requested size: 107.0432pt x 73.96805pt.
+<img/renders/ped-acelerador.jpg, id=3008, 640.3925pt x 869.2475pt>
 File: img/renders/ped-acelerador.jpg Graphic file (type jpg)
 <use img/renders/ped-acelerador.jpg>
 Package pdftex.def Info: img/renders/ped-acelerador.jpg  used on input line 209
 .
-(pdftex.def)             Requested size: 62.88017pt x 85.35146pt.
-<img/renders/ped-freno.jpg, id=2989, 671.50874pt x 860.21375pt>
+(pdftex.def)             Requested size: 52.39526pt x 71.11958pt.
+<img/renders/ped-freno.jpg, id=3009, 671.50874pt x 860.21375pt>
 File: img/renders/ped-freno.jpg Graphic file (type jpg)
 <use img/renders/ped-freno.jpg>
 Package pdftex.def Info: img/renders/ped-freno.jpg  used on input line 210.
-(pdftex.def)             Requested size: 66.63223pt x 85.357pt.
-<img/renders/ped-embrague.jpg, id=2990, 664.4825pt x 863.225pt>
+(pdftex.def)             Requested size: 55.52516pt x 71.12863pt.
+<img/renders/ped-embrague.jpg, id=3010, 664.4825pt x 863.225pt>
 File: img/renders/ped-embrague.jpg Graphic file (type jpg)
 <use img/renders/ped-embrague.jpg>
 Package pdftex.def Info: img/renders/ped-embrague.jpg  used on input line 211.
-(pdftex.def)             Requested size: 65.70184pt x 85.35284pt.
+(pdftex.def)             Requested size: 54.75153pt x 71.12737pt.
 LaTeX Info: Redefining \sptext on input line 222.
 LaTeX Info: Redefining \. on input line 222.
 LaTeX Info: Redefining \% on input line 222.
- [156 <./img/PED-plano.png> <./img/renders/ped-trasera.jpg> <./img/renders/ped-
+ [160 <./img/PED-plano.png> <./img/renders/ped-trasera.jpg> <./img/renders/ped-
 alzado.jpg> <./img/renders/ped-perfil.jpg> <./img/renders/ped-acelerador.jpg> <
 ./img/renders/ped-freno.jpg> <./img/renders/ped-embrague.jpg>]
 LaTeX Info: Redefining \sptext on input line 245.
 LaTeX Info: Redefining \. on input line 245.
 LaTeX Info: Redefining \% on input line 245.
- [157]
-<img/base-esquema.png, id=3005, 669.4611pt x 412.9026pt>
+ [161]
+<img/base-esquema.png, id=3026, 669.4611pt x 412.9026pt>
 File: img/base-esquema.png Graphic file (type png)
 <use img/base-esquema.png>
 Package pdftex.def Info: img/base-esquema.png  used on input line 248.
 (pdftex.def)             Requested size: 441.01773pt x 272.01251pt.
-<img/BFF-plano.png, id=3008, 1690.03395pt x 1194.98445pt>
+<img/BFF-plano.png, id=3029, 1690.03395pt x 1194.98445pt>
 File: img/BFF-plano.png Graphic file (type png)
 <use img/BFF-plano.png>
 Package pdftex.def Info: img/BFF-plano.png  used on input line 258.
@@ -3396,35 +3407,35 @@ Package pdftex.def Info: img/BFF-plano.png  used on input line 258.
 LaTeX Info: Redefining \sptext on input line 261.
 LaTeX Info: Redefining \. on input line 261.
 LaTeX Info: Redefining \% on input line 261.
- [158 <./img/base-esquema.png (PNG copy)>]
-<img/renders/base-perspectiva.jpg, id=3014, 1032.85875pt x 1001.7425pt>
+ [162 <./img/base-esquema.png (PNG copy)>]
+<img/renders/base-perspectiva.jpg, id=3035, 1032.85875pt x 1001.7425pt>
 File: img/renders/base-perspectiva.jpg Graphic file (type jpg)
 <use img/renders/base-perspectiva.jpg>
 Package pdftex.def Info: img/renders/base-perspectiva.jpg  used on input line 2
 65.
 (pdftex.def)             Requested size: 129.0755pt x 125.18694pt.
-<img/renders/base-alzado.jpg, id=3015, 955.57pt x 955.57pt>
+<img/renders/base-alzado.jpg, id=3036, 955.57pt x 955.57pt>
 File: img/renders/base-alzado.jpg Graphic file (type jpg)
 <use img/renders/base-alzado.jpg>
 Package pdftex.def Info: img/renders/base-alzado.jpg  used on input line 266.
 (pdftex.def)             Requested size: 125.1908pt x 125.1908pt.
-<img/renders/base-despiece.jpg, id=3016, 998.73125pt x 909.3975pt>
+<img/renders/base-despiece.jpg, id=3037, 998.73125pt x 909.3975pt>
 File: img/renders/base-despiece.jpg Graphic file (type jpg)
 <use img/renders/base-despiece.jpg>
 Package pdftex.def Info: img/renders/base-despiece.jpg  used on input line 267.
 
 (pdftex.def)             Requested size: 137.48979pt x 125.19171pt.
-<img/renders/base-perfil.jpg, id=3017, 1603.9925pt x 979.66pt>
+<img/renders/base-perfil.jpg, id=3038, 1603.9925pt x 979.66pt>
 File: img/renders/base-perfil.jpg Graphic file (type jpg)
 <use img/renders/base-perfil.jpg>
 Package pdftex.def Info: img/renders/base-perfil.jpg  used on input line 268.
 (pdftex.def)             Requested size: 141.1224pt x 86.1924pt.
-<img/renders/base-planta.jpg, id=3018, 1603.9925pt x 979.66pt>
+<img/renders/base-planta.jpg, id=3039, 1603.9925pt x 979.66pt>
 File: img/renders/base-planta.jpg Graphic file (type jpg)
 <use img/renders/base-planta.jpg>
 Package pdftex.def Info: img/renders/base-planta.jpg  used on input line 269.
 (pdftex.def)             Requested size: 141.1224pt x 86.1924pt.
-<img/renders/base-qr.jpg, id=3019, 1606.0pt x 905.3825pt>
+<img/renders/base-qr.jpg, id=3040, 1606.0pt x 905.3825pt>
 File: img/renders/base-qr.jpg Graphic file (type jpg)
 <use img/renders/base-qr.jpg>
 Package pdftex.def Info: img/renders/base-qr.jpg  used on input line 270.
@@ -3432,10 +3443,10 @@ Package pdftex.def Info: img/renders/base-qr.jpg  used on input line 270.
 LaTeX Info: Redefining \sptext on input line 278.
 LaTeX Info: Redefining \. on input line 278.
 LaTeX Info: Redefining \% on input line 278.
- [159 <./img/BFF-plano.png> <./img/renders/base-perspectiva.jpg> <./img/renders
+ [163 <./img/BFF-plano.png> <./img/renders/base-perspectiva.jpg> <./img/renders
 /base-alzado.jpg> <./img/renders/base-despiece.jpg> <./img/renders/base-perfil.
 jpg> <./img/renders/base-planta.jpg> <./img/renders/base-qr.jpg>]
-<img/capas-firmware.png, id=3027, 3011.25pt x 1927.2pt>
+<img/capas-firmware.png, id=3048, 3011.25pt x 1927.2pt>
 File: img/capas-firmware.png Graphic file (type png)
 <use img/capas-firmware.png>
 Package pdftex.def Info: img/capas-firmware.png  used on input line 285.
@@ -3443,12 +3454,12 @@ Package pdftex.def Info: img/capas-firmware.png  used on input line 285.
 LaTeX Info: Redefining \sptext on input line 308.
 LaTeX Info: Redefining \. on input line 308.
 LaTeX Info: Redefining \% on input line 308.
- [160 <./img/capas-firmware.png (PNG copy)>]
+ [164 <./img/capas-firmware.png (PNG copy)>]
 LaTeX Info: Redefining \sptext on input line 317.
 LaTeX Info: Redefining \. on input line 317.
 LaTeX Info: Redefining \% on input line 317.
- [161]
-<img/cadena-fuerza.png, id=3041, 3011.25pt x 1154.3125pt>
+ [165]
+<img/cadena-fuerza.png, id=3061, 3011.25pt x 1154.3125pt>
 File: img/cadena-fuerza.png Graphic file (type png)
 <use img/cadena-fuerza.png>
 Package pdftex.def Info: img/cadena-fuerza.png  used on input line 322.
@@ -3456,208 +3467,209 @@ Package pdftex.def Info: img/cadena-fuerza.png  used on input line 322.
 LaTeX Info: Redefining \sptext on input line 328.
 LaTeX Info: Redefining \. on input line 328.
 LaTeX Info: Redefining \% on input line 328.
- [162 <./img/cadena-fuerza.png (PNG copy)>]
+ [166 <./img/cadena-fuerza.png (PNG copy)>]
 LaTeX Info: Redefining \sptext on input line 355.
 LaTeX Info: Redefining \. on input line 355.
 LaTeX Info: Redefining \% on input line 355.
- [163]
+ [167]
 LaTeX Info: Redefining \sptext on input line 381.
 LaTeX Info: Redefining \. on input line 381.
 LaTeX Info: Redefining \% on input line 381.
- [164]
-<img/arquitectura-app.png, id=3061, 3312.375pt x 1806.75pt>
+ [168]
+<img/arquitectura-app.png, id=3082, 3312.375pt x 1806.75pt>
 File: img/arquitectura-app.png Graphic file (type png)
 <use img/arquitectura-app.png>
 Package pdftex.def Info: img/arquitectura-app.png  used on input line 386.
 (pdftex.def)             Requested size: 441.01773pt x 240.53734pt.
-LaTeX Info: Redefining \sptext on input line 398.
-LaTeX Info: Redefining \. on input line 398.
-LaTeX Info: Redefining \% on input line 398.
- [165 <./img/arquitectura-app.png>]
-LaTeX Info: Redefining \sptext on input line 409.
-LaTeX Info: Redefining \. on input line 409.
-LaTeX Info: Redefining \% on input line 409.
- [166]
-<img/secuencia-conexion.png, id=3075, 3011.25pt x 2168.1pt>
+LaTeX Info: Redefining \sptext on input line 394.
+LaTeX Info: Redefining \. on input line 394.
+LaTeX Info: Redefining \% on input line 394.
+ [169 <./img/arquitectura-app.png>]
+LaTeX Info: Redefining \sptext on input line 408.
+LaTeX Info: Redefining \. on input line 408.
+LaTeX Info: Redefining \% on input line 408.
+ [170]
+LaTeX Info: Redefining \sptext on input line 421.
+LaTeX Info: Redefining \. on input line 421.
+LaTeX Info: Redefining \% on input line 421.
+ [171]
+<img/secuencia-conexion.png, id=3102, 3011.25pt x 2168.1pt>
 File: img/secuencia-conexion.png Graphic file (type png)
 <use img/secuencia-conexion.png>
 Package pdftex.def Info: img/secuencia-conexion.png  used on input line 427.
 (pdftex.def)             Requested size: 396.91325pt x 285.76663pt.
-LaTeX Info: Redefining \sptext on input line 431.
-LaTeX Info: Redefining \. on input line 431.
-LaTeX Info: Redefining \% on input line 431.
- [167]
-LaTeX Info: Redefining \sptext on input line 455.
-LaTeX Info: Redefining \. on input line 455.
-LaTeX Info: Redefining \% on input line 455.
+LaTeX Info: Redefining \sptext on input line 439.
+LaTeX Info: Redefining \. on input line 439.
+LaTeX Info: Redefining \% on input line 439.
 
-[168 <./img/secuencia-conexion.png>]
-LaTeX Info: Redefining \sptext on input line 481.
-LaTeX Info: Redefining \. on input line 481.
-LaTeX Info: Redefining \% on input line 481.
- [169]
-LaTeX Info: Redefining \sptext on input line 528.
-LaTeX Info: Redefining \. on input line 528.
-LaTeX Info: Redefining \% on input line 528.
- [170]
+[172 <./img/secuencia-conexion.png>]
+LaTeX Info: Redefining \sptext on input line 479.
+LaTeX Info: Redefining \. on input line 479.
+LaTeX Info: Redefining \% on input line 479.
+ [173]
+LaTeX Info: Redefining \sptext on input line 523.
+LaTeX Info: Redefining \. on input line 523.
+LaTeX Info: Redefining \% on input line 523.
+ [174]
 Overfull \hbox (1.71086pt too wide) in paragraph at lines 548--548
 []|\T1/zpltlf/b/n/10 Periférico|  
  []
 
-LaTeX Info: Redefining \sptext on input line 553.
-LaTeX Info: Redefining \. on input line 553.
-LaTeX Info: Redefining \% on input line 553.
-[171]
-<img/secuencia-movil.png, id=3110, 3011.25pt x 1686.3pt>
+LaTeX Info: Redefining \sptext on input line 550.
+LaTeX Info: Redefining \. on input line 550.
+LaTeX Info: Redefining \% on input line 550.
+[175]
+LaTeX Info: Redefining \sptext on input line 560.
+LaTeX Info: Redefining \. on input line 560.
+LaTeX Info: Redefining \% on input line 560.
+ [176]
+<img/secuencia-movil.png, id=3135, 3011.25pt x 1686.3pt>
 File: img/secuencia-movil.png Graphic file (type png)
 <use img/secuencia-movil.png>
 Package pdftex.def Info: img/secuencia-movil.png  used on input line 568.
 (pdftex.def)             Requested size: 396.91325pt x 222.26292pt.
-LaTeX Info: Redefining \sptext on input line 572.
-LaTeX Info: Redefining \. on input line 572.
-LaTeX Info: Redefining \% on input line 572.
- [172]
-LaTeX Info: Redefining \sptext on input line 601.
-LaTeX Info: Redefining \. on input line 601.
-LaTeX Info: Redefining \% on input line 601.
- [173 <./img/secuencia-movil.png (PNG copy)>]
-LaTeX Info: Redefining \sptext on input line 612.
-LaTeX Info: Redefining \. on input line 612.
-LaTeX Info: Redefining \% on input line 612.
- [174]
+LaTeX Info: Redefining \sptext on input line 575.
+LaTeX Info: Redefining \. on input line 575.
+LaTeX Info: Redefining \% on input line 575.
+ [177 <./img/secuencia-movil.png (PNG copy)>]
+LaTeX Info: Redefining \sptext on input line 605.
+LaTeX Info: Redefining \. on input line 605.
+LaTeX Info: Redefining \% on input line 605.
+ [178]
+LaTeX Info: Redefining \sptext on input line 618.
+LaTeX Info: Redefining \. on input line 618.
+LaTeX Info: Redefining \% on input line 618.
+ [179]
 Underfull \hbox (badness 1142) in paragraph at lines 635--635
 []|\T1/zpltlf/m/n/10 Idioma, te-ma, arran-que con Win-dows, se-gun-do
  []
 
-LaTeX Info: Redefining \sptext on input line 637.
-LaTeX Info: Redefining \. on input line 637.
-LaTeX Info: Redefining \% on input line 637.
-[175]
-LaTeX Info: Redefining \sptext on input line 646.
-LaTeX Info: Redefining \. on input line 646.
-LaTeX Info: Redefining \% on input line 646.
- [176]
-<img/ux-asistente.png, id=3145, 2007.5pt x 1957.3125pt>
+LaTeX Info: Redefining \sptext on input line 642.
+LaTeX Info: Redefining \. on input line 642.
+LaTeX Info: Redefining \% on input line 642.
+[180]
+LaTeX Info: Redefining \sptext on input line 672.
+LaTeX Info: Redefining \. on input line 672.
+LaTeX Info: Redefining \% on input line 672.
+ [181]
+<img/ux-asistente.png, id=3171, 2007.5pt x 1957.3125pt>
 File: img/ux-asistente.png Graphic file (type png)
 <use img/ux-asistente.png>
 Package pdftex.def Info: img/ux-asistente.png  used on input line 681.
 (pdftex.def)             Requested size: 352.81552pt x 343.99826pt.
-LaTeX Info: Redefining \sptext on input line 684.
-LaTeX Info: Redefining \. on input line 684.
-LaTeX Info: Redefining \% on input line 684.
- [177]
-LaTeX Info: Redefining \sptext on input line 691.
-LaTeX Info: Redefining \. on input line 691.
-LaTeX Info: Redefining \% on input line 691.
- [178 <./img/ux-asistente.png>]
-<img/ux-calibracion.png, id=3156, 2007.5pt x 1636.1125pt>
+LaTeX Info: Redefining \sptext on input line 685.
+LaTeX Info: Redefining \. on input line 685.
+LaTeX Info: Redefining \% on input line 685.
+ [182]
+LaTeX Info: Redefining \sptext on input line 693.
+LaTeX Info: Redefining \. on input line 693.
+LaTeX Info: Redefining \% on input line 693.
+ [183 <./img/ux-asistente.png>]
+<img/ux-calibracion.png, id=3181, 2007.5pt x 1636.1125pt>
 File: img/ux-calibracion.png Graphic file (type png)
 <use img/ux-calibracion.png>
 Package pdftex.def Info: img/ux-calibracion.png  used on input line 701.
 (pdftex.def)             Requested size: 352.81552pt x 287.54726pt.
-LaTeX Info: Redefining \sptext on input line 708.
-LaTeX Info: Redefining \. on input line 708.
-LaTeX Info: Redefining \% on input line 708.
- [179 <./img/ux-calibracion.png>]
-<img/ux-firmware.png, id=3164, 2007.5pt x 2248.4pt>
+LaTeX Info: Redefining \sptext on input line 711.
+LaTeX Info: Redefining \. on input line 711.
+LaTeX Info: Redefining \% on input line 711.
+ [184 <./img/ux-calibracion.png>]
+<img/ux-firmware.png, id=3188, 2007.5pt x 2248.4pt>
 File: img/ux-firmware.png Graphic file (type png)
 <use img/ux-firmware.png>
 Package pdftex.def Info: img/ux-firmware.png  used on input line 718.
 (pdftex.def)             Requested size: 330.76329pt x 370.45538pt.
-LaTeX Info: Redefining \sptext on input line 722.
-LaTeX Info: Redefining \. on input line 722.
-LaTeX Info: Redefining \% on input line 722.
- [180]
-LaTeX Info: Redefining \sptext on input line 730.
-LaTeX Info: Redefining \. on input line 730.
-LaTeX Info: Redefining \% on input line 730.
- [181 <./img/ux-firmware.png>]
-<img/ux-perfiles.png, id=3174, 2007.5pt x 1856.9375pt>
+LaTeX Info: Redefining \sptext on input line 727.
+LaTeX Info: Redefining \. on input line 727.
+LaTeX Info: Redefining \% on input line 727.
+ [185 <./img/ux-firmware.png>]
+<img/ux-perfiles.png, id=3195, 2007.5pt x 1856.9375pt>
 File: img/ux-perfiles.png Graphic file (type png)
 <use img/ux-perfiles.png>
 Package pdftex.def Info: img/ux-perfiles.png  used on input line 739.
 (pdftex.def)             Requested size: 352.81552pt x 326.35733pt.
-LaTeX Info: Redefining \sptext on input line 746.
-LaTeX Info: Redefining \. on input line 746.
-LaTeX Info: Redefining \% on input line 746.
- [182 <./img/ux-perfiles.png>]
-<img/ui-estructura.png, id=3181, 2561.57pt x 1678.27pt>
+LaTeX Info: Redefining \sptext on input line 743.
+LaTeX Info: Redefining \. on input line 743.
+LaTeX Info: Redefining \% on input line 743.
+ [186]
+LaTeX Info: Redefining \sptext on input line 754.
+LaTeX Info: Redefining \. on input line 754.
+LaTeX Info: Redefining \% on input line 754.
+ [187 <./img/ux-perfiles.png>]
+<img/ui-estructura.png, id=3206, 2561.57pt x 1678.27pt>
 File: img/ui-estructura.png Graphic file (type png)
 <use img/ui-estructura.png>
 Package pdftex.def Info: img/ui-estructura.png  used on input line 762.
 (pdftex.def)             Requested size: 441.01773pt x 288.9385pt.
-LaTeX Info: Redefining \sptext on input line 766.
-LaTeX Info: Redefining \. on input line 766.
-LaTeX Info: Redefining \% on input line 766.
- [183]
-LaTeX Info: Redefining \sptext on input line 772.
-LaTeX Info: Redefining \. on input line 772.
-LaTeX Info: Redefining \% on input line 772.
-
-[184 <./img/ui-estructura.png (PNG copy)>]
-<img/ui-inicio.png, id=3195, 2561.57pt x 1678.27pt>
+LaTeX Info: Redefining \sptext on input line 769.
+LaTeX Info: Redefining \. on input line 769.
+LaTeX Info: Redefining \% on input line 769.
+ [188 <./img/ui-estructura.png (PNG copy)>]
+<img/ui-inicio.png, id=3213, 2561.57pt x 1678.27pt>
 File: img/ui-inicio.png Graphic file (type png)
 <use img/ui-inicio.png>
 Package pdftex.def Info: img/ui-inicio.png  used on input line 784.
 (pdftex.def)             Requested size: 441.01773pt x 288.9385pt.
-LaTeX Info: Redefining \sptext on input line 788.
-LaTeX Info: Redefining \. on input line 788.
-LaTeX Info: Redefining \% on input line 788.
- [185]
-<img/ui-base.png, id=3205, 2561.57pt x 1678.27pt>
+LaTeX Info: Redefining \sptext on input line 787.
+LaTeX Info: Redefining \. on input line 787.
+LaTeX Info: Redefining \% on input line 787.
+ [189]
+LaTeX Info: Redefining \sptext on input line 795.
+LaTeX Info: Redefining \. on input line 795.
+LaTeX Info: Redefining \% on input line 795.
+ [190 <./img/ui-inicio.png (PNG copy)>]
+<img/ui-base.png, id=3233, 2561.57pt x 1678.27pt>
 File: img/ui-base.png Graphic file (type png)
 <use img/ui-base.png>
 Package pdftex.def Info: img/ui-base.png  used on input line 804.
 (pdftex.def)             Requested size: 441.01773pt x 288.9385pt.
-LaTeX Info: Redefining \sptext on input line 807.
-LaTeX Info: Redefining \. on input line 807.
-LaTeX Info: Redefining \% on input line 807.
- [186 <./img/ui-inicio.png (PNG copy)>]
-LaTeX Info: Redefining \sptext on input line 814.
-LaTeX Info: Redefining \. on input line 814.
-LaTeX Info: Redefining \% on input line 814.
- [187 <./img/ui-base.png (PNG copy)>]
-<img/ui-aro.png, id=3224, 2561.57pt x 1678.27pt>
+LaTeX Info: Redefining \sptext on input line 812.
+LaTeX Info: Redefining \. on input line 812.
+LaTeX Info: Redefining \% on input line 812.
+
+[191 <./img/ui-base.png (PNG copy)>]
+<img/ui-aro.png, id=3243, 2561.57pt x 1678.27pt>
 File: img/ui-aro.png Graphic file (type png)
 <use img/ui-aro.png>
 Package pdftex.def Info: img/ui-aro.png  used on input line 826.
 (pdftex.def)             Requested size: 441.01773pt x 288.9385pt.
-LaTeX Info: Redefining \sptext on input line 833.
-LaTeX Info: Redefining \. on input line 833.
-LaTeX Info: Redefining \% on input line 833.
- [188 <./img/ui-aro.png (PNG copy)>]
-<img/ui-pedalera.png, id=3233, 2561.57pt x 1678.27pt>
+LaTeX Info: Redefining \sptext on input line 830.
+LaTeX Info: Redefining \. on input line 830.
+LaTeX Info: Redefining \% on input line 830.
+ [192]
+<img/ui-pedalera.png, id=3254, 2561.57pt x 1678.27pt>
 File: img/ui-pedalera.png Graphic file (type png)
 <use img/ui-pedalera.png>
 Package pdftex.def Info: img/ui-pedalera.png  used on input line 847.
 (pdftex.def)             Requested size: 441.01773pt x 288.9385pt.
-LaTeX Info: Redefining \sptext on input line 851.
-LaTeX Info: Redefining \. on input line 851.
-LaTeX Info: Redefining \% on input line 851.
- [189]
-LaTeX Info: Redefining \sptext on input line 864.
-LaTeX Info: Redefining \. on input line 864.
-LaTeX Info: Redefining \% on input line 864.
- [190 <./img/ui-pedalera.png (PNG copy)>]
-<img/ui-dash-galeria.png, id=3258, 2561.57pt x 1678.27pt>
+LaTeX Info: Redefining \sptext on input line 850.
+LaTeX Info: Redefining \. on input line 850.
+LaTeX Info: Redefining \% on input line 850.
+ [193 <./img/ui-aro.png (PNG copy)>]
+LaTeX Info: Redefining \sptext on input line 859.
+LaTeX Info: Redefining \. on input line 859.
+LaTeX Info: Redefining \% on input line 859.
+
+[194 <./img/ui-pedalera.png (PNG copy)>]
+<img/ui-dash-galeria.png, id=3277, 2561.57pt x 1678.27pt>
 File: img/ui-dash-galeria.png Graphic file (type png)
 <use img/ui-dash-galeria.png>
 Package pdftex.def Info: img/ui-dash-galeria.png  used on input line 872.
 (pdftex.def)             Requested size: 441.01773pt x 288.9385pt.
-LaTeX Info: Redefining \sptext on input line 884.
-LaTeX Info: Redefining \. on input line 884.
-LaTeX Info: Redefining \% on input line 884.
- [191 <./img/ui-dash-galeria.png (PNG copy)>]
-<img/ui-dash-editor.png, id=3270, 2561.57pt x 1678.27pt>
+LaTeX Info: Redefining \sptext on input line 881.
+LaTeX Info: Redefining \. on input line 881.
+LaTeX Info: Redefining \% on input line 881.
+ [195 <./img/ui-dash-galeria.png (PNG copy)>]
+<img/ui-dash-editor.png, id=3287, 2561.57pt x 1678.27pt>
 File: img/ui-dash-editor.png Graphic file (type png)
 <use img/ui-dash-editor.png>
 Package pdftex.def Info: img/ui-dash-editor.png  used on input line 891.
 (pdftex.def)             Requested size: 441.01773pt x 288.9385pt.
-LaTeX Info: Redefining \sptext on input line 901.
-LaTeX Info: Redefining \. on input line 901.
-LaTeX Info: Redefining \% on input line 901.
- [192 <./img/ui-dash-editor.png (PNG copy)>]
-<img/ui-ingeniero-avisos.png, id=3281, 2561.57pt x 1678.27pt>
+LaTeX Info: Redefining \sptext on input line 898.
+LaTeX Info: Redefining \. on input line 898.
+LaTeX Info: Redefining \% on input line 898.
+ [196 <./img/ui-dash-editor.png (PNG copy)>]
+<img/ui-ingeniero-avisos.png, id=3298, 2561.57pt x 1678.27pt>
 File: img/ui-ingeniero-avisos.png Graphic file (type png)
 <use img/ui-ingeniero-avisos.png>
 Package pdftex.def Info: img/ui-ingeniero-avisos.png  used on input line 915.
@@ -3665,8 +3677,8 @@ Package pdftex.def Info: img/ui-ingeniero-avisos.png  used on input line 915.
 LaTeX Info: Redefining \sptext on input line 919.
 LaTeX Info: Redefining \. on input line 919.
 LaTeX Info: Redefining \% on input line 919.
- [193]
-<img/ui-ingeniero-estrategia.png, id=3293, 2561.57pt x 1678.27pt>
+ [197]
+<img/ui-ingeniero-estrategia.png, id=3314, 2561.57pt x 1678.27pt>
 File: img/ui-ingeniero-estrategia.png Graphic file (type png)
 <use img/ui-ingeniero-estrategia.png>
 Package pdftex.def Info: img/ui-ingeniero-estrategia.png  used on input line 93
@@ -3675,12 +3687,12 @@ Package pdftex.def Info: img/ui-ingeniero-estrategia.png  used on input line 93
 LaTeX Info: Redefining \sptext on input line 937.
 LaTeX Info: Redefining \. on input line 937.
 LaTeX Info: Redefining \% on input line 937.
- [194 <./img/ui-ingeniero-avisos.png (PNG copy)>]
+ [198 <./img/ui-ingeniero-avisos.png (PNG copy)>]
 LaTeX Info: Redefining \sptext on input line 946.
 LaTeX Info: Redefining \. on input line 946.
 LaTeX Info: Redefining \% on input line 946.
- [195 <./img/ui-ingeniero-estrategia.png (PNG copy)>]
-<img/ui-sesiones.png, id=3315, 2561.57pt x 1678.27pt>
+ [199 <./img/ui-ingeniero-estrategia.png (PNG copy)>]
+<img/ui-sesiones.png, id=3336, 2561.57pt x 1678.27pt>
 File: img/ui-sesiones.png Graphic file (type png)
 <use img/ui-sesiones.png>
 Package pdftex.def Info: img/ui-sesiones.png  used on input line 954.
@@ -3688,8 +3700,8 @@ Package pdftex.def Info: img/ui-sesiones.png  used on input line 954.
 LaTeX Info: Redefining \sptext on input line 965.
 LaTeX Info: Redefining \. on input line 965.
 LaTeX Info: Redefining \% on input line 965.
- [196 <./img/ui-sesiones.png (PNG copy)>]
-<img/ui-analisis.png, id=3326, 2561.57pt x 1678.27pt>
+[200 <./img/ui-sesiones.png (PNG copy)>]
+<img/ui-analisis.png, id=3347, 2561.57pt x 1678.27pt>
 File: img/ui-analisis.png Graphic file (type png)
 <use img/ui-analisis.png>
 Package pdftex.def Info: img/ui-analisis.png  used on input line 971.
@@ -3697,8 +3709,8 @@ Package pdftex.def Info: img/ui-analisis.png  used on input line 971.
 LaTeX Info: Redefining \sptext on input line 983.
 LaTeX Info: Redefining \. on input line 983.
 LaTeX Info: Redefining \% on input line 983.
- [197 <./img/ui-analisis.png (PNG copy)>]
-<img/ui-ajustes.png, id=3339, 2561.57pt x 1678.27pt>
+ [201 <./img/ui-analisis.png (PNG copy)>]
+<img/ui-ajustes.png, id=3359, 2561.57pt x 1678.27pt>
 File: img/ui-ajustes.png Graphic file (type png)
 <use img/ui-ajustes.png>
 Package pdftex.def Info: img/ui-ajustes.png  used on input line 992.
@@ -3706,8 +3718,8 @@ Package pdftex.def Info: img/ui-ajustes.png  used on input line 992.
 LaTeX Info: Redefining \sptext on input line 1001.
 LaTeX Info: Redefining \. on input line 1001.
 LaTeX Info: Redefining \% on input line 1001.
- [198 <./img/ui-ajustes.png (PNG copy)>]
-<img/estilo-paleta.png, id=3350, 2208.25pt x 863.225pt>
+ [202 <./img/ui-ajustes.png (PNG copy)>]
+<img/estilo-paleta.png, id=3370, 2208.25pt x 863.225pt>
 File: img/estilo-paleta.png Graphic file (type png)
 <use img/estilo-paleta.png>
 Package pdftex.def Info: img/estilo-paleta.png  used on input line 1016.
@@ -3715,13 +3727,13 @@ Package pdftex.def Info: img/estilo-paleta.png  used on input line 1016.
 LaTeX Info: Redefining \sptext on input line 1024.
 LaTeX Info: Redefining \. on input line 1024.
 LaTeX Info: Redefining \% on input line 1024.
- [199 <./img/estilo-paleta.png (PNG copy)>]
-<img/estilo-tipografia.png, id=3360, 2208.25pt x 1415.2875pt>
+ [203 <./img/estilo-paleta.png (PNG copy)>]
+<img/estilo-tipografia.png, id=3381, 2208.25pt x 1415.2875pt>
 File: img/estilo-tipografia.png Graphic file (type png)
 <use img/estilo-tipografia.png>
 Package pdftex.def Info: img/estilo-tipografia.png  used on input line 1027.
 (pdftex.def)             Requested size: 441.01773pt x 282.64217pt.
-<img/estilo-iconos.png, id=3362, 2489.3pt x 1806.75pt>
+<img/estilo-iconos.png, id=3383, 2489.3pt x 1806.75pt>
 File: img/estilo-iconos.png Graphic file (type png)
 <use img/estilo-iconos.png>
 Package pdftex.def Info: img/estilo-iconos.png  used on input line 1040.
@@ -3729,8 +3741,8 @@ Package pdftex.def Info: img/estilo-iconos.png  used on input line 1040.
 LaTeX Info: Redefining \sptext on input line 1044.
 LaTeX Info: Redefining \. on input line 1044.
 LaTeX Info: Redefining \% on input line 1044.
- [200 <./img/estilo-tipografia.png (PNG copy)>]
-<img/estilo-componentes.png, id=3368, 2409.0pt x 1124.2pt>
+ [204 <./img/estilo-tipografia.png (PNG copy)>]
+<img/estilo-componentes.png, id=3389, 2409.0pt x 1124.2pt>
 File: img/estilo-componentes.png Graphic file (type png)
 <use img/estilo-componentes.png>
 Package pdftex.def Info: img/estilo-componentes.png  used on input line 1051.
@@ -3738,13 +3750,13 @@ Package pdftex.def Info: img/estilo-componentes.png  used on input line 1051.
 LaTeX Info: Redefining \sptext on input line 1058.
 LaTeX Info: Redefining \. on input line 1058.
 LaTeX Info: Redefining \% on input line 1058.
- [201 <./img/estilo-iconos.png (PNG copy)> <./img/estilo-componentes.png (PNG c
+ [205 <./img/estilo-iconos.png (PNG copy)> <./img/estilo-componentes.png (PNG c
 opy)>]
 LaTeX Info: Redefining \sptext on input line 1075.
 LaTeX Info: Redefining \. on input line 1075.
 LaTeX Info: Redefining \% on input line 1075.
- [202]
-<img/pruebas-niveles.png, id=3380, 2288.55pt x 692.5875pt>
+ [206]
+<img/pruebas-niveles.png, id=3401, 2288.55pt x 692.5875pt>
 File: img/pruebas-niveles.png Graphic file (type png)
 <use img/pruebas-niveles.png>
 Package pdftex.def Info: img/pruebas-niveles.png  used on input line 1079.
@@ -3752,43 +3764,29 @@ Package pdftex.def Info: img/pruebas-niveles.png  used on input line 1079.
 LaTeX Info: Redefining \sptext on input line 1112.
 LaTeX Info: Redefining \. on input line 1112.
 LaTeX Info: Redefining \% on input line 1112.
-
-[203 <./img/pruebas-niveles.png (PNG copy)>]
-LaTeX Info: Redefining \sptext on input line 1128.
-LaTeX Info: Redefining \. on input line 1128.
-LaTeX Info: Redefining \% on input line 1128.
- [204]
-LaTeX Info: Redefining \sptext on input line 1143.
-LaTeX Info: Redefining \. on input line 1143.
-LaTeX Info: Redefining \% on input line 1143.
- [205]
-Overfull \hbox (1.23813pt too wide) in alignment at lines 1153--1159
- [] [] [] 
- []
-
-
-Overfull \hbox (1.23813pt too wide) in alignment at lines 1159--1163
- [] [] [] 
- []
-
-
-Overfull \hbox (1.23813pt too wide) in alignment at lines 1163--1176
- [] [] [] 
- []
-
-LaTeX Info: Redefining \sptext on input line 1181.
-LaTeX Info: Redefining \. on input line 1181.
-LaTeX Info: Redefining \% on input line 1181.
-[206])
-LaTeX Info: Redefining \sptext on input line 49.
-LaTeX Info: Redefining \. on input line 49.
-LaTeX Info: Redefining \% on input line 49.
- [207]
+ [207 <./img/pruebas-niveles.png (PNG copy)>]
+LaTeX Info: Redefining \sptext on input line 1123.
+LaTeX Info: Redefining \. on input line 1123.
+LaTeX Info: Redefining \% on input line 1123.
+ [208]
+LaTeX Info: Redefining \sptext on input line 1141.
+LaTeX Info: Redefining \. on input line 1141.
+LaTeX Info: Redefining \% on input line 1141.
+ [209])
+LaTeX Info: Redefining \sptext on input line 52.
+LaTeX Info: Redefining \. on input line 52.
+LaTeX Info: Redefining \% on input line 52.
+ [210]
+LaTeX Info: Redefining \sptext on input line 52.
+LaTeX Info: Redefining \. on input line 52.
+LaTeX Info: Redefining \% on input line 52.
+ [211]
 \openout2 = `capitulos/09_implementacion.aux'.
 
- (capitulos/09_implementacion.tex
+
+(capitulos/09_implementacion.tex
 Cap\'{\i }tulo 9.
-[208
+[212
 
 
 
@@ -3797,11 +3795,11 @@ Cap\'{\i }tulo 9.
 LaTeX Info: Redefining \sptext on input line 53.
 LaTeX Info: Redefining \. on input line 53.
 LaTeX Info: Redefining \% on input line 53.
- [209]
+ [213]
 LaTeX Info: Redefining \sptext on input line 61.
 LaTeX Info: Redefining \. on input line 61.
 LaTeX Info: Redefining \% on input line 61.
- [210]
+ [214]
 Overfull \hbox (0.98497pt too wide) in paragraph at lines 78--78
 []|\T1/zpltlf/b/n/10 Visibilidad|  
  []
@@ -3809,131 +3807,139 @@ Overfull \hbox (0.98497pt too wide) in paragraph at lines 78--78
 LaTeX Info: Redefining \sptext on input line 88.
 LaTeX Info: Redefining \. on input line 88.
 LaTeX Info: Redefining \% on input line 88.
-[211]
-LaTeX Info: Redefining \sptext on input line 128.
-LaTeX Info: Redefining \. on input line 128.
-LaTeX Info: Redefining \% on input line 128.
- [212]
-LaTeX Info: Redefining \sptext on input line 141.
-LaTeX Info: Redefining \. on input line 141.
-LaTeX Info: Redefining \% on input line 141.
- [213]
+[215]
+LaTeX Info: Redefining \sptext on input line 127.
+LaTeX Info: Redefining \. on input line 127.
+LaTeX Info: Redefining \% on input line 127.
+ [216]
+LaTeX Info: Redefining \sptext on input line 140.
+LaTeX Info: Redefining \. on input line 140.
+LaTeX Info: Redefining \% on input line 140.
+ [217]
 LaTeX Info: Redefining \sptext on input line 180.
 LaTeX Info: Redefining \. on input line 180.
 LaTeX Info: Redefining \% on input line 180.
- [214]
+ [218]
 LaTeX Info: Redefining \sptext on input line 196.
 LaTeX Info: Redefining \. on input line 196.
 LaTeX Info: Redefining \% on input line 196.
- [215]
-LaTeX Info: Redefining \sptext on input line 208.
-LaTeX Info: Redefining \. on input line 208.
-LaTeX Info: Redefining \% on input line 208.
- [216]
-LaTeX Info: Redefining \sptext on input line 228.
-LaTeX Info: Redefining \. on input line 228.
-LaTeX Info: Redefining \% on input line 228.
- [217]
-LaTeX Info: Redefining \sptext on input line 240.
-LaTeX Info: Redefining \. on input line 240.
-LaTeX Info: Redefining \% on input line 240.
- [218]
-LaTeX Info: Redefining \sptext on input line 254.
-LaTeX Info: Redefining \. on input line 254.
-LaTeX Info: Redefining \% on input line 254.
  [219]
-LaTeX Info: Redefining \sptext on input line 283.
-LaTeX Info: Redefining \. on input line 283.
-LaTeX Info: Redefining \% on input line 283.
+LaTeX Info: Redefining \sptext on input line 207.
+LaTeX Info: Redefining \. on input line 207.
+LaTeX Info: Redefining \% on input line 207.
  [220]
-LaTeX Info: Redefining \sptext on input line 295.
-LaTeX Info: Redefining \. on input line 295.
-LaTeX Info: Redefining \% on input line 295.
+LaTeX Info: Redefining \sptext on input line 225.
+LaTeX Info: Redefining \. on input line 225.
+LaTeX Info: Redefining \% on input line 225.
  [221]
+LaTeX Info: Redefining \sptext on input line 234.
+LaTeX Info: Redefining \. on input line 234.
+LaTeX Info: Redefining \% on input line 234.
+ [222]
+LaTeX Info: Redefining \sptext on input line 249.
+LaTeX Info: Redefining \. on input line 249.
+LaTeX Info: Redefining \% on input line 249.
+ [223]
+LaTeX Info: Redefining \sptext on input line 280.
+LaTeX Info: Redefining \. on input line 280.
+LaTeX Info: Redefining \% on input line 280.
+ [224]
+LaTeX Info: Redefining \sptext on input line 286.
+LaTeX Info: Redefining \. on input line 286.
+LaTeX Info: Redefining \% on input line 286.
+ [225]
+LaTeX Info: Redefining \sptext on input line 298.
+LaTeX Info: Redefining \. on input line 298.
+LaTeX Info: Redefining \% on input line 298.
+ [226]
 LaTeX Info: Redefining \sptext on input line 330.
 LaTeX Info: Redefining \. on input line 330.
 LaTeX Info: Redefining \% on input line 330.
- [222]
+
+[227]
 LaTeX Info: Redefining \sptext on input line 337.
 LaTeX Info: Redefining \. on input line 337.
 LaTeX Info: Redefining \% on input line 337.
-
-[223]
-LaTeX Info: Redefining \sptext on input line 350.
-LaTeX Info: Redefining \. on input line 350.
-LaTeX Info: Redefining \% on input line 350.
- [224]
-LaTeX Info: Redefining \sptext on input line 383.
-LaTeX Info: Redefining \. on input line 383.
-LaTeX Info: Redefining \% on input line 383.
- [225]
-LaTeX Info: Redefining \sptext on input line 393.
-LaTeX Info: Redefining \. on input line 393.
-LaTeX Info: Redefining \% on input line 393.
- [226]
-LaTeX Info: Redefining \sptext on input line 403.
-LaTeX Info: Redefining \. on input line 403.
-LaTeX Info: Redefining \% on input line 403.
- [227]
-LaTeX Info: Redefining \sptext on input line 416.
-LaTeX Info: Redefining \. on input line 416.
-LaTeX Info: Redefining \% on input line 416.
  [228]
+LaTeX Info: Redefining \sptext on input line 349.
+LaTeX Info: Redefining \. on input line 349.
+LaTeX Info: Redefining \% on input line 349.
+ [229]
+LaTeX Info: Redefining \sptext on input line 360.
+LaTeX Info: Redefining \. on input line 360.
+LaTeX Info: Redefining \% on input line 360.
+ [230]
+LaTeX Info: Redefining \sptext on input line 388.
+LaTeX Info: Redefining \. on input line 388.
+LaTeX Info: Redefining \% on input line 388.
+ [231]
+LaTeX Info: Redefining \sptext on input line 400.
+LaTeX Info: Redefining \. on input line 400.
+LaTeX Info: Redefining \% on input line 400.
+ [232]
+LaTeX Info: Redefining \sptext on input line 412.
+LaTeX Info: Redefining \. on input line 412.
+LaTeX Info: Redefining \% on input line 412.
+ [233]
 Overfull \hbox (6.83632pt too wide) in paragraph at lines 418--419
 \T1/zpltlf/m/n/12 firm-wa-re nue-vo con la ver-sión de lí-nea de co-man-dos de 
 STM32CubeProgrammer.
  []
 
-LaTeX Info: Redefining \sptext on input line 430.
-LaTeX Info: Redefining \. on input line 430.
-LaTeX Info: Redefining \% on input line 430.
-[229]
-LaTeX Info: Redefining \sptext on input line 444.
-LaTeX Info: Redefining \. on input line 444.
-LaTeX Info: Redefining \% on input line 444.
- [230]
+LaTeX Info: Redefining \sptext on input line 423.
+LaTeX Info: Redefining \. on input line 423.
+LaTeX Info: Redefining \% on input line 423.
+[234]
+LaTeX Info: Redefining \sptext on input line 439.
+LaTeX Info: Redefining \. on input line 439.
+LaTeX Info: Redefining \% on input line 439.
+ [235]
+LaTeX Info: Redefining \sptext on input line 450.
+LaTeX Info: Redefining \. on input line 450.
+LaTeX Info: Redefining \% on input line 450.
+ [236]
 LaTeX Info: Symbol \textmu not provided by
             font family zpltlf in TS1 encoding.
             Default family used instead on input line 450.
-LaTeX Info: Redefining \sptext on input line 457.
-LaTeX Info: Redefining \. on input line 457.
-LaTeX Info: Redefining \% on input line 457.
- [231]
-LaTeX Info: Redefining \sptext on input line 470.
-LaTeX Info: Redefining \. on input line 470.
-LaTeX Info: Redefining \% on input line 470.
- [232]
+LaTeX Info: Redefining \sptext on input line 460.
+LaTeX Info: Redefining \. on input line 460.
+LaTeX Info: Redefining \% on input line 460.
+ [237]
+LaTeX Info: Redefining \sptext on input line 475.
+LaTeX Info: Redefining \. on input line 475.
+LaTeX Info: Redefining \% on input line 475.
+ [238]
 LaTeX Info: Symbol \textmu not provided by
             font family zpltlf in TS1 encoding.
             Default family used instead on input line 477.
-LaTeX Info: Redefining \sptext on input line 480.
-LaTeX Info: Redefining \. on input line 480.
-LaTeX Info: Redefining \% on input line 480.
- [233]
+LaTeX Info: Redefining \sptext on input line 484.
+LaTeX Info: Redefining \. on input line 484.
+LaTeX Info: Redefining \% on input line 484.
+ [239]
 LaTeX Info: Symbol \textmu not provided by
             font family zpltlf in TS1 encoding.
             Default family used instead on input line 493.
-LaTeX Info: Redefining \sptext on input line 494.
-LaTeX Info: Redefining \. on input line 494.
-LaTeX Info: Redefining \% on input line 494.
- [234]
-LaTeX Info: Redefining \sptext on input line 504.
-LaTeX Info: Redefining \. on input line 504.
-LaTeX Info: Redefining \% on input line 504.
- [235]
-LaTeX Info: Redefining \sptext on input line 518.
-LaTeX Info: Redefining \. on input line 518.
-LaTeX Info: Redefining \% on input line 518.
- [236]
-LaTeX Info: Redefining \sptext on input line 531.
-LaTeX Info: Redefining \. on input line 531.
-LaTeX Info: Redefining \% on input line 531.
- [237]
+LaTeX Info: Redefining \sptext on input line 496.
+LaTeX Info: Redefining \. on input line 496.
+LaTeX Info: Redefining \% on input line 496.
+ [240]
+LaTeX Info: Redefining \sptext on input line 510.
+LaTeX Info: Redefining \. on input line 510.
+LaTeX Info: Redefining \% on input line 510.
+ [241]
+LaTeX Info: Redefining \sptext on input line 522.
+LaTeX Info: Redefining \. on input line 522.
+LaTeX Info: Redefining \% on input line 522.
+ [242]
+LaTeX Info: Redefining \sptext on input line 534.
+LaTeX Info: Redefining \. on input line 534.
+LaTeX Info: Redefining \% on input line 534.
+ [243]
 LaTeX Info: Redefining \sptext on input line 548.
 LaTeX Info: Redefining \. on input line 548.
 LaTeX Info: Redefining \% on input line 548.
- [238]
-<img/impl-base-varios.png, id=3656, 1166.85938pt x 752.8125pt>
+ [244]
+<img/impl-base-varios.png, id=3685, 1166.85938pt x 752.8125pt>
 File: img/impl-base-varios.png Graphic file (type png)
 <use img/impl-base-varios.png>
 Package pdftex.def Info: img/impl-base-varios.png  used on input line 556.
@@ -3941,8 +3947,8 @@ Package pdftex.def Info: img/impl-base-varios.png  used on input line 556.
 LaTeX Info: Redefining \sptext on input line 560.
 LaTeX Info: Redefining \. on input line 560.
 LaTeX Info: Redefining \% on input line 560.
- [239]
-<img/impl-pedales.png, id=3665, 1166.85938pt x 752.8125pt>
+ [245]
+<img/impl-pedales.png, id=3694, 1166.85938pt x 752.8125pt>
 File: img/impl-pedales.png Graphic file (type png)
 <use img/impl-pedales.png>
 Package pdftex.def Info: img/impl-pedales.png  used on input line 565.
@@ -3950,8 +3956,9 @@ Package pdftex.def Info: img/impl-pedales.png  used on input line 565.
 LaTeX Info: Redefining \sptext on input line 569.
 LaTeX Info: Redefining \. on input line 569.
 LaTeX Info: Redefining \% on input line 569.
- [240 <./img/impl-base-varios.png (PNG copy)>]
-<img/impl-aro-luces.png, id=3671, 1166.85938pt x 752.8125pt>
+
+[246 <./img/impl-base-varios.png (PNG copy)>]
+<img/impl-aro-luces.png, id=3700, 1166.85938pt x 752.8125pt>
 File: img/impl-aro-luces.png Graphic file (type png)
 <use img/impl-aro-luces.png>
 Package pdftex.def Info: img/impl-aro-luces.png  used on input line 575.
@@ -3959,26 +3966,25 @@ Package pdftex.def Info: img/impl-aro-luces.png  used on input line 575.
 LaTeX Info: Redefining \sptext on input line 579.
 LaTeX Info: Redefining \. on input line 579.
 LaTeX Info: Redefining \% on input line 579.
- [241 <./img/impl-pedales.png (PNG copy)>]
+ [247 <./img/impl-pedales.png (PNG copy)>]
 LaTeX Info: Redefining \sptext on input line 587.
 LaTeX Info: Redefining \. on input line 587.
 LaTeX Info: Redefining \% on input line 587.
-
-[242 <./img/impl-aro-luces.png (PNG copy)>]
+ [248 <./img/impl-aro-luces.png (PNG copy)>]
 LaTeX Info: Redefining \sptext on input line 612.
 LaTeX Info: Redefining \. on input line 612.
 LaTeX Info: Redefining \% on input line 612.
- [243]
-LaTeX Info: Redefining \sptext on input line 627.
-LaTeX Info: Redefining \. on input line 627.
-LaTeX Info: Redefining \% on input line 627.
- [244]
-<img/impl-inicio.png, id=3700, 1166.85938pt x 752.8125pt>
+ [249]
+LaTeX Info: Redefining \sptext on input line 625.
+LaTeX Info: Redefining \. on input line 625.
+LaTeX Info: Redefining \% on input line 625.
+ [250]
+<img/impl-inicio.png, id=3729, 1166.85938pt x 752.8125pt>
 File: img/impl-inicio.png Graphic file (type png)
 <use img/impl-inicio.png>
 Package pdftex.def Info: img/impl-inicio.png  used on input line 630.
 (pdftex.def)             Requested size: 441.01773pt x 284.52098pt.
-<img/impl-ajustes-tele.png, id=3701, 1166.85938pt x 752.8125pt>
+<img/impl-ajustes-tele.png, id=3730, 1166.85938pt x 752.8125pt>
 File: img/impl-ajustes-tele.png Graphic file (type png)
 <use img/impl-ajustes-tele.png>
 Package pdftex.def Info: img/impl-ajustes-tele.png  used on input line 637.
@@ -3986,12 +3992,12 @@ Package pdftex.def Info: img/impl-ajustes-tele.png  used on input line 637.
 LaTeX Info: Redefining \sptext on input line 641.
 LaTeX Info: Redefining \. on input line 641.
 LaTeX Info: Redefining \% on input line 641.
- [245 <./img/impl-inicio.png (PNG copy)>]
+ [251 <./img/impl-inicio.png (PNG copy)>]
 LaTeX Info: Redefining \sptext on input line 651.
 LaTeX Info: Redefining \. on input line 651.
 LaTeX Info: Redefining \% on input line 651.
- [246 <./img/impl-ajustes-tele.png (PNG copy)>]
-<img/impl-editor.png, id=3715, 1166.85938pt x 752.8125pt>
+ [252 <./img/impl-ajustes-tele.png (PNG copy)>]
+<img/impl-editor.png, id=3744, 1166.85938pt x 752.8125pt>
 File: img/impl-editor.png Graphic file (type png)
 <use img/impl-editor.png>
 Package pdftex.def Info: img/impl-editor.png  used on input line 660.
@@ -3999,16 +4005,17 @@ Package pdftex.def Info: img/impl-editor.png  used on input line 660.
 LaTeX Info: Redefining \sptext on input line 664.
 LaTeX Info: Redefining \. on input line 664.
 LaTeX Info: Redefining \% on input line 664.
- [247]
+
+[253]
 LaTeX Info: Redefining \sptext on input line 672.
 LaTeX Info: Redefining \. on input line 672.
 LaTeX Info: Redefining \% on input line 672.
- [248 <./img/impl-editor.png (PNG copy)>]
-LaTeX Info: Redefining \sptext on input line 687.
-LaTeX Info: Redefining \. on input line 687.
-LaTeX Info: Redefining \% on input line 687.
- [249]
-<img/impl-ing-avisos.png, id=3739, 1166.85938pt x 752.8125pt>
+ [254 <./img/impl-editor.png (PNG copy)>]
+LaTeX Info: Redefining \sptext on input line 685.
+LaTeX Info: Redefining \. on input line 685.
+LaTeX Info: Redefining \% on input line 685.
+ [255]
+<img/impl-ing-avisos.png, id=3768, 1166.85938pt x 752.8125pt>
 File: img/impl-ing-avisos.png Graphic file (type png)
 <use img/impl-ing-avisos.png>
 Package pdftex.def Info: img/impl-ing-avisos.png  used on input line 695.
@@ -4016,12 +4023,12 @@ Package pdftex.def Info: img/impl-ing-avisos.png  used on input line 695.
 LaTeX Info: Redefining \sptext on input line 699.
 LaTeX Info: Redefining \. on input line 699.
 LaTeX Info: Redefining \% on input line 699.
- [250]
+ [256]
 LaTeX Info: Redefining \sptext on input line 705.
 LaTeX Info: Redefining \. on input line 705.
 LaTeX Info: Redefining \% on input line 705.
- [251 <./img/impl-ing-avisos.png (PNG copy)>]
-<img/impl-ing-estrategia.png, id=3754, 1166.85938pt x 752.8125pt>
+ [257 <./img/impl-ing-avisos.png (PNG copy)>]
+<img/impl-ing-estrategia.png, id=3783, 1166.85938pt x 752.8125pt>
 File: img/impl-ing-estrategia.png Graphic file (type png)
 <use img/impl-ing-estrategia.png>
 Package pdftex.def Info: img/impl-ing-estrategia.png  used on input line 712.
@@ -4029,111 +4036,115 @@ Package pdftex.def Info: img/impl-ing-estrategia.png  used on input line 712.
 LaTeX Info: Redefining \sptext on input line 719.
 LaTeX Info: Redefining \. on input line 719.
 LaTeX Info: Redefining \% on input line 719.
- [252 <./img/impl-ing-estrategia.png (PNG copy)>]
-LaTeX Info: Redefining \sptext on input line 732.
-LaTeX Info: Redefining \. on input line 732.
-LaTeX Info: Redefining \% on input line 732.
- [253]
-LaTeX Info: Redefining \sptext on input line 745.
-LaTeX Info: Redefining \. on input line 745.
-LaTeX Info: Redefining \% on input line 745.
- [254]
-<img/impl-analisis.png, id=3775, 1166.85938pt x 752.8125pt>
+ [258 <./img/impl-ing-estrategia.png (PNG copy)>]
+LaTeX Info: Redefining \sptext on input line 727.
+LaTeX Info: Redefining \. on input line 727.
+LaTeX Info: Redefining \% on input line 727.
+
+[259]
+LaTeX Info: Redefining \sptext on input line 743.
+LaTeX Info: Redefining \. on input line 743.
+LaTeX Info: Redefining \% on input line 743.
+ [260]
+<img/impl-analisis.png, id=3804, 1166.85938pt x 752.8125pt>
 File: img/impl-analisis.png Graphic file (type png)
 <use img/impl-analisis.png>
 Package pdftex.def Info: img/impl-analisis.png  used on input line 753.
 (pdftex.def)             Requested size: 441.01773pt x 284.52098pt.
-LaTeX Info: Redefining \sptext on input line 762.
-LaTeX Info: Redefining \. on input line 762.
-LaTeX Info: Redefining \% on input line 762.
-
-[255 <./img/impl-analisis.png (PNG copy)>]
-<img/impl-ajustes.png, id=3782, 1166.85938pt x 752.8125pt>
+LaTeX Info: Redefining \sptext on input line 757.
+LaTeX Info: Redefining \. on input line 757.
+LaTeX Info: Redefining \% on input line 757.
+ [261]
+<img/impl-ajustes.png, id=3811, 1166.85938pt x 752.8125pt>
 File: img/impl-ajustes.png Graphic file (type png)
 <use img/impl-ajustes.png>
 Package pdftex.def Info: img/impl-ajustes.png  used on input line 765.
 (pdftex.def)             Requested size: 441.01773pt x 284.52098pt.
-LaTeX Info: Redefining \sptext on input line 773.
-LaTeX Info: Redefining \. on input line 773.
-LaTeX Info: Redefining \% on input line 773.
- [256 <./img/impl-ajustes.png (PNG copy)>]
-LaTeX Info: Redefining \sptext on input line 786.
-LaTeX Info: Redefining \. on input line 786.
-LaTeX Info: Redefining \% on input line 786.
- [257]
-LaTeX Info: Redefining \sptext on input line 800.
-LaTeX Info: Redefining \. on input line 800.
-LaTeX Info: Redefining \% on input line 800.
- [258]
+LaTeX Info: Redefining \sptext on input line 769.
+LaTeX Info: Redefining \. on input line 769.
+LaTeX Info: Redefining \% on input line 769.
+ [262 <./img/impl-analisis.png (PNG copy)>]
+LaTeX Info: Redefining \sptext on input line 776.
+LaTeX Info: Redefining \. on input line 776.
+LaTeX Info: Redefining \% on input line 776.
+ [263 <./img/impl-ajustes.png (PNG copy)>]
+LaTeX Info: Redefining \sptext on input line 793.
+LaTeX Info: Redefining \. on input line 793.
+LaTeX Info: Redefining \% on input line 793.
+ [264]
+LaTeX Info: Redefining \sptext on input line 802.
+LaTeX Info: Redefining \. on input line 802.
+LaTeX Info: Redefining \% on input line 802.
+ [265]
 LaTeX Info: Redefining \sptext on input line 835.
 LaTeX Info: Redefining \. on input line 835.
 LaTeX Info: Redefining \% on input line 835.
- [259]
+ [266]
 LaTeX Info: Redefining \sptext on input line 840.
 LaTeX Info: Redefining \. on input line 840.
 LaTeX Info: Redefining \% on input line 840.
- [260]
+ [267]
 LaTeX Info: Redefining \sptext on input line 848.
 LaTeX Info: Redefining \. on input line 848.
 LaTeX Info: Redefining \% on input line 848.
- [261]
-LaTeX Info: Redefining \sptext on input line 858.
-LaTeX Info: Redefining \. on input line 858.
-LaTeX Info: Redefining \% on input line 858.
- [262]
+ [268]
+LaTeX Info: Redefining \sptext on input line 855.
+LaTeX Info: Redefining \. on input line 855.
+LaTeX Info: Redefining \% on input line 855.
+ [269]
 LaTeX Info: Redefining \sptext on input line 868.
 LaTeX Info: Redefining \. on input line 868.
 LaTeX Info: Redefining \% on input line 868.
- [263]
-LaTeX Info: Redefining \sptext on input line 878.
-LaTeX Info: Redefining \. on input line 878.
-LaTeX Info: Redefining \% on input line 878.
- [264]
-LaTeX Info: Redefining \sptext on input line 886.
-LaTeX Info: Redefining \. on input line 886.
-LaTeX Info: Redefining \% on input line 886.
- [265]
-LaTeX Info: Redefining \sptext on input line 897.
-LaTeX Info: Redefining \. on input line 897.
-LaTeX Info: Redefining \% on input line 897.
- [266]
-LaTeX Info: Redefining \sptext on input line 912.
-LaTeX Info: Redefining \. on input line 912.
-LaTeX Info: Redefining \% on input line 912.
- [267])
-LaTeX Info: Redefining \sptext on input line 50.
-LaTeX Info: Redefining \. on input line 50.
-LaTeX Info: Redefining \% on input line 50.
+ [270]
+LaTeX Info: Redefining \sptext on input line 876.
+LaTeX Info: Redefining \. on input line 876.
+LaTeX Info: Redefining \% on input line 876.
+ [271]
+LaTeX Info: Redefining \sptext on input line 883.
+LaTeX Info: Redefining \. on input line 883.
+LaTeX Info: Redefining \% on input line 883.
 
-[268]
+[272]
+LaTeX Info: Redefining \sptext on input line 895.
+LaTeX Info: Redefining \. on input line 895.
+LaTeX Info: Redefining \% on input line 895.
+ [273]
+LaTeX Info: Redefining \sptext on input line 909.
+LaTeX Info: Redefining \. on input line 909.
+LaTeX Info: Redefining \% on input line 909.
+ [274])
+LaTeX Info: Redefining \sptext on input line 53.
+LaTeX Info: Redefining \. on input line 53.
+LaTeX Info: Redefining \% on input line 53.
+ [275]
 \openout2 = `capitulos/10_resultados.aux'.
 
  (capitulos/10_resultados.tex
 Cap\'{\i }tulo 10.
-[269
+[276
 
 
 
 
 ]
-LaTeX Info: Redefining \sptext on input line 72.
-LaTeX Info: Redefining \. on input line 72.
-LaTeX Info: Redefining \% on input line 72.
- [270]
-<img/aro-monitor.png, id=3904, 1166.85938pt x 752.8125pt>
+LaTeX Info: Redefining \sptext on input line 69.
+LaTeX Info: Redefining \. on input line 69.
+LaTeX Info: Redefining \% on input line 69.
+ [277]
+LaTeX Info: Redefining \sptext on input line 99.
+LaTeX Info: Redefining \. on input line 99.
+LaTeX Info: Redefining \% on input line 99.
+ [278]
+<img/aro-monitor.png, id=3942, 1166.85938pt x 752.8125pt>
 File: img/aro-monitor.png Graphic file (type png)
 <use img/aro-monitor.png>
 Package pdftex.def Info: img/aro-monitor.png  used on input line 108.
 (pdftex.def)             Requested size: 441.01773pt x 284.52098pt.
-LaTeX Info: Redefining \sptext on input line 111.
-LaTeX Info: Redefining \. on input line 111.
-LaTeX Info: Redefining \% on input line 111.
- [271]
-LaTeX Info: Redefining \sptext on input line 123.
-LaTeX Info: Redefining \. on input line 123.
-LaTeX Info: Redefining \% on input line 123.
- [272 <./img/aro-monitor.png (PNG copy)>]
-<img/base-sesion-larga.png, id=3918, 455.301pt x 527.571pt>
+LaTeX Info: Redefining \sptext on input line 116.
+LaTeX Info: Redefining \. on input line 116.
+LaTeX Info: Redefining \% on input line 116.
+ [279 <./img/aro-monitor.png (PNG copy)>]
+<img/base-sesion-larga.png, id=3949, 455.301pt x 527.571pt>
 File: img/base-sesion-larga.png Graphic file (type png)
 <use img/base-sesion-larga.png>
 Package pdftex.def Info: img/base-sesion-larga.png  used on input line 127.
@@ -4141,8 +4152,8 @@ Package pdftex.def Info: img/base-sesion-larga.png  used on input line 127.
 LaTeX Info: Redefining \sptext on input line 131.
 LaTeX Info: Redefining \. on input line 131.
 LaTeX Info: Redefining \% on input line 131.
- [273]
-<img/pedalera-vuelta.png, id=3924, 455.301pt x 281.853pt>
+ [280]
+<img/pedalera-vuelta.png, id=3957, 455.301pt x 281.853pt>
 File: img/pedalera-vuelta.png Graphic file (type png)
 <use img/pedalera-vuelta.png>
 Package pdftex.def Info: img/pedalera-vuelta.png  used on input line 136.
@@ -4150,17 +4161,17 @@ Package pdftex.def Info: img/pedalera-vuelta.png  used on input line 136.
 LaTeX Info: Redefining \sptext on input line 140.
 LaTeX Info: Redefining \. on input line 140.
 LaTeX Info: Redefining \% on input line 140.
- [274 <./img/base-sesion-larga.png>]
+ [281 <./img/base-sesion-larga.png>]
 LaTeX Info: Redefining \sptext on input line 174.
 LaTeX Info: Redefining \. on input line 174.
 LaTeX Info: Redefining \% on input line 174.
- [275 <./img/pedalera-vuelta.png>]
+ [282 <./img/pedalera-vuelta.png>]
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 222.
 LaTeX Info: Redefining \sptext on input line 257.
 LaTeX Info: Redefining \. on input line 257.
 LaTeX Info: Redefining \% on input line 257.
- [276]
+ [283]
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 259.
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
@@ -4174,218 +4185,218 @@ LaTeX Font Info:    Faking \texteuro for font family zpltlf
 LaTeX Info: Redefining \sptext on input line 281.
 LaTeX Info: Redefining \. on input line 281.
 LaTeX Info: Redefining \% on input line 281.
- [277]
+ [284]
 LaTeX Info: Redefining \sptext on input line 293.
 LaTeX Info: Redefining \. on input line 293.
 LaTeX Info: Redefining \% on input line 293.
- [278])
-LaTeX Info: Redefining \sptext on input line 51.
-LaTeX Info: Redefining \. on input line 51.
-LaTeX Info: Redefining \% on input line 51.
+ [285])
+LaTeX Info: Redefining \sptext on input line 54.
+LaTeX Info: Redefining \. on input line 54.
+LaTeX Info: Redefining \% on input line 54.
 
-[279]
+[286]
 \openout2 = `capitulos/11_conclusiones.aux'.
 
  (capitulos/11_conclusiones.tex
 Cap\'{\i }tulo 11.
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 4.
-[280
+[287
 
 
 
 
 ]
-LaTeX Info: Redefining \sptext on input line 35.
-LaTeX Info: Redefining \. on input line 35.
-LaTeX Info: Redefining \% on input line 35.
- [281]
+LaTeX Info: Redefining \sptext on input line 33.
+LaTeX Info: Redefining \. on input line 33.
+LaTeX Info: Redefining \% on input line 33.
+ [288]
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 36.
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 36.
 LaTeX Font Info:    Faking \texteuro for font family zpltlf
 (Font)              in TS1 encoding on input line 36.
-LaTeX Info: Redefining \sptext on input line 76.
-LaTeX Info: Redefining \. on input line 76.
-LaTeX Info: Redefining \% on input line 76.
- [282]
-LaTeX Info: Redefining \sptext on input line 92.
-LaTeX Info: Redefining \. on input line 92.
-LaTeX Info: Redefining \% on input line 92.
- [283]
-LaTeX Info: Redefining \sptext on input line 112.
-LaTeX Info: Redefining \. on input line 112.
-LaTeX Info: Redefining \% on input line 112.
- [284]
-LaTeX Info: Redefining \sptext on input line 114.
-LaTeX Info: Redefining \. on input line 114.
-LaTeX Info: Redefining \% on input line 114.
- [285]
-<img/renders/cockpit-perspectiva.jpg, id=4060, 921.4425pt x 772.8875pt>
+LaTeX Info: Redefining \sptext on input line 68.
+LaTeX Info: Redefining \. on input line 68.
+LaTeX Info: Redefining \% on input line 68.
+ [289]
+LaTeX Info: Redefining \sptext on input line 79.
+LaTeX Info: Redefining \. on input line 79.
+LaTeX Info: Redefining \% on input line 79.
+ [290]
+LaTeX Info: Redefining \sptext on input line 99.
+LaTeX Info: Redefining \. on input line 99.
+LaTeX Info: Redefining \% on input line 99.
+ [291]
+LaTeX Info: Redefining \sptext on input line 113.
+LaTeX Info: Redefining \. on input line 113.
+LaTeX Info: Redefining \% on input line 113.
+ [292]
+<img/renders/cockpit-perspectiva.jpg, id=4093, 921.4425pt x 772.8875pt>
 File: img/renders/cockpit-perspectiva.jpg Graphic file (type jpg)
 <use img/renders/cockpit-perspectiva.jpg>
 Package pdftex.def Info: img/renders/cockpit-perspectiva.jpg  used on input lin
 e 118.
 (pdftex.def)             Requested size: 156.03857pt x 130.88202pt.
-<img/renders/cockpit-planta.jpg, id=4061, 1606.0pt x 754.82pt>
+<img/renders/cockpit-planta.jpg, id=4094, 1606.0pt x 754.82pt>
 File: img/renders/cockpit-planta.jpg Graphic file (type jpg)
 <use img/renders/cockpit-planta.jpg>
 Package pdftex.def Info: img/renders/cockpit-planta.jpg  used on input line 119
 .
 (pdftex.def)             Requested size: 216.08998pt x 101.56229pt.
-<img/renders/cockpit-formula.jpg, id=4062, 1606.0pt x 1015.795pt>
+<img/renders/cockpit-formula.jpg, id=4095, 1606.0pt x 1015.795pt>
 File: img/renders/cockpit-formula.jpg Graphic file (type jpg)
 <use img/renders/cockpit-formula.jpg>
 Package pdftex.def Info: img/renders/cockpit-formula.jpg  used on input line 12
 0.
 (pdftex.def)             Requested size: 141.12749pt x 89.26314pt.
-<img/renders/cockpit-gt.jpg, id=4063, 1606.0pt x 1015.795pt>
+<img/renders/cockpit-gt.jpg, id=4096, 1606.0pt x 1015.795pt>
 File: img/renders/cockpit-gt.jpg Graphic file (type jpg)
 <use img/renders/cockpit-gt.jpg>
 Package pdftex.def Info: img/renders/cockpit-gt.jpg  used on input line 121.
 (pdftex.def)             Requested size: 141.12749pt x 89.26314pt.
-<img/renders/cockpit-rally.jpg, id=4064, 1606.0pt x 1015.795pt>
+<img/renders/cockpit-rally.jpg, id=4097, 1606.0pt x 1015.795pt>
 File: img/renders/cockpit-rally.jpg Graphic file (type jpg)
 <use img/renders/cockpit-rally.jpg>
 Package pdftex.def Info: img/renders/cockpit-rally.jpg  used on input line 122.
 
 (pdftex.def)             Requested size: 141.12749pt x 89.26314pt.
-<img/renders/3dof-reposo.jpg, id=4065, 946.53625pt x 990.70125pt>
+LaTeX Info: Redefining \sptext on input line 126.
+LaTeX Info: Redefining \. on input line 126.
+LaTeX Info: Redefining \% on input line 126.
+ [293]
+<img/renders/3dof-reposo.jpg, id=4103, 946.53625pt x 990.70125pt>
 File: img/renders/3dof-reposo.jpg Graphic file (type jpg)
 <use img/renders/3dof-reposo.jpg>
 Package pdftex.def Info: img/renders/3dof-reposo.jpg  used on input line 129.
 (pdftex.def)             Requested size: 135.92271pt x 142.2648pt.
-<img/renders/3dof-curva.jpg, id=4066, 542.025pt x 844.15375pt>
+<img/renders/3dof-curva.jpg, id=4104, 542.025pt x 844.15375pt>
 File: img/renders/3dof-curva.jpg Graphic file (type jpg)
 <use img/renders/3dof-curva.jpg>
 Package pdftex.def Info: img/renders/3dof-curva.jpg  used on input line 130.
 (pdftex.def)             Requested size: 91.34077pt x 142.2548pt.
-<img/renders/3dof-frenada.jpg, id=4067, 1378.14874pt x 1016.79875pt>
+<img/renders/3dof-frenada.jpg, id=4105, 1378.14874pt x 1016.79875pt>
 File: img/renders/3dof-frenada.jpg Graphic file (type jpg)
 <use img/renders/3dof-frenada.jpg>
 Package pdftex.def Info: img/renders/3dof-frenada.jpg  used on input line 131.
 (pdftex.def)             Requested size: 161.96404pt x 119.49713pt.
-<img/renders/3dof-aceleracion.jpg, id=4068, 1378.14874pt x 1016.79875pt>
+<img/renders/3dof-aceleracion.jpg, id=4106, 1378.14874pt x 1016.79875pt>
 File: img/renders/3dof-aceleracion.jpg Graphic file (type jpg)
 <use img/renders/3dof-aceleracion.jpg>
 Package pdftex.def Info: img/renders/3dof-aceleracion.jpg  used on input line 1
 32.
 (pdftex.def)             Requested size: 161.96404pt x 119.49713pt.
-LaTeX Info: Redefining \sptext on input line 136.
-LaTeX Info: Redefining \. on input line 136.
-LaTeX Info: Redefining \% on input line 136.
- [286 <./img/renders/cockpit-perspectiva.jpg> <./img/renders/cockpit-planta.jpg
+LaTeX Info: Redefining \sptext on input line 141.
+LaTeX Info: Redefining \. on input line 141.
+LaTeX Info: Redefining \% on input line 141.
+ [294 <./img/renders/cockpit-perspectiva.jpg> <./img/renders/cockpit-planta.jpg
 > <./img/renders/cockpit-formula.jpg> <./img/renders/cockpit-gt.jpg> <./img/ren
-ders/cockpit-rally.jpg>]
-LaTeX Info: Redefining \sptext on input line 149.
-LaTeX Info: Redefining \. on input line 149.
-LaTeX Info: Redefining \% on input line 149.
- [287 <./img/renders/3dof-reposo.jpg> <./img/renders/3dof-curva.jpg> <./img/ren
-ders/3dof-frenada.jpg> <./img/renders/3dof-aceleracion.jpg>])
-LaTeX Info: Redefining \sptext on input line 52.
-LaTeX Info: Redefining \. on input line 52.
-LaTeX Info: Redefining \% on input line 52.
- [288]
+ders/cockpit-rally.jpg> <./img/renders/3dof-reposo.jpg> <./img/renders/3dof-cur
+va.jpg> <./img/renders/3dof-frenada.jpg> <./img/renders/3dof-aceleracion.jpg>])
+LaTeX Info: Redefining \sptext on input line 55.
+LaTeX Info: Redefining \. on input line 55.
+LaTeX Info: Redefining \% on input line 55.
+ [295]
 \openout2 = `apendices/A_apendice.aux'.
 
  (apendices/A_apendice.tex
 Ap\'{e}ndice A.
-[289
+[296
 
 
 
 
 ]
-LaTeX Info: Redefining \sptext on input line 57.
-LaTeX Info: Redefining \. on input line 57.
-LaTeX Info: Redefining \% on input line 57.
- [290]
-LaTeX Info: Redefining \sptext on input line 87.
-LaTeX Info: Redefining \. on input line 87.
-LaTeX Info: Redefining \% on input line 87.
- [291])
-LaTeX Info: Redefining \sptext on input line 56.
-LaTeX Info: Redefining \. on input line 56.
-LaTeX Info: Redefining \% on input line 56.
- [292]
-LaTeX Info: Redefining \sptext on input line 56.
-LaTeX Info: Redefining \. on input line 56.
-LaTeX Info: Redefining \% on input line 56.
- [293]
-LaTeX Font Info:    Trying to load font information for T1+qhv on input line 60
+LaTeX Info: Redefining \sptext on input line 52.
+LaTeX Info: Redefining \. on input line 52.
+LaTeX Info: Redefining \% on input line 52.
+ [297]
+LaTeX Info: Redefining \sptext on input line 81.
+LaTeX Info: Redefining \. on input line 81.
+LaTeX Info: Redefining \% on input line 81.
+ [298]
+LaTeX Info: Redefining \sptext on input line 99.
+LaTeX Info: Redefining \. on input line 99.
+LaTeX Info: Redefining \% on input line 99.
+ [299])
+LaTeX Info: Redefining \sptext on input line 59.
+LaTeX Info: Redefining \. on input line 59.
+LaTeX Info: Redefining \% on input line 59.
+ [300]
+LaTeX Font Info:    Trying to load font information for T1+qhv on input line 63
 .
 
 (C:\Users\Alejandro\AppData\Local\Programs\MiKTeX\tex/latex/tex-gyre\t1qhv.fd
 File: t1qhv.fd 2009/09/25 v1.2 font definition file for T1/qhv
 )
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 11.28003pt on input line 60.
+(Font)              scaled to size 11.28003pt on input line 63.
 LaTeX Font Info:    Font shape `T1/qhv/m/it' will be
-(Font)              scaled to size 11.28003pt on input line 60.
+(Font)              scaled to size 11.28003pt on input line 63.
 LaTeX Font Info:    Font shape `T1/qhv/m/sc' will be
-(Font)              scaled to size 11.28003pt on input line 60.
+(Font)              scaled to size 11.28003pt on input line 63.
 
-[294
+[301
 
 
 
 {C:/Users/Alejandro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/tex-gyre/q-ec
 .enc}{C:/Users/Alejandro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/tex-gyre
 /q-ec-sc.enc}]
-LaTeX Info: Redefining \sptext on input line 60.
-LaTeX Info: Redefining \. on input line 60.
-LaTeX Info: Redefining \% on input line 60.
- [295]
-LaTeX Info: Redefining \sptext on input line 60.
-LaTeX Info: Redefining \. on input line 60.
-LaTeX Info: Redefining \% on input line 60.
- [296]
+LaTeX Info: Redefining \sptext on input line 63.
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+ [302]
+LaTeX Info: Redefining \sptext on input line 63.
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+ [303]
 
 Package biblatex Warning: No driver for 'standard'.
-(biblatex)                Using fallback driver on input line 60.
+(biblatex)                Using fallback driver on input line 63.
 
-LaTeX Info: Redefining \sptext on input line 60.
-LaTeX Info: Redefining \. on input line 60.
-LaTeX Info: Redefining \% on input line 60.
-[297]
+LaTeX Info: Redefining \sptext on input line 63.
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+[304]
 
 Package biblatex Warning: No driver for 'standard'.
-(biblatex)                Using fallback driver on input line 60.
+(biblatex)                Using fallback driver on input line 63.
 
-LaTeX Info: Redefining \sptext on input line 60.
-LaTeX Info: Redefining \. on input line 60.
-LaTeX Info: Redefining \% on input line 60.
-[298]
+LaTeX Info: Redefining \sptext on input line 63.
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+[305]
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 8.27202pt on input line 60.
-LaTeX Info: Redefining \sptext on input line 60.
-LaTeX Info: Redefining \. on input line 60.
-LaTeX Info: Redefining \% on input line 60.
- [299]
-LaTeX Info: Redefining \sptext on input line 60.
-LaTeX Info: Redefining \. on input line 60.
-LaTeX Info: Redefining \% on input line 60.
- [300]
-LaTeX Info: Redefining \sptext on input line 60.
-LaTeX Info: Redefining \. on input line 60.
-LaTeX Info: Redefining \% on input line 60.
- [301]
-LaTeX Info: Redefining \sptext on input line 60.
-LaTeX Info: Redefining \. on input line 60.
-LaTeX Info: Redefining \% on input line 60.
- [302] (main.gls
+(Font)              scaled to size 8.27202pt on input line 63.
+LaTeX Info: Redefining \sptext on input line 63.
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+ [306]
+LaTeX Info: Redefining \sptext on input line 63.
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+ [307]
+LaTeX Info: Redefining \sptext on input line 63.
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+ [308]
+LaTeX Info: Redefining \sptext on input line 63.
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+ [309] (main.gls
 LaTeX Info: Redefining \sptext on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [303] [304
+ [310] [311
 
 
 ])
-LaTeX Info: Redefining \sptext on input line 65.
-LaTeX Info: Redefining \. on input line 65.
-LaTeX Info: Redefining \% on input line 65.
- [305] (main.aux
+LaTeX Info: Redefining \sptext on input line 68.
+LaTeX Info: Redefining \. on input line 68.
+LaTeX Info: Redefining \% on input line 68.
+ [312] (main.aux
 LaTeX Info: Redefining \sptext on input line 18.
 LaTeX Info: Redefining \. on input line 18.
 LaTeX Info: Redefining \% on input line 18.
@@ -4404,19 +4415,19 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 9271392238BDE42E39C3127C871B1EE5;31327.
+(rerunfilecheck)             Checksum: DF2F46E118247BEDAE82BD091C8F9C2D;31327.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 67684 strings out of 467870
- 1529278 string characters out of 5416418
- 2514205 words of memory out of 5000000
- 94196 multiletter control sequences out of 15000+600000
+ 67696 strings out of 467870
+ 1529580 string characters out of 5416418
+ 2515188 words of memory out of 5000000
+ 94199 multiletter control sequences out of 15000+600000
  779213 words of font info for 189 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 104i,19n,120p,2554b,3748s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 104i,19n,120p,2554b,3776s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 pdfTeX warning (dest): name{page.xvii} has been referenced but does not exist, 
 replaced by a fixed one
@@ -4438,9 +4449,9 @@ ic/newpx/zplb.pfb><C:/Users/Alejandro/AppData/Local/Programs/MiKTeX/fonts/type1
 /public/newpx/zplbi.pfb><C:/Users/Alejandro/AppData/Local/Programs/MiKTeX/fonts
 /type1/public/newpx/zplr.pfb><C:/Users/Alejandro/AppData/Local/Programs/MiKTeX/
 fonts/type1/public/newpx/zplri.pfb>
-Output written on main.pdf (331 pages, 20833188 bytes).
+Output written on main.pdf (338 pages, 21258561 bytes).
 PDF statistics:
- 4687 PDF objects out of 5155 (max. 8388607)
- 1258 named destinations out of 1440 (max. 500000)
+ 4725 PDF objects out of 5155 (max. 8388607)
+ 1267 named destinations out of 1440 (max. 500000)
  1996 words of extra memory for PDF output out of 10000 (max. 10000000)
 

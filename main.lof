@@ -6,89 +6,89 @@
 \contentsline {figure}{\numberline {1.1}{\ignorespaces Periféricos del ecosistema VH SimGrid}}{3}{figure.caption.14}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Análisis DAFO del ecosistema VH SimGrid}}{14}{figure.caption.42}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Lean Canvas del ecosistema VH SimGrid}}{17}{figure.caption.51}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Lean Canvas del ecosistema VH SimGrid}}{17}{figure.caption.50}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Evolución de los miembros de iRacing}}{34}{figure.caption.85}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Audiencia digital del campeonato de eSports de la Fórmula 1}}{40}{figure.caption.103}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Comunicación entre el simulador y los periféricos}}{43}{figure.caption.111}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Deformación de la zona de contacto del neumático y ángulo de deriva~$\alpha $. Fuente: \blx@tocontentsinit {0}\parencite {iad_2026_deriva}.}}{45}{figure.caption.115}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Fuerza lateral del neumático en función del ángulo de deriva para distintas cargas verticales (en color, modelos; en negro, datos medidos). Fuente: \blx@tocontentsinit {0}\parencite {sciencedirect_magic_formula}.}}{45}{figure.caption.115}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Telemetría del motor y la transmisión en una vuelta de simulador}}{46}{figure.caption.117}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Telemetría de la suspensión en una vuelta de simulador}}{46}{figure.caption.117}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Motor de corriente continua con escobillas}}{51}{figure.caption.130}%
-\contentsline {figure}{\numberline {4.9}{\ignorespaces Motor sin escobillas de imanes permanentes (BLDC/PMSM)}}{51}{figure.caption.130}%
-\contentsline {figure}{\numberline {4.10}{\ignorespaces Motor de imanes permanentes de doble estátor}}{51}{figure.caption.130}%
-\contentsline {figure}{\numberline {4.11}{\ignorespaces Funcionamiento de una célula de carga}}{55}{figure.caption.141}%
-\contentsline {figure}{\numberline {4.12}{\ignorespaces Estimaciones del mercado de simuladores de carreras}}{62}{figure.caption.160}%
-\contentsline {figure}{\numberline {4.13}{\ignorespaces Facturación anual de Endor AG (Fanatec)}}{62}{figure.caption.161}%
-\contentsline {figure}{\numberline {4.14}{\ignorespaces Capas entre el simulador y el motor de una base, y alcance de cada proyecto abierto}}{70}{figure.caption.185}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Evolución de los miembros de iRacing}}{35}{figure.caption.85}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Audiencia digital del campeonato de eSports de la Fórmula 1}}{42}{figure.caption.103}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Comunicación entre el simulador y los periféricos}}{45}{figure.caption.111}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Deformación de la zona de contacto del neumático y ángulo de deriva~$\alpha $. Fuente: \blx@tocontentsinit {0}\parencite {iad_2026_deriva}.}}{46}{figure.caption.115}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Fuerza lateral del neumático en función del ángulo de deriva para distintas cargas verticales (en color, modelos; en negro, datos medidos). Fuente: \blx@tocontentsinit {0}\parencite {sciencedirect_magic_formula}.}}{46}{figure.caption.115}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Telemetría de una vuelta en MoTeC i2}}{47}{figure.caption.117}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Comparación de dos vueltas en MoTeC i2}}{47}{figure.caption.118}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Motor de corriente continua con escobillas}}{52}{figure.caption.131}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Motor sin escobillas de imanes permanentes (BLDC/PMSM)}}{52}{figure.caption.131}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Motor de imanes permanentes de doble estátor}}{52}{figure.caption.131}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Funcionamiento de una célula de carga}}{57}{figure.caption.142}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Estimaciones del mercado de simuladores de carreras}}{64}{figure.caption.161}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces Facturación anual de Endor AG (Fanatec)}}{65}{figure.caption.162}%
+\contentsline {figure}{\numberline {4.14}{\ignorespaces Capas entre el simulador y el motor de una base, y alcance de cada proyecto abierto}}{73}{figure.caption.186}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Etapas de la metodología \emph {Design Science Research}}}{78}{figure.caption.202}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Tablero Kanban del proyecto en GitHub Projects}}{80}{figure.caption.205}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Etapas de la metodología \emph {Design Science Research}}}{81}{figure.caption.203}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Tablero Kanban del proyecto en GitHub Projects}}{83}{figure.caption.206}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Diagrama de Gantt}}{83}{figure.caption.209}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Diagrama de Gantt}}{87}{figure.caption.210}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Diagrama de contexto de VH SimGrid}}{85}{figure.caption.213}%
-\contentsline {figure}{\numberline {7.2}{\ignorespaces Diagrama de casos de uso de la configuración del puesto}}{136}{figure.caption.344}%
-\contentsline {figure}{\numberline {7.3}{\ignorespaces Diagrama de casos de uso de la conducción y el análisis}}{136}{figure.caption.344}%
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Diagrama de contexto de VH SimGrid}}{90}{figure.caption.214}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Diagrama de casos de uso de la configuración del puesto}}{140}{figure.caption.345}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Diagrama de casos de uso de la conducción y el análisis}}{140}{figure.caption.345}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {8.1}{\ignorespaces Diagrama de bloques del ecosistema VH SimGrid. (Fuente propia)}}{148}{figure.caption.357}%
-\contentsline {figure}{\numberline {8.2}{\ignorespaces Esquema de conexiones del aro VH Formula Apex. (Fuente propia)}}{152}{figure.caption.371}%
-\contentsline {figure}{\numberline {8.3}{\ignorespaces Diseño del aro VH Formula Apex. (Fuente propia)}}{153}{figure.caption.373}%
-\contentsline {figure}{\numberline {8.4}{\ignorespaces Renders del aro VH Formula Apex. (Fuente propia)}}{153}{figure.caption.374}%
-\contentsline {figure}{\numberline {8.5}{\ignorespaces Esquema de conexiones de la pedalera VH Axis. (Fuente propia)}}{155}{figure.caption.379}%
-\contentsline {figure}{\numberline {8.6}{\ignorespaces Diseño de la pedalera VH Axis. (Fuente propia)}}{156}{figure.caption.381}%
-\contentsline {figure}{\numberline {8.7}{\ignorespaces Renders de la pedalera VH Axis. (Fuente propia)}}{156}{figure.caption.382}%
-\contentsline {figure}{\numberline {8.8}{\ignorespaces Esquema de conexiones de la base VH Grid DD15. (Fuente propia)}}{158}{figure.caption.387}%
-\contentsline {figure}{\numberline {8.9}{\ignorespaces Diseño de la base VH Grid DD15. (Fuente propia)}}{159}{figure.caption.389}%
-\contentsline {figure}{\numberline {8.10}{\ignorespaces Renders de la base VH Grid DD15. (Fuente propia)}}{159}{figure.caption.390}%
-\contentsline {figure}{\numberline {8.11}{\ignorespaces Arquitectura en capas del firmware de los tres periféricos. (Fuente propia)}}{160}{figure.caption.393}%
-\contentsline {figure}{\numberline {8.12}{\ignorespaces Cadena de procesado de la fuerza en la base VH Grid DD15. (Fuente propia)}}{162}{figure.caption.398}%
-\contentsline {figure}{\numberline {8.13}{\ignorespaces Arquitectura de la aplicación VH SimGrid. (Fuente propia)}}{165}{figure.caption.403}%
-\contentsline {figure}{\numberline {8.14}{\ignorespaces Secuencia de conexión entre la aplicación y un periférico. (Fuente propia)}}{168}{figure.caption.413}%
-\contentsline {figure}{\numberline {8.15}{\ignorespaces Secuencia de vinculación y envío del \textit {dash} a un dispositivo móvil. (Fuente propia)}}{173}{figure.caption.429}%
-\contentsline {figure}{\numberline {8.16}{\ignorespaces Flujo del asistente de primera configuración. (Fuente propia)}}{178}{figure.caption.438}%
-\contentsline {figure}{\numberline {8.17}{\ignorespaces Flujo de la calibración guiada de los pedales. (Fuente propia)}}{179}{figure.caption.440}%
-\contentsline {figure}{\numberline {8.18}{\ignorespaces Flujo de la actualización de firmware de un periférico. (Fuente propia)}}{181}{figure.caption.442}%
-\contentsline {figure}{\numberline {8.19}{\ignorespaces Flujo de la aplicación automática de perfiles. (Fuente propia)}}{182}{figure.caption.444}%
-\contentsline {figure}{\numberline {8.20}{\ignorespaces Estructura general de la ventana}}{184}{figure.caption.447}%
-\contentsline {figure}{\numberline {8.21}{\ignorespaces Página de inicio}}{186}{figure.caption.455}%
-\contentsline {figure}{\numberline {8.22}{\ignorespaces Página de configuración de la base}}{187}{figure.caption.463}%
-\contentsline {figure}{\numberline {8.23}{\ignorespaces Página de configuración del aro}}{188}{figure.caption.471}%
-\contentsline {figure}{\numberline {8.24}{\ignorespaces Página de configuración de la pedalera}}{190}{figure.caption.480}%
-\contentsline {figure}{\numberline {8.25}{\ignorespaces Biblioteca de dashes}}{191}{figure.caption.489}%
-\contentsline {figure}{\numberline {8.26}{\ignorespaces Editor de dashes}}{192}{figure.caption.497}%
-\contentsline {figure}{\numberline {8.27}{\ignorespaces Ingeniero de pista: avisos}}{194}{figure.caption.507}%
-\contentsline {figure}{\numberline {8.28}{\ignorespaces Ingeniero de pista: estrategia}}{195}{figure.caption.514}%
-\contentsline {figure}{\numberline {8.29}{\ignorespaces Lista de sesiones}}{196}{figure.caption.523}%
-\contentsline {figure}{\numberline {8.30}{\ignorespaces Análisis de una sesión}}{197}{figure.caption.529}%
-\contentsline {figure}{\numberline {8.31}{\ignorespaces Ajustes de la aplicación}}{198}{figure.caption.538}%
-\contentsline {figure}{\numberline {8.32}{\ignorespaces Paleta de colores}}{199}{figure.caption.547}%
-\contentsline {figure}{\numberline {8.33}{\ignorespaces Tipografía}}{200}{figure.caption.549}%
-\contentsline {figure}{\numberline {8.34}{\ignorespaces Iconografía}}{201}{figure.caption.551}%
-\contentsline {figure}{\numberline {8.35}{\ignorespaces Componentes reutilizables}}{201}{figure.caption.553}%
-\contentsline {figure}{\numberline {8.36}{\ignorespaces Niveles de prueba}}{203}{figure.caption.555}%
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Diagrama de bloques del ecosistema VH SimGrid. (Fuente propia)}}{152}{figure.caption.358}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Esquema de conexiones del aro VH Formula Apex. (Fuente propia)}}{156}{figure.caption.372}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces Diseño del aro VH Formula Apex. (Fuente propia)}}{157}{figure.caption.374}%
+\contentsline {figure}{\numberline {8.4}{\ignorespaces Renders del aro VH Formula Apex. (Fuente propia)}}{157}{figure.caption.375}%
+\contentsline {figure}{\numberline {8.5}{\ignorespaces Esquema de conexiones de la pedalera VH Axis. (Fuente propia)}}{159}{figure.caption.380}%
+\contentsline {figure}{\numberline {8.6}{\ignorespaces Diseño de la pedalera VH Axis. (Fuente propia)}}{160}{figure.caption.382}%
+\contentsline {figure}{\numberline {8.7}{\ignorespaces Renders de la pedalera VH Axis. (Fuente propia)}}{160}{figure.caption.383}%
+\contentsline {figure}{\numberline {8.8}{\ignorespaces Esquema de conexiones de la base VH Grid DD15. (Fuente propia)}}{162}{figure.caption.388}%
+\contentsline {figure}{\numberline {8.9}{\ignorespaces Diseño de la base VH Grid DD15. (Fuente propia)}}{163}{figure.caption.390}%
+\contentsline {figure}{\numberline {8.10}{\ignorespaces Renders de la base VH Grid DD15. (Fuente propia)}}{163}{figure.caption.391}%
+\contentsline {figure}{\numberline {8.11}{\ignorespaces Arquitectura en capas del firmware de los tres periféricos. (Fuente propia)}}{164}{figure.caption.394}%
+\contentsline {figure}{\numberline {8.12}{\ignorespaces Cadena de procesado de la fuerza en la base VH Grid DD15. (Fuente propia)}}{166}{figure.caption.399}%
+\contentsline {figure}{\numberline {8.13}{\ignorespaces Arquitectura de la aplicación VH SimGrid. (Fuente propia)}}{169}{figure.caption.404}%
+\contentsline {figure}{\numberline {8.14}{\ignorespaces Secuencia de conexión entre la aplicación y un periférico. (Fuente propia)}}{172}{figure.caption.414}%
+\contentsline {figure}{\numberline {8.15}{\ignorespaces Secuencia de vinculación y envío del \textit {dash} a un dispositivo móvil. (Fuente propia)}}{177}{figure.caption.430}%
+\contentsline {figure}{\numberline {8.16}{\ignorespaces Flujo del asistente de primera configuración. (Fuente propia)}}{183}{figure.caption.439}%
+\contentsline {figure}{\numberline {8.17}{\ignorespaces Flujo de la calibración guiada de los pedales. (Fuente propia)}}{184}{figure.caption.441}%
+\contentsline {figure}{\numberline {8.18}{\ignorespaces Flujo de la actualización de firmware de un periférico. (Fuente propia)}}{185}{figure.caption.443}%
+\contentsline {figure}{\numberline {8.19}{\ignorespaces Flujo de la aplicación automática de perfiles. (Fuente propia)}}{187}{figure.caption.445}%
+\contentsline {figure}{\numberline {8.20}{\ignorespaces Estructura general de la ventana}}{188}{figure.caption.448}%
+\contentsline {figure}{\numberline {8.21}{\ignorespaces Página de inicio}}{190}{figure.caption.456}%
+\contentsline {figure}{\numberline {8.22}{\ignorespaces Página de configuración de la base}}{191}{figure.caption.464}%
+\contentsline {figure}{\numberline {8.23}{\ignorespaces Página de configuración del aro}}{193}{figure.caption.472}%
+\contentsline {figure}{\numberline {8.24}{\ignorespaces Página de configuración de la pedalera}}{194}{figure.caption.481}%
+\contentsline {figure}{\numberline {8.25}{\ignorespaces Biblioteca de dashes}}{195}{figure.caption.490}%
+\contentsline {figure}{\numberline {8.26}{\ignorespaces Editor de dashes}}{196}{figure.caption.498}%
+\contentsline {figure}{\numberline {8.27}{\ignorespaces Ingeniero de pista: avisos}}{198}{figure.caption.508}%
+\contentsline {figure}{\numberline {8.28}{\ignorespaces Ingeniero de pista: estrategia}}{199}{figure.caption.515}%
+\contentsline {figure}{\numberline {8.29}{\ignorespaces Lista de sesiones}}{200}{figure.caption.524}%
+\contentsline {figure}{\numberline {8.30}{\ignorespaces Análisis de una sesión}}{201}{figure.caption.530}%
+\contentsline {figure}{\numberline {8.31}{\ignorespaces Ajustes de la aplicación}}{202}{figure.caption.539}%
+\contentsline {figure}{\numberline {8.32}{\ignorespaces Paleta de colores}}{203}{figure.caption.548}%
+\contentsline {figure}{\numberline {8.33}{\ignorespaces Tipografía}}{204}{figure.caption.550}%
+\contentsline {figure}{\numberline {8.34}{\ignorespaces Iconografía}}{205}{figure.caption.552}%
+\contentsline {figure}{\numberline {8.35}{\ignorespaces Componentes reutilizables}}{205}{figure.caption.554}%
+\contentsline {figure}{\numberline {8.36}{\ignorespaces Niveles de prueba}}{207}{figure.caption.556}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {9.1}{\ignorespaces Proceso de fabricación de cada pieza. (Fuente propia)}}{213}{figure.caption.579}%
-\contentsline {figure}{\numberline {9.2}{\ignorespaces Prototipos de los periféricos en poliestireno, madera y PLA. (Fuente propia)}}{214}{figure.caption.581}%
-\contentsline {figure}{\numberline {9.3}{\ignorespaces Acabados de las piezas finales en ABS. (Fuente propia)}}{216}{figure.caption.585}%
-\contentsline {figure}{\numberline {9.4}{\ignorespaces Electrónica montada de los tres periféricos. (Fuente propia)}}{217}{figure.caption.590}%
-\contentsline {figure}{\numberline {9.5}{\ignorespaces Página de la base: pestaña \textit {Varios}}}{240}{figure.caption.644}%
-\contentsline {figure}{\numberline {9.6}{\ignorespaces Página de la pedalera}}{241}{figure.caption.645}%
-\contentsline {figure}{\numberline {9.7}{\ignorespaces Página del aro: asignación de luces}}{242}{figure.caption.647}%
-\contentsline {figure}{\numberline {9.8}{\ignorespaces Página de inicio con los periféricos conectados}}{245}{figure.caption.656}%
-\contentsline {figure}{\numberline {9.9}{\ignorespaces Visor de telemetría}}{246}{figure.caption.657}%
-\contentsline {figure}{\numberline {9.10}{\ignorespaces Editor de \textit {dashes}}}{248}{figure.caption.663}%
-\contentsline {figure}{\numberline {9.11}{\ignorespaces Ingeniero de pista: avisos}}{251}{figure.caption.671}%
-\contentsline {figure}{\numberline {9.12}{\ignorespaces Calculadora de estrategia}}{252}{figure.caption.675}%
-\contentsline {figure}{\numberline {9.13}{\ignorespaces Análisis de una sesión}}{255}{figure.caption.684}%
-\contentsline {figure}{\numberline {9.14}{\ignorespaces Ajustes de la aplicación}}{256}{figure.caption.687}%
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Proceso de fabricación de cada pieza. (Fuente propia)}}{217}{figure.caption.581}%
+\contentsline {figure}{\numberline {9.2}{\ignorespaces Prototipos de los periféricos en poliestireno, madera y PLA. (Fuente propia)}}{218}{figure.caption.583}%
+\contentsline {figure}{\numberline {9.3}{\ignorespaces Acabados de las piezas finales en ABS. (Fuente propia)}}{220}{figure.caption.587}%
+\contentsline {figure}{\numberline {9.4}{\ignorespaces Electrónica montada de los tres periféricos. (Fuente propia)}}{221}{figure.caption.592}%
+\contentsline {figure}{\numberline {9.5}{\ignorespaces Página de la base: pestaña \textit {Varios}}}{246}{figure.caption.646}%
+\contentsline {figure}{\numberline {9.6}{\ignorespaces Página de la pedalera}}{247}{figure.caption.647}%
+\contentsline {figure}{\numberline {9.7}{\ignorespaces Página del aro: asignación de luces}}{248}{figure.caption.649}%
+\contentsline {figure}{\numberline {9.8}{\ignorespaces Página de inicio con los periféricos conectados}}{251}{figure.caption.658}%
+\contentsline {figure}{\numberline {9.9}{\ignorespaces Visor de telemetría}}{252}{figure.caption.659}%
+\contentsline {figure}{\numberline {9.10}{\ignorespaces Editor de \textit {dashes}}}{254}{figure.caption.665}%
+\contentsline {figure}{\numberline {9.11}{\ignorespaces Ingeniero de pista: avisos}}{257}{figure.caption.673}%
+\contentsline {figure}{\numberline {9.12}{\ignorespaces Calculadora de estrategia}}{258}{figure.caption.677}%
+\contentsline {figure}{\numberline {9.13}{\ignorespaces Análisis de una sesión}}{262}{figure.caption.686}%
+\contentsline {figure}{\numberline {9.14}{\ignorespaces Ajustes de la aplicación}}{263}{figure.caption.689}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {10.1}{\ignorespaces Modo Controles del aro}}{272}{figure.caption.732}%
-\contentsline {figure}{\numberline {10.2}{\ignorespaces Registro de una sesión larga de la base}}{274}{figure.caption.736}%
-\contentsline {figure}{\numberline {10.3}{\ignorespaces Acelerador y freno en una vuelta}}{275}{figure.caption.737}%
+\contentsline {figure}{\numberline {10.1}{\ignorespaces Modo Controles del aro}}{279}{figure.caption.734}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces Registro de una sesión larga de la base}}{281}{figure.caption.738}%
+\contentsline {figure}{\numberline {10.3}{\ignorespaces Acelerador y freno en una vuelta}}{282}{figure.caption.739}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {11.1}{\ignorespaces Diseño del \textit {cockpit} propio con los tres periféricos y las tres posturas de conducción. (Fuente propia)}}{286}{figure.caption.759}%
-\contentsline {figure}{\numberline {11.2}{\ignorespaces Diseño de la plataforma de movimiento 3DOF en distintas posturas. (Fuente propia)}}{287}{figure.caption.760}%
+\contentsline {figure}{\numberline {11.1}{\ignorespaces Diseño del \textit {cockpit} propio con los tres periféricos y las tres posturas de conducción. (Fuente propia)}}{294}{figure.caption.761}%
+\contentsline {figure}{\numberline {11.2}{\ignorespaces Diseño de la plataforma de movimiento 3DOF en distintas posturas. (Fuente propia)}}{294}{figure.caption.762}%
 \addvspace {10\p@ }

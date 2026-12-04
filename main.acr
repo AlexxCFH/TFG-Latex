@@ -8,7 +8,7 @@
 		\setentrycounter[]{page}\glslocationcstoencap{glsnumberformat}{es@scroman}{xvii}}}%
 \glossentry{dfu}{\glossaryentrynumbers{\relax 
 		\setentrycounter[]{page}\glslocationcstoencap{glsnumberformat}{es@scroman}{xvii}\delimN 
-		\setentrycounter[]{page}\glsnumberformat{293}}}%
+		\setentrycounter[]{page}\glsnumberformat{300}}}%
 \glossentry{dsr}{\glossaryentrynumbers{\relax 
 		\setentrycounter[]{page}\glslocationcstoencap{glsnumberformat}{es@scroman}{xvii}}}\glsgroupskip
 \glsgroupheading{E}\relax \glsresetentrylist %
@@ -36,7 +36,7 @@
 \glsgroupheading{Q}\relax \glsresetentrylist %
 \glossentry{qr}{\glossaryentrynumbers{\relax 
 		\setentrycounter[]{page}\glslocationcstoencap{glsnumberformat}{es@scroman}{xvii}\delimN 
-		\setentrycounter[]{page}\glsnumberformat{292}}}\glsgroupskip
+		\setentrycounter[]{page}\glsnumberformat{299}}}\glsgroupskip
 \glsgroupheading{R}\relax \glsresetentrylist %
 \glossentry{rpm}{\glossaryentrynumbers{\relax 
 		\setentrycounter[]{page}\glslocationcstoencap{glsnumberformat}{es@scroman}{xvii}}}\glsgroupskip
@@ -50,7 +50,7 @@
 		\setentrycounter[]{page}\glslocationcstoencap{glsnumberformat}{es@scroman}{xvii}}}%
 \glossentry{usb}{\glossaryentrynumbers{\relax 
 		\setentrycounter[]{page}\glslocationcstoencap{glsnumberformat}{es@scroman}{xvii}\delimN 
-		\setentrycounter[]{page}\glsnumberformat{289}}}%
+		\setentrycounter[]{page}\glsnumberformat{296}}}%
 \glossentry{ux}{\glossaryentrynumbers{\relax 
 		\setentrycounter[]{page}\glslocationcstoencap{glsnumberformat}{es@scroman}{xvii}}}%
 \end{theglossary}\glossarypostamble

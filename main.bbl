@@ -3283,6 +3283,40 @@
       \verb https://traxion.gg/
       \endverb
     \endentry
+    \entry{trinacria_motec}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=cb1dd7d0e9fb112ec0846bd74ccdcb38}{%
+           family={{Trinacria Simracing}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{cb1dd7d0e9fb112ec0846bd74ccdcb38}
+      \strng{fullhash}{cb1dd7d0e9fb112ec0846bd74ccdcb38}
+      \strng{fullhashraw}{cb1dd7d0e9fb112ec0846bd74ccdcb38}
+      \strng{bibnamehash}{cb1dd7d0e9fb112ec0846bd74ccdcb38}
+      \strng{authorbibnamehash}{cb1dd7d0e9fb112ec0846bd74ccdcb38}
+      \strng{authornamehash}{cb1dd7d0e9fb112ec0846bd74ccdcb38}
+      \strng{authorfullhash}{cb1dd7d0e9fb112ec0846bd74ccdcb38}
+      \strng{authorfullhashraw}{cb1dd7d0e9fb112ec0846bd74ccdcb38}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Beginner's Guide to Telemetry Analysis ({MoTeC})}
+      \field{urlday}{2}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://trinacriasimracing.wordpress.com/beginners-guide-to-telemetry-analysis-motec/
+      \endverb
+      \verb{url}
+      \verb https://trinacriasimracing.wordpress.com/beginners-guide-to-telemetry-analysis-motec/
+      \endverb
+    \endentry
     \entry{openffboard_github}{online}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=e0c54db3fdee46b08fb7bfb62a3aa51d}{%

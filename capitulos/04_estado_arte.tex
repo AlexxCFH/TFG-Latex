@@ -178,7 +178,6 @@ Esta sección describe los fundamentos técnicos de cada elemento de ese lazo, e
 
 \input{capitulos/figures/communication_diagram}
 
-\clearpage   % la subsección empieza en página nueva
 \subsection{Simulación de conducción}
 \label{sec:simulacion-conduccion}
 El primer elemento de este lazo es el propio simulador, cuya función es calcular, a partir de las entradas del piloto, cómo se comporta el coche en cada instante y traducir dicho comportamiento en información que los periféricos puedan entender y reproducir. Para entender qué se le exige a una base o a una pedalera es necesario conocer antes qué calcula el simulador, con qué frecuencia lo hace y cómo se lo comunica al hardware.
@@ -213,26 +212,20 @@ Para que este modelo sea fiel, los desarrolladores trabajan con datos de coches 
 
 Los simuladores más completos modelan además los daños y el desgaste mecánico. Un golpe puede deformar la suspensión o romper el alerón y desequilibrar el coche, los frenos pierden eficacia al sobrecalentarse y el motor o la caja de cambios pueden averiarse por un uso inadecuado.
 
-Las figuras~\ref{fig:telemetria-motor} y~\ref{fig:telemetria-suspension} muestran algunas de estas magnitudes registradas durante una vuelta en el simulador.
+Las figuras~\ref{fig:telemetria-vuelta} y~\ref{fig:telemetria-comparativa} muestran algunas de estas magnitudes registradas en el simulador y analizadas con MoTeC i2.
 
 \begin{figure}[H]   % H: justo aquí, debajo del subpárrafo «Vehículo»
 	\centering
-	% Mismo alto en las dos imágenes; el ancho de cada columna sigue la proporción de su captura
-	\begin{minipage}[t]{0.478\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{img/EA-rpmHisto.png}
-		\caption[Telemetría del motor y la transmisión en una vuelta de simulador]{Motor y transmisión en una vuelta de 1:47,406. A la izquierda, el régimen en primera, segunda y tercera; a la derecha, régimen y aceleración longitudinal frente a la velocidad, un color por marcha: cada marcha forma su propia recta y muestra el escalonamiento de la caja de cambios.}
-		\label{fig:telemetria-motor}
-	\end{minipage}
-	\hfill
-	\begin{minipage}[t]{0.502\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{img/EA-suspensionHisto.png}
-		\caption[Telemetría de la suspensión en una vuelta de simulador]{Suspensión en la misma vuelta, por sectores y curvas: tope, recorrido y altura de cada rueda, velocidad de los amortiguadores y de las ruedas, y aceleraciones lateral y longitudinal.}
-		\label{fig:telemetria-suspension}
-	\end{minipage}
-	\par\medskip
-	{\footnotesize Fuente de ambas figuras: capturas del analizador de telemetría del Configurador de VH SimGrid.}
+	\includegraphics[width=0.8\textwidth]{img/EA-motec-vuelta.png}
+	\caption[Telemetría de una vuelta en MoTeC i2]{Telemetría de una vuelta con un Aston Martin V8 Vantage GT3 en Zandvoort, en Assetto Corsa Competizione: velocidad, régimen del motor, marcha, freno y acelerador frente a la distancia. Fuente: \textcite{trinacria_motec}.}
+	\label{fig:telemetria-vuelta}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.78\textwidth]{img/EA-motec-comparativa.png}
+	\caption[Comparación de dos vueltas en MoTeC i2]{Comparación de dos vueltas en el mismo circuito. Las líneas blancas corresponden a la vuelta de referencia, y el mapa marca el punto del circuito en el que está el cursor. Fuente: \textcite{trinacria_motec}.}
+	\label{fig:telemetria-comparativa}
 \end{figure}
 
 \subparagraph{Circuito.}

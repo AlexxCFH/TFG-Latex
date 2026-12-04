@@ -28,11 +28,14 @@
 
 	% ---------- ÍNDICES ----------
 	% Guía EPS 2.5: contenidos, figuras, tablas y abreviaturas, en este orden y cada uno en página nueva
+	\begingroup
+	\setlength{\parskip}{0pt}   % los índices sin el hueco entre párrafos del cuerpo
 	\tableofcontents
 	\listoffigures
 	\listoftables
 	\glsaddall           % incluye en el glosario todos los términos definidos en glosario.tex
 	\printglossary[type=\acronymtype, title=Acrónimos]
+	\endgroup
 
 	% ---------- CUERPO ----------
 	\cleardoublepage
